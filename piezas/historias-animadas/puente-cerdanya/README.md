@@ -39,12 +39,19 @@ están escritos a mano en `assets/tiempos.js`.
   pidió el dueño: en el puente fue un paseo sin guía. Por eso el gancho dice «así queda el viaje en Nomad», y
   no que lo organizaran con la app.
 - **Las fechas de la app son del 18 al 22 de diciembre**, con los mismos días de la semana: un viaje que ya
-  terminó cierra sus guías, y el tour tenía que abrirse en la grabación. El reel no enseña ninguna fecha.
+  terminó cierra sus guías, y el tour tenía que abrirse en la grabación. **Y se leen**: en el plan («Sábado,
+  19 dic» y la tira del 18 al 22) y en los gastos («20 de diciembre de 2026»). El texto del reel no da fechas.
 - **Los gastos son los del grupo**: los seis que apuntaron en la app, con sus importes (peajes, la compra,
   la comida de Sunset Alp y la gasolina, 271,93 €). La cuenta demo tiene dos personas y el grupo eran
   cuatro, así que «Para quedar en paz» sale entre dos. La cena de las crepes no la apuntaron y no está.
-- **La guía del tour la generó la app en la grabación** (get-smart-tour). La frase de arriba es el
-  principio de «La historia» de la parada 1, tal cual: la pone `poner-audioguia.py` desde la guía guardada.
+- **La guía del tour la generó la app en la grabación** (get-smart-tour): «Paseo por el centro de
+  Puigcerdà», 5 paradas y 70 minutos, y la parada 1 es la Torre del Campanar. La frase de arriba es de «La
+  historia» de esa parada, tal cual, la pone `poner-audioguia.py`. **Pero no es la primera frase**: la primera
+  dice «Esta solitaria torre del siglo XII», y la torre no es de ese siglo (la base es del XIV y lo de arriba
+  del XVIII, según campaners.com; del XII es el origen de la iglesia). Se usa la segunda, la del derribo del
+  templo en 1936, que sí se sostiene. Y la toma del tour se enseña desde arriba del todo (`y0` 0, con la barra
+  de estado del móvil) para que esa primera frase, que la app pinta al pie de la parada, quede fuera del
+  móvil. El error de la guía está en el repo de la app.
 - **Lo del móvil es la app grabada** en el simulador de iPhone de un Mac de GitHub, guion `reel-cerdanya` de
   `capturas/` del repo de la app. Nadie ha pintado nada encima.
 

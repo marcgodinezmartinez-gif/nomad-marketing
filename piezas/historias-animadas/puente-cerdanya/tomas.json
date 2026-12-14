@@ -1,0 +1,8 @@
+[
+ {"id": "cascada", "fichero": "recorrido-reel-cerdanya-plan.mp4", "trozos": [[26.4, 29.6]], "y0": 404},
+ {"id": "tour", "fichero": "recorrido-reel-cerdanya-paseo.mp4", "trozos": [[33.0, 34.8], [36.9, 38.7], [90.6, 94.2]], "y0": 0},
+ {"id": "comer", "fichero": "recorrido-reel-cerdanya-lugares.mp4", "trozos": [[39.6, 43.0]], "y0": 404},
+ {"id": "domingo", "fichero": "recorrido-reel-cerdanya-plan.mp4", "trozos": [[41.3, 44.3]], "y0": 404},
+ {"id": "andorra", "fichero": "recorrido-reel-cerdanya-plan.mp4", "trozos": [[55.7, 58.7]], "y0": 404},
+ {"id": "cuentas", "fichero": "recorrido-reel-cerdanya-gastos.mp4", "trozos": [[27.0, 28.6], [29.2, 32.2]], "y0": 404}
+]
