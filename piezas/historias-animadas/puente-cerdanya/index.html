@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Nomad &middot; puente en la Cerdanya</title>
+    <link rel="stylesheet" href="assets/fuentes.css" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/tiempos.js"></script>
+    <style>
+      html, body { margin: 0; padding: 0; background: #100E0B; }
+      .serif { font-family: 'Instrument Serif'; font-weight: 400; }
+      .sans  { font-family: 'Instrument Sans'; }
+
+      /* PUENTE EN LA CERDANYA (14-dic). El viaje de verdad del dueño y sus amigos (4-8 dic), con sus fotos y
+         su vídeo, y la app GRABADA con ese viaje dentro. Es el molde de primer-viaje-gratis («un día de
+         viaje»): detrás una foto, arriba la hora y la frase, y el móvil subiendo con la toma. Las decisiones,
+         en README.md.
+         - SIN VOZ NI MÚSICA: es un reel orgánico en primera persona, y la música se elige en Instagram.
+           Los tiempos están en assets/tiempos.js, escritos a mano.
+         - UN MISMO VÍDEO para reel e historia: todo texto entre y=230 e y=1480 y entre x=84 y x=900.
+         - Las fotos, a sangre y QUIETAS. */
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #100E0B; color: #FFFDF9; }
+
+      /* ── EL GANCHO: el vídeo del camino, entero, con el título encima ───────── */
+      #gancho { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #100E0B; }
+      #g-video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; object-fit: cover; }
+      #g-velo { position: absolute; left: 0; top: 0; width: 1080px; height: 1200px;
+                background: linear-gradient(180deg, rgba(16,14,11,.82) 0%, rgba(16,14,11,.62) 50%, rgba(16,14,11,0) 100%); }
+      #g-icono { position: absolute; left: 84px; top: 300px; width: 88px; height: 88px; border-radius: 20px;
+                 background: url(assets/icono-app.png) center / cover no-repeat; box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+      .h { position: absolute; left: 84px; margin: 0; width: 816px; line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+           text-shadow: 0 4px 34px rgba(0,0,0,.45); }
+      #g-1 { top: 430px; font-size: 150px; }
+      #g-2 { top: 580px; font-size: 150px; color: #9BE6D2; }
+      .g-c { position: absolute; left: 84px; margin: 0; width: 816px; font-size: 46px; line-height: 56px; white-space: nowrap;
+             text-shadow: 0 3px 24px rgba(0,0,0,.6); }
+      #g-c1 { top: 790px; font-weight: 700; }
+      #g-c2 { top: 850px; font-weight: 500; color: rgba(255,253,249,.9); }
+
+      /* ── EL VIAJE ────────────────────────────────────────────────────────────── */
+      #dia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #100E0B; }
+      .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; object-fit: cover; }
+      #velo { position: absolute; left: 0; top: 0; width: 1080px; height: 1100px;
+              background: linear-gradient(180deg, rgba(16,14,11,.86) 0%, rgba(16,14,11,.74) 45%, rgba(16,14,11,.38) 78%, rgba(16,14,11,0) 100%); }
+      #m-icono { position: absolute; left: 84px; top: 236px; width: 56px; height: 56px; border-radius: 13px;
+                 background: url(assets/icono-app.png) center / cover no-repeat; }
+      #m-nombre { position: absolute; left: 156px; top: 242px; margin: 0; font-size: 34px; line-height: 44px; font-weight: 700; white-space: nowrap; }
+      #m-viaje { position: absolute; left: 290px; top: 244px; margin: 0; font-size: 30px; line-height: 42px; font-weight: 600;
+                 color: #9BE6D2; white-space: nowrap; }
+      .hora { position: absolute; left: 84px; top: 326px; margin: 0; padding: 10px 26px; border-radius: 32px; background: #FFFDF9;
+              color: #100E0B; font-size: 36px; line-height: 46px; font-weight: 700; white-space: nowrap; }
+      .dt { position: absolute; left: 84px; margin: 0; width: 816px; font-size: 112px; line-height: 1.02; letter-spacing: -.02em;
+            white-space: nowrap; text-shadow: 0 4px 34px rgba(0,0,0,.45); }
+      .dt.a { top: 420px; } .dt.b { top: 536px; }
+      /* Lo que dice la audioguía, en el sitio de la frase, palabra a palabra. */
+      #q-rotulo { position: absolute; left: 84px; top: 400px; margin: 0; font-size: 28px; line-height: 36px; font-weight: 700;
+                  letter-spacing: .14em; text-transform: uppercase; color: #9BE6D2; white-space: nowrap; }
+      .q { position: absolute; left: 84px; margin: 0; width: 816px; font-size: 54px; line-height: 64px; font-weight: 600;
+           white-space: nowrap; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+      .q.a { top: 448px; } .q.b { top: 512px; } .q.c { top: 576px; } .q.d { top: 640px; }
+      .q span { opacity: .55; }
+      #movil { position: absolute; left: 200px; top: 730px; width: 680px; height: 1300px; border-radius: 70px 70px 0 0;
+               overflow: hidden; background: #FEFCF9; box-shadow: 0 0 0 13px #100E0B, 0 40px 120px rgba(0,0,0,.55); }
+      .toma { position: absolute; left: 0; top: 0; width: 680px; display: block; }
+
+      /* ── EL CIERRE ───────────────────────────────────────────────────────────── */
+      #cierre { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F5F0E8; color: #100E0B; }
+      #c-icono { position: absolute; left: 440px; top: 430px; width: 200px; height: 200px; display: block;
+                 border-radius: 45px; box-shadow: 0 24px 60px rgba(16,14,11,.22); }
+      #c-nombre { position: absolute; left: 84px; top: 690px; width: 912px; margin: 0; text-align: center;
+                  font-size: 92px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+      #c-apple { position: absolute; left: 171px; top: 880px; width: 329px; height: 110px; display: block; }
+      #c-google { position: absolute; left: 530px; top: 863px; width: 370px; height: 143px; display: block; }
+      .c-g { position: absolute; left: 180px; width: 720px; margin: 0; text-align: center;
+             font-size: 46px; line-height: 56px; font-weight: 700; color: #106A63; white-space: nowrap; }
+      .c-c { position: absolute; left: 180px; width: 720px; margin: 0; text-align: center;
+             font-size: 34px; line-height: 44px; font-weight: 500; color: rgba(16,14,11,.76); white-space: nowrap; }
+      .c-l { position: absolute; left: 180px; width: 720px; margin: 0; text-align: center;
+             font-size: 22px; line-height: 28px; font-weight: 500; color: rgba(16,14,11,.68); white-space: nowrap; }
+      #c-enlace { position: absolute; left: 180px; top: 1322px; width: 720px; margin: 0; text-align: center;
+                  font-size: 36px; line-height: 46px; font-weight: 600; color: rgba(16,14,11,.78); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="puente-cerdanya" data-start="0"
+         data-width="1080" data-height="1920" data-duration="30.2">
+
+      <!-- 1 · EL VIAJE: la foto, la hora, la frase y el móvil con la app grabada. Va debajo del gancho. -->
+      <div id="dia">
+        <!-- Las fotos son del dueño, del puente (4-8 dic): las mismas que subió a su Drive el 14-dic. -->
+        <img id="f-1" class="foto" src="assets/fotos/cascada.jpg" alt="" />
+        <img id="f-2" class="foto" src="assets/fotos/campanario.jpg" alt="" />
+        <img id="f-3" class="foto" src="assets/fotos/crepe.jpg" alt="" />
+        <img id="f-4" class="foto" src="assets/fotos/domingo.jpg" alt="" />
+        <img id="f-5" class="foto" src="assets/fotos/andorra.jpg" alt="" />
+        <img id="f-6" class="foto" src="assets/fotos/vuelta.jpg" alt="" />
+        <div id="velo"></div>
+        <div id="m-icono"></div>
+        <p id="m-nombre" class="sans">Nomad</p>
+        <p id="m-viaje" class="sans">&middot; Puente en la Cerdanya</p>
+
+        <p id="h-1" class="hora sans">S&aacute;bado &middot; 10:30</p>
+        <p id="t1a" class="dt a serif">La cascada del</p>
+        <p id="t1b" class="dt b serif">Mol&iacute; del Salt.</p>
+
+        <p id="h-2" class="hora sans">S&aacute;bado &middot; 17:00</p>
+        <p id="t2a" class="dt a serif">Un tour por Puigcerd&agrave;,</p>
+        <p id="t2b" class="dt b serif">con audiogu&iacute;a.</p>
+        <!-- La audioguía: el principio de «La historia» de la parada 1 del tour, palabra por palabra.
+             Lo escribe poner-audioguia.py desde la guía que generó la app en la grabación. -->
+        <p id="q-rotulo" class="sans">La audiogu&iacute;a</p>
+        <!-- AUDIOGUIA -->
+        <p id="q-a" class="q a sans"><span>&hellip;</span></p>
+        <!-- /AUDIOGUIA -->
+
+        <p id="h-3" class="hora sans">S&aacute;bado &middot; 20:30</p>
+        <p id="t3a" class="dt a serif">Galettes en</p>
+        <p id="t3b" class="dt b serif">Ty Menez.</p>
+
+        <p id="h-4" class="hora sans">Domingo &middot; 14:00</p>
+        <p id="t4a" class="dt a serif">Hamburguesas</p>
+        <p id="t4b" class="dt b serif">en Sunset Alp.</p>
+
+        <p id="h-5" class="hora sans">Lunes</p>
+        <p id="t5a" class="dt a serif">De tiendas</p>
+        <p id="t5b" class="dt b serif">por Andorra.</p>
+
+        <p id="h-6" class="hora sans">Martes &middot; de vuelta</p>
+        <p id="t6a" class="dt a serif">Y las cuentas,</p>
+        <p id="t6b" class="dt b serif">en la app.</p>
+
+        <div id="movil" data-layout-allow-overflow>
+          <!-- TOMAS: las pone cortar-tomas.py desde tomas.json -->
+          <video id="toma-cascada" class="toma clip" src="assets/tomas/cascada.mp4" data-start="3.2" data-duration="3.2" muted playsinline></video>
+          <video id="toma-tour" class="toma clip" src="assets/tomas/tour.mp4" data-start="6.4" data-duration="7.2" muted playsinline></video>
+          <video id="toma-comer" class="toma clip" src="assets/tomas/comer.mp4" data-start="13.6" data-duration="3.0" muted playsinline></video>
+          <video id="toma-domingo" class="toma clip" src="assets/tomas/domingo.mp4" data-start="16.6" data-duration="3.0" muted playsinline></video>
+          <video id="toma-andorra" class="toma clip" src="assets/tomas/andorra.mp4" data-start="19.6" data-duration="3.0" muted playsinline></video>
+          <video id="toma-cuentas" class="toma clip" src="assets/tomas/cuentas.mp4" data-start="22.6" data-duration="3.6" muted playsinline></video>
+          <!-- /TOMAS -->
+        </div>
+      </div>
+
+      <!-- 0 · EL GANCHO: el vídeo del camino y el título. Tapa lo demás hasta su corte. -->
+      <div id="gancho">
+        <video id="g-video" class="clip" src="assets/caminando.mp4" data-start="0" data-duration="3.2" muted playsinline></video>
+        <div id="g-velo"></div>
+        <div id="g-icono"></div>
+        <p id="g-1" class="h serif">Puente en</p>
+        <p id="g-2" class="h serif">la Cerdanya.</p>
+        <p id="g-c1" class="g-c sans">Cuatro amigos, cinco d&iacute;as.</p>
+        <p id="g-c2" class="g-c sans">As&iacute; queda el viaje en Nomad.</p>
+      </div>
+
+      <!-- 2 · EL CIERRE, quieto. -->
+      <div id="cierre">
+        <img id="c-icono" src="assets/icono-app.png" alt="" />
+        <p id="c-nombre" class="serif">Nomad: gu&iacute;a de viajes</p>
+        <img id="c-apple" src="assets/insignia-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" />
+        <img id="c-google" src="assets/insignia-google-play-es.png" alt="Disponible en Google Play" />
+        <p id="c-g1" class="c-g sans" style="top: 1046px;">El plan, la audiogu&iacute;a</p>
+        <p id="c-g2" class="c-g sans" style="top: 1102px;">y las cuentas del grupo.</p>
+        <p id="c-c1" class="c-c sans" style="top: 1188px;">Desde 2,99&nbsp;&euro; el viaje.</p>
+        <p id="c-c2" class="c-c sans" style="top: 1232px;">Sin suscripci&oacute;n.</p>
+        <p id="c-enlace" class="sans">Enlace en el perfil</p>
+        <p id="c-l1" class="c-l sans" data-layout-ignore style="top: 1392px;">App Store es una marca de servicio de Apple Inc.</p>
+        <p id="c-l2" class="c-l sans" data-layout-ignore style="top: 1420px;">Google Play y el logotipo de Google Play</p>
+        <p id="c-l3" class="c-l sans" data-layout-ignore style="top: 1448px;">son marcas comerciales de Google LLC.</p>
+      </div>
+    </div>
+    <script>
+      // Una sola línea de tiempo, pausada, registrada DESPUÉS de que carguen las fuentes. Estado inicial
+      // dentro del fromTo, nunca en CSS. Los cortes, en seco.
+      document.fonts.ready.then(function () {
+        var C = window.TIEMPOS.cortes, FIN = C.fin;
+        var tl = gsap.timeline({ paused: true });
+        var IN = { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" };
+        function a(id) { return document.getElementById(id); }
+        function corta(sel, t) { tl.to(sel, { autoAlpha: 0, duration: 0 }, t); }
+        function aparece(sel, t) { tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0 }, t); }
+        function entra(sel, t, dy) { tl.fromTo(sel, { autoAlpha: 0, y: dy || 24 }, Object.assign({}, IN), t); }
+        function ajusta(ids, tope) {
+          var ancho = 0, tam = parseFloat(getComputedStyle(a(ids[0])).fontSize);
+          ids.forEach(function (id) {
+            var r = document.createRange(); r.selectNodeContents(a(id));
+            ancho = Math.max(ancho, r.getBoundingClientRect().width);
+          });
+          if (ancho > tope) ids.forEach(function (id) { a(id).style.fontSize = Math.floor(tam * tope / ancho) + "px"; });
+        }
+        var lineasQ = Array.prototype.map.call(document.querySelectorAll(".q"), function (p) { return p.id; });
+        [["g-1", "g-2"], ["g-c1", "g-c2"], ["t1a", "t1b"], ["t2a", "t2b"], ["t3a", "t3b"], ["t4a", "t4b"], ["t5a", "t5b"], ["t6a", "t6b"], lineasQ]
+          .forEach(function (par) { ajusta(par, 812); });
+        a("m-viaje").style.left = Math.round(156 + a("m-nombre").getBoundingClientRect().width + 16) + "px";
+
+        // ── 0 · EL GANCHO: todo en el fotograma 0 menos la última línea ────────
+        var V = C.cascada;
+        entra("#g-c2", 0.9, 18);
+        corta("#gancho", V);
+        aparece("#dia", V);
+
+        // ── 1 · EL VIAJE ───────────────────────────────────────────────────────
+        var Z = C.cierre;
+        var momentos = [
+          { de: C.cascada, a: C.tour,    foto: "#f-1", tit: ["#t1a", "#t1b"], hora: "#h-1", toma: "#toma-cascada" },
+          { de: C.tour,    a: C.comer,   foto: "#f-2", tit: ["#t2a", "#t2b"], hora: "#h-2", toma: "#toma-tour" },
+          { de: C.comer,   a: C.domingo, foto: "#f-3", tit: ["#t3a", "#t3b"], hora: "#h-3", toma: "#toma-comer" },
+          { de: C.domingo, a: C.andorra, foto: "#f-4", tit: ["#t4a", "#t4b"], hora: "#h-4", toma: "#toma-domingo" },
+          { de: C.andorra, a: C.cuentas, foto: "#f-5", tit: ["#t5a", "#t5b"], hora: "#h-5", toma: "#toma-andorra" },
+          { de: C.cuentas, a: Z,         foto: "#f-6", tit: ["#t6a", "#t6b"], hora: "#h-6", toma: "#toma-cuentas" }
+        ];
+        momentos.forEach(function (m, k) {
+          aparece(m.foto, m.de); corta(m.foto, m.a);
+          entra(m.tit[0], m.de + 0.02, 30); entra(m.tit[1], m.de + 0.12, 30);
+          if (k !== 1) m.tit.forEach(function (s) { corta(s, m.a); });
+          tl.fromTo(m.hora, { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, m.de);
+          corta(m.hora, m.a);
+          if (!a(m.toma.slice(1))) throw new Error("falta la toma " + m.toma + ": python3 -I cortar-tomas.py");
+          aparece(m.toma, m.de); corta(m.toma, m.a);
+        });
+        tl.fromTo("#movil", { autoAlpha: 0, y: 1250 }, { autoAlpha: 1, duration: 0 }, V);
+        tl.fromTo("#movil", { y: 1250 }, { y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, V);
+
+        // EL TOUR: a los dos segundos, la frase de la audioguía ocupa el sitio de la nuestra, y se va
+        // encendiendo palabra a palabra al ritmo de quien la lee (C.palabra segundos cada una).
+        var G0 = C.audioguia;
+        ["#t2a", "#t2b"].forEach(function (s) { corta(s, G0 - 0.12); });
+        var sel = ["#q-rotulo"].concat(lineasQ.map(function (id) { return "#" + id; }));
+        gsap.set(sel, { autoAlpha: 0 });
+        entra("#q-rotulo", G0 - 0.1, 14);
+        tl.fromTo(sel.slice(1), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: "none" }, G0 - 0.08);
+        var n = 0;
+        document.querySelectorAll(".q span").forEach(function (sp) {
+          tl.fromTo(sp, { opacity: 0.55 }, { opacity: 1, duration: 0.14, ease: "none" }, G0 + 0.15 + n * C.palabra);
+          n += 1;
+        });
+        if (G0 + 0.15 + n * C.palabra > C.comer + 0.01) throw new Error("la audioguía no cabe: " + n + " palabras");
+        sel.forEach(function (s) { corta(s, C.comer); });
+
+        // ── 2 · EL CIERRE, quieto desde que acaba de entrar ────────────────────
+        aparece("#cierre", Z);
+        corta("#dia", Z);
+        tl.fromTo("#c-icono", { autoAlpha: 0, y: 30, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, Z);
+        tl.fromTo("#c-nombre", { autoAlpha: 0, y: 24 }, Object.assign({}, IN), Z + 0.1);
+        tl.fromTo("#c-apple", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, Z + 0.25);
+        tl.fromTo("#c-google", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" }, Z + 0.25);
+        ["#c-g1", "#c-g2", "#c-c1", "#c-c2"].forEach(function (s, k) {
+          tl.fromTo(s, { autoAlpha: 0, y: 16 }, Object.assign({}, IN), Z + 0.3 + 0.05 * k);
+        });
+        tl.fromTo(["#c-l1", "#c-l2", "#c-l3"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "none" }, Z + 0.5);
+        tl.fromTo("#c-enlace", { autoAlpha: 0, y: 16 }, Object.assign({}, IN), Z + 0.6);
+        tl.set({}, {}, FIN);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["puente-cerdanya"] = tl;
+        if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+      });
+    </script>
+  </body>
+</html>

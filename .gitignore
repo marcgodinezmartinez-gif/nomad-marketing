@@ -13,6 +13,10 @@ __pycache__/
 # Y las cinco tomas de la app de «Tu primer viaje, gratis»: trozos de dentro del viaje demo, sin su
 # código de invitación. Las grabaciones enteras, de donde salen, no se guardan (banco/metraje/README.md).
 !piezas/historias-animadas/primer-viaje-gratis/assets/tomas/*.mp4
+# Y las del puente en la Cerdanya: el vídeo del dueño del que sale el gancho (recortado a 3,2 s) y las
+# seis tomas de dentro del viaje demo.
+!piezas/historias-animadas/puente-cerdanya/assets/caminando.mp4
+!piezas/historias-animadas/puente-cerdanya/assets/tomas/*.mp4
 
 # Historias animadas: lo derivado del banco por construir.sh y lo que escupe el render
 piezas/historias-animadas/*/assets/fuentes.css
