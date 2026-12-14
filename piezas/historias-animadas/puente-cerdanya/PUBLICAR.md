@@ -32,3 +32,9 @@ Si se quiere etiquetar a los sitios, son @-cuentas que no se han comprobado: se 
 
 - Que el viaje lo organizaron con Nomad: no lo siguieron (NOMAD#481). Lo que sí usaron fueron las cuentas.
 - «Gratis», «lista de espera», «pronto en Android» o un precio cerrado («2,99 € el viaje entero»).
+
+## Decidido (14-dic)
+
+El dueño lo publica tal cual, con la escena de las cuentas. Se le planteó quitar «Para quedar en paz» (sale
+«Tú pagas a Maria 50,38 €»: Maria es la segunda persona de la cuenta demo, y el grupo eran cuatro) o la escena
+entera, y dijo «vale, lo publico tal cual». La música la elige él en Instagram.
