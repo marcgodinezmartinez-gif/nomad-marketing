@@ -1,0 +1,75 @@
+# Contraste del viaje listo de París (R-YEPUN3UG) con la web de cada sitio
+
+Consultado el 15 de diciembre de 2026. El viaje tiene 3 días y 16 actividades. No tiene fechas: las pone quien lo copia.
+
+**Resultado: 8 bien, 3 a medias, 3 mal y 2 sin comprobar.**
+
+Lo que está mal:
+
+1. **Sainte-Chapelle (día 1, 17:30).** De octubre a marzo cierra a las 17:00, y la entrada cuesta 16 €, no 13 €.
+2. **Bistrot Valois (día 2, comida).** Ha cerrado: en 2026 lo sustituyó otro restaurante, Le Gratin, en la misma dirección.
+3. **Arco del Triunfo (día 3).** La entrada cuesta 18 € de octubre a marzo y 22 € de abril a septiembre, no 16 €.
+
+La moneda está bien en todas las filas: todo se cobra en euros.
+
+## Cómo se ha comprobado
+
+- **Leído directamente en la web oficial (HTML en crudo):** Louvre, Sainte-Chapelle, Arco del Triunfo, Sacré-Cœur, Le Procope, Le Relais Gascon, Chez André, y la taquilla en línea de la Orangerie.
+- **Leído con el lector de páginas, no en crudo:** Chez Janou (su web daba error 503 a la descarga directa).
+- **Leído sólo a través del buscador, limitado al dominio oficial:** Notre-Dame, la web del museo de la Orangerie y la Torre Eiffel. Las tres rechazan la lectura automática (error 403). Antes de decir sus datos en un vídeo hay que abrir la página a mano.
+- **Sin web oficial encontrada:** Le Petit Cler y Bistrot Valois. Sus datos salen de guías y prensa.
+- Las distancias son en línea recta, con coordenadas aproximadas.
+
+## Tabla, fila a fila
+
+| Día | Hora | Actividad | Estado | La app dice | La fuente dice | Fuente | Corrección |
+|---|---|---|---|---|---|---|---|
+| 1 | 10:30 | Paseo por el París histórico y las orillas del Sena | sin_comprobar | Paseo con guía de ruta, 150 min, sin precio y sin notas. | El fichero no trae las paradas (las escribe la guía al abrirla), así que el recorrido no se puede contrastar. El orden del día sí cuadra: acaba a las 13:00 y la comida es a las 13:15 en el Marais. Si el paseo pasa por la Île de la Cité, la tarde repite la isla. | No aplica: el dato no está en el fichero | Ninguna comprobable. Convendría abrir la guía y ver que acaba cerca de Chez Janou y no dentro de Notre-Dame. |
+| 1 | 13:15 | Comida en Chez Janou | bien | 30 € por persona, 90 min. «Bistró provenzal cerca de Place des Vosges». | Existe y sigue abierto: «2, rue Roger Verlomme, 75003 Paris», «Ouvert tous les jours, midi et soir». Está a unos 160 m de la Place des Vosges. Su web no trae precios ni horas. La guía Gault&Millau 2026 da entrantes a 12 €, platos de 20 a 24 € y postres a 9 €, y servicio de 12 a 14 h y de 19 a 23:30. Con eso, 30 € es razonable (plato y postre). | https://www.chezjanou.com/ y https://fr.gaultmillau.com/fr/restaurants/chez-janou | Ninguna obligatoria. La hora del último pedido del mediodía no está confirmada: conviene reservar. |
+| 1 | 15:30 | Catedral de Notre-Dame y Île de la Cité | a_medias | Sin precio, 90 min. Nota: «admirar la arquitectura gótica exterior». | La entrada a la catedral es gratuita y se visita por dentro. La reserva es gratuita y opcional, sólo en la web o la app oficial, desde dos días antes. Abre desde antes de las 8:00; de lunes a viernes hasta las 19:00 (jueves hasta las 22:00) y sábados y domingos hasta las 19:30; última entrada 30 min antes. El Tesoro es de pago. La hora cabe. La nota está desfasada: habla sólo del exterior. Dato leído por el buscador. | https://www.notredamedeparis.fr/en/visit/reservation-free/ y https://www.notredamedeparis.fr/en/faq/opening-hours/ | Poner el precio a 0 (gratis) y cambiar la nota: se entra gratis, con reserva opcional en la web oficial, y nadie más vende entradas. |
+| 1 | 17:30 | Sainte-Chapelle | mal | 13 EUR, 60 min, a las 17:30. «Conviene reservar entrada con antelación». | Entrada individual: 16 € para residentes del Espacio Económico Europeo y 22 € para el resto, desde el 12 de enero de 2026. Horario: del 1 de octubre al 31 de marzo, de 9:00 a 17:00; del 1 de abril al 30 de septiembre, de 9:00 a 19:00. Último acceso 30 min antes. Cierra el 1 de enero, el 1 de mayo y el 25 de diciembre. A las 17:30 está cerrada medio año. | https://www.sainte-chapelle.fr/en/visit/practical-information | Precio: 16 €. Hora: pasarla a las 15:30 y dejar Notre-Dame para las 16:45, que abre hasta las 19:00. |
+| 1 | 20:30 | Cena en Le Procope | bien | 45 € por persona, 90 min. | Existe y abre todos los días de 12:00 a 00:00, en «13 rue de l'Ancienne Comédie 75006 Paris». Menú de tres platos por la noche: 49,50 € sin bebida. Platos principales de 23,50 a 35,50 €; postres de 8,50 a 14,50 €. Está a unos 520 m de la Sainte-Chapelle. 45 € queda algo justo: plato, postre y bebida rondan 45-50 €. | https://www.procope.com/ y https://www.procope.com/menus-carte/ | Opcional: subir a 50 €. |
+| 2 | 09:30 | Museo del Louvre | a_medias | 22 EUR, 180 min. «Es obligatorio reservar hora por internet con antelación». | 22 € para residentes o ciudadanos del Espacio Económico Europeo y 32 € para el resto, desde el 14 de enero de 2026. Abre de 9:00 a 18:00 lunes, jueves, sábado y domingo, y de 9:00 a 21:00 miércoles y viernes. Cierra los martes, el 1 de enero, el 1 de mayo y el 25 de diciembre. Última entrada una hora antes. La reserva de hora es «recommended»; es obligatoria para todos del 19 de diciembre de 2026 al 4 de enero de 2027. El precio y la hora cuadran. «Obligatorio» no es exacto fuera de esas fechas. | https://www.louvre.fr/en/visit/hours-admission | Nota: «Reserva de hora muy recomendable (obligatoria en Navidad). Cierra los martes». Avisar de los 32 € para quien no reside en Europa. |
+| 2 | 13:00 | Comida cerca del Palais Royal (lugar guardado: Bistrot Valois) | mal | 35 € por persona, 90 min. Lugar: «Bistrot Valois, restaurante clásico junto a los jardines del Palais Royal». | Bistrot Valois ya no existe. Una guía de restaurantes dice «Remplacé début 2026 par Le Gratin» y «Le restaurant est fermé» (ficha actualizada el 4 de junio de 2026); otra, «Ce restaurant a été remplacé par Le Gratin». Le Gratin está en 1 place de Valois y abre todos los días de 12:00 a 00:00; principales de 21 a 29 €, entrantes de 14 a 16 €, postres de 10 a 14 € (artículo del 1 de septiembre de 2026). No hay web oficial leída de ninguno de los dos. | https://www.lesrestos.com/restaurant/fiche/paris/bistrot-valois y https://www.doitinparis.com/fr/gratin-restaurant-paris-27563 | Quitar Bistrot Valois de los lugares. Poner Le Gratin con unos 45 € por persona, u otro restaurante junto al Palais Royal comprobado antes. |
+| 2 | 15:00 | Paseo por el Jardín de las Tullerías hasta la Place de la Concorde | bien | 75 min, sin precio. | El jardín es gratuito. Abre de 7:30 a 19:30 de noviembre a marzo, de 7:00 a 21:00 en abril, mayo, septiembre y octubre, y de 7:00 a 23:00 de junio a agosto. Del Louvre a la Concorde hay unos 1,2 km, y la Orangerie está en ese extremo del jardín. El recorrido tiene sentido. | https://www.louvre.fr/en/visit/hours-admission | Ninguna. Se puede dejar en 60 min para adelantar la Orangerie. |
+| 2 | 16:45 | Museo de la Orangerie | a_medias | 12,5 EUR, 75 min. | Entrada: 12,50 € en línea (11 € en la taquilla del museo). Abre de 9:00 a 18:00 y cierra los martes. Último acceso a las 17:15 y las salas se desalojan desde las 17:45: entrando a las 16:45 quedan 60 min, no 75. Datos leídos por el buscador. La taquilla oficial, leída directamente, dice que la reserva en línea es recomendable, que el primer domingo de mes es gratis con reserva obligatoria, y el pase del viernes 11 de diciembre a las 15:00 estaba agotado. | https://www.musee-orangerie.fr/fr/visite/tarifs y https://billetterie.musee-orangerie.fr/admission-to-the-musee-de-l-orangerie-expo-css5-museeorangerie-lgen-pg51-ei1073317.html | Adelantarla a las 16:15 o dejarla en 60 min. Añadir a la nota: «Cierra los martes. Reserva hora». |
+| 2 | 20:30 | Cena en Le Petit Cler | sin_comprobar | 35 € por persona, 90 min. «Bistró acogedor en la calle peatonal Rue Cler». | No he encontrado web oficial (lepetitcler.com es un dominio aparcado). Tiene una carta digital que no he podido leer. Las guías lo sitúan en 29 rue Cler, 75007. Frommer's da «Daily 8am–1am» y principales de 16 a 24 €, sin fecha. Está a 1,4 km de la Orangerie. Sin carta con precios de hoy, el precio queda sin comprobar; 35 € parece holgado. | https://www.frommers.com/destinations/paris/restaurants/le-petit-cler y https://menuonline.fr/lepetitcler | Ninguna hasta comprobarlo: abrir la carta digital a mano o llamar. |
+| 3 | 09:30 | Paseo por Montmartre y Basílica del Sacré-Cœur | bien | 120 min, sin precio. | «The visit of the Basilica is free. It is open every day without exception from 6.30am to 10.30pm». Subir a la cúpula cuesta 8 € (adultos), son 280 escalones y abre de 10:15 a 17:30, con cierre a mediodía. El órgano mayor está en restauración hasta finales de mayo de 2027. El recorrido es compacto. | https://www.sacre-coeur-montmartre.com/en/homepage/ y https://www.sacre-coeur-montmartre.com/en/info-and-visits/the-dome-tour/ | Ninguna. |
+| 3 | 12:00 | Comida en Le Relais Gascon | bien | 25 € por persona, 90 min. «Generosas ensaladas y cocina del suroeste». | Existe: «Le Relais Gascon 6, rue des Abbesses», a unos 435 m del Sacré-Cœur. Ensaladas gigantes de 15,90 a 18,60 €, platos de 14 a 26,50 €, postres de 7 a 9,50 € y un menú a 26 €. 25 € es razonable. Su web no da el horario; Petit Futé dice de 11:00 a 00:00 todos los días. | https://www.lerelaisgascon.fr/menus | Ninguna. |
+| 3 | 14:00 | Desplazamiento a la Torre Eiffel | bien | 45 min. «Trayecto en metro desde Montmartre hasta el Champ de Mars». | La web de la torre da estas estaciones: Bir-Hakeim (línea 6) a 11 min a pie, École Militaire (línea 8) a 16 min y Trocadéro (línea 9) a 22 min. Desde Abbesses se llega con un transbordo (línea 12 hasta Concorde y línea 8), según el plano del metro. Son 4,3 km en línea recta. 45 min es justo, y hay 15 min de margen. No he comprobado el servicio del metro. Dato leído por el buscador. | https://www.toureiffel.paris/fr/plan-acces | Ninguna. |
+| 3 | 15:00 | Campos de Marte y Torre Eiffel | bien | 90 min, sin precio. «Contemplar de cerca la estructura». | Se puede entrar a los jardines y al parvis sin entrada y sin pagar, pasando el control de seguridad (15-20 min). Subir cuesta, por adulto: 14,80 € al segundo piso por escalera, 23,50 € en ascensor, 28 € a la cima con escalera y ascensor y 36,70 € a la cima en ascensor. El plan no incluye subir, así que «sin precio» es coherente. Dato leído por el buscador. | https://www.toureiffel.paris/fr/faq/sur-place/peut-aller-sous-la-tour-eiffel-sans-payer y https://www.toureiffel.paris/fr/tarifs-horaires | Opcional: decir en la nota que subir se paga aparte (de 14,80 a 36,70 €) y que 90 min no dan para la cima. |
+| 3 | 17:00 | Arco del Triunfo | mal | 16 EUR, 60 min. | Entrada individual: 22 € del 1 de abril al 30 de septiembre y 18 € del 1 de octubre al 31 de marzo. Abre de 10:00 a 22:30 (hasta las 23:00 de abril a septiembre); los martes abre a las 11:00. Último acceso 45 min antes. El ascensor está en obras: se sube por la escalera, 284 escalones. La tumba del Soldado Desconocido es de acceso libre. La hora cabe; el precio no. | https://www.paris-arc-de-triomphe.fr/en/visit/practical-information | Precio: 22 € (o «18 € de octubre a marzo»). Añadir a la nota: «284 escalones; el ascensor está en obras». |
+| 3 | 19:00 | Cena en Chez André | bien | 40 € por persona, 90 min. «Bistró tradicional». | Existe: «12, rue Marbeuf 75008 Paris», «Ouvert tous les jours de midi à minuit». Carta de otoño-invierno 2026-2027: entrantes de 7 a 19 €, principales de 19 a 39,50 € y plato del día de 17 a 29 €. Está a unos 850 m del Arco del Triunfo. 40 € es razonable. | https://www.chez-andre.com/ y https://www.chez-andre.com/la-carte/ | Ninguna. |
+
+## El orden de cada día
+
+- **Día 1.** Todo queda a pie: de Chez Janou a Notre-Dame, 1,3 km; de Notre-Dame a la Sainte-Chapelle, 450 m; de ahí a Le Procope, 520 m. El fallo es de horario, no de recorrido.
+- **Día 2.** Louvre, Palais Royal (280 m), Tullerías y Orangerie van en línea. La cena cruza el río (1,4 km), con la línea 8 directa desde Concorde.
+- **Día 3.** Montmartre por la mañana y el oeste por la tarde, con un solo traslado largo en metro. De la torre al Arco hay 1,7 km, y del Arco a Chez André, 850 m.
+
+## Datos seguros para un vídeo
+
+Leídos en la web oficial, con su dirección:
+
+1. La entrada al Louvre cuesta 22 € para quien reside en Europa (32 € para el resto). https://www.louvre.fr/en/visit/hours-admission
+2. El Louvre cierra los martes. Miércoles y viernes abre hasta las 21:00. https://www.louvre.fr/en/visit/hours-admission
+3. En el Louvre la reserva de hora es obligatoria del 19 de diciembre de 2026 al 4 de enero de 2027; el resto del año es recomendable. https://www.louvre.fr/en/visit/hours-admission
+4. La Sainte-Chapelle cuesta 16 € y de octubre a marzo cierra a las 17:00. https://www.sainte-chapelle.fr/en/visit/practical-information
+5. Subir al Arco del Triunfo cuesta 18 € de octubre a marzo y 22 € de abril a septiembre, y ahora se sube a pie: 284 escalones. https://www.paris-arc-de-triomphe.fr/en/visit/practical-information
+6. La visita a la basílica del Sacré-Cœur es gratuita y abre todos los días de 6:30 a 22:30. https://www.sacre-coeur-montmartre.com/en/homepage/
+7. Subir a la cúpula del Sacré-Cœur cuesta 8 € y son 280 escalones. https://www.sacre-coeur-montmartre.com/en/info-and-visits/the-dome-tour/
+8. El Jardín de las Tullerías es gratuito. https://www.louvre.fr/en/visit/hours-admission
+9. Le Procope dice ser el café más antiguo de París, de 1686, y abre todos los días de 12:00 a 00:00. https://www.procope.com/
+10. La entrada a Notre-Dame es gratuita y la reserva, opcional. Este dato es de la web oficial pero leído por el buscador: hay que abrir la página antes de grabar. https://www.notredamedeparis.fr/en/visit/reservation-free/
+
+## Avisos
+
+- **El vídeo no debería enseñar las tres filas malas** (Sainte-Chapelle, la comida del Palais Royal y el Arco del Triunfo) hasta que el viaje listo esté reparado.
+- **Si el día 2 cae en martes, el Louvre y la Orangerie están cerrados los dos.** El viaje no tiene fechas y no lo avisa.
+- **Los precios de 2026 distinguen a quien no reside en Europa**: Louvre 32 € y Sainte-Chapelle 22 €. El plan sólo vale para residentes europeos.
+- Los dos precios malos parecen tarifas antiguas: la web de la Sainte-Chapelle dice que sus precios cambiaron el 12 de enero de 2026. Cuánto costaban antes no lo he comprobado.
+- En Notre-Dame la app guarda «sin precio». La gratuidad consta en la web oficial, así que se puede poner 0.
+- No he podido leer directamente tres webs oficiales (Notre-Dame, Orangerie y Torre Eiffel).
+- Los tres paseos con guía no traen sus paradas en el fichero: su contenido queda sin comprobar.
+- El cierre de Bistrot Valois sale de dos guías y de prensa, no de una web oficial. Antes de cambiar la fila conviene confirmarlo (el teléfono que dan las guías es el 01 42 61 35 04).
+- No he hecho commit ni push, no he escrito en la base de datos y no he publicado nada.
