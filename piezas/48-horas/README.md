@@ -5,10 +5,10 @@ de la app, con la app grabada de verdad, y manda a copiar el viaje entero.
 
 Es la serie del experimento de crecimiento de 12 semanas (16-dic-2026 a 9-mar-2027).
 
-| Ciudad | Viaje listo | Estado (16-dic-2026) |
+| Ciudad | Viaje listo | Estado (18-dic-2026) |
 |---|---|---|
-| París | R-YEPUN3UG | Guion escrito. Sin grabar: antes hay que arreglar el viaje listo |
-| Londres | R-5P3YLQDV | Guion escrito. Sin grabar: antes hay que arreglar el viaje listo |
+| París | R-YEPUN3UG | Guion escrito y viaje listo arreglado (NOMAD#484). Sin grabar |
+| Londres | R-5P3YLQDV | Guion escrito y viaje listo arreglado, en libras (NOMAD#484). Sin grabar |
 
 En cada carpeta:
 

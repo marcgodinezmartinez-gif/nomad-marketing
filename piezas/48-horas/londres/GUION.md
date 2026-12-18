@@ -12,7 +12,7 @@ Sale del viaje listo de Londres (R-5P3YLQDV, 3 días). El vídeo enseña los dos
 | 1 | 13:15 | Comida en Dishoom Covent Garden | Sí |
 | 1 | 18:00 | Paseo por el barrio de Soho y Chinatown | Sí |
 | 2 | 12:15 | Paseo por Tower Bridge y el paseo marítimo del Támesis | No. La serie tiene tres planes y un paseo, y su título llama «paseo marítimo» a la orilla de un río |
-| 2 | 15:00 | Tate Modern (lleva guía de museo) | Sí |
+| 2 | 16:30 | Tate Modern (lleva guía de museo) | Sí |
 
 Y dos datos de «datos_seguros»:
 
@@ -70,7 +70,7 @@ Este bloque es el mismo, palabra por palabra, en los dos guiones. Sólo cambia l
 | 2 | 2,4–4,4 | La misma imagen. | Firma: «Nomad · 48 horas en Londres». Título: «Así te lo organiza Nomad:» / «día a día, con sus horas.» | El plan del día 1 baja despacio. Tienen que leerse la columna de horas y tres filas: «10:30 Paseo por el centro histórico y Westminster», «13:15 Comida en Dishoom Covent Garden» y «18:00 Paseo por el barrio de Soho y Chinatown». | «Así te lo organiza Nomad.» |
 | 3 | 4,4–10,2 | Una mesa con platos para compartir, pan y té. Sin fachada, sin rótulo y sin caras. No es Dishoom y no debe parecerlo. **Recomiendo foto real** genérica (Unsplash o Pexels). Si no hay una sin rótulos, una toma con IA, sólo de ambiente. | Etiqueta: «Día 1 · 13:15». Título: «Comida en» / «Dishoom.» Dato: «En Covent Garden. A mediodía se entra sin reserva.» | Lugares, con «Comida» elegida. Tiene que leerse «Dishoom Covent Garden». | «Día uno. A la una y cuarto, comida en Dishoom. A mediodía se entra sin reserva.» |
 | 4 | 10,2–13,2 | Una calle de Chinatown con sus farolillos, o los neones del Soho al caer la tarde. **Foto real.** IA no: se reconoce. Sin caras en primer plano y sin marcas a la vista. | Etiqueta: «Día 1 · 18:00». Título: «Paseo por el Soho» / «y Chinatown.» | El plan del día 1, abajo. Tiene que leerse la fila «18:00 Paseo por el barrio de Soho y Chinatown». | «A las seis, el Soho y Chinatown.» |
-| 5 | 13,2–18,2 | La Tate Modern por fuera: el edificio de ladrillo y su chimenea. O su gran sala de entrada, vacía. **Foto o vídeo real.** IA no. Sin obras de arte en el encuadre. | Etiqueta: «Día 2 · 15:00». Título: «Tate Modern,» / «obra a obra.» Dato: «Con guía del museo. La colección no cobra entrada.» | El plan del día 2. Tiene que leerse la fila «15:00 Tate Modern», con «Museo» y su píldora «Guía del museo». | «Día dos. A las tres, la Tate Modern, con guía obra a obra.» |
+| 5 | 13,2–18,2 | La Tate Modern por fuera: el edificio de ladrillo y su chimenea. O su gran sala de entrada, vacía. **Foto o vídeo real.** IA no. Sin obras de arte en el encuadre. | Etiqueta: «Día 2 · 16:30». Título: «Tate Modern,» / «obra a obra.» Dato: «Con guía del museo. La colección no cobra entrada.» | El plan del día 2. Tiene que leerse la fila «16:30 Tate Modern», con «Museo» y su píldora «Guía del museo». | «Día dos. A las cuatro y media, la Tate Modern, con guía obra a obra.» |
 | 6 | 18,2–26,6 | El sitio de la parada 1 de la guía. Se elige después de grabar, cuando se sepa cuál es. **Foto real** de ese sitio. IA no. | Etiqueta: «Con audioguía». Título: «El paseo lleva» / «audioguía.» Debajo, pequeño: «Paseo por el centro histórico y Westminster, día 1». Al segundo y medio, el título deja sitio a «La audioguía» y a la frase, palabra a palabra, según suena. | La guía del paseo. Primero, el plan del día 1: la fila de las 10:30 y el toque en «Iniciar tour». Corte. Después, la parada 1: su número, su nombre, la fila «Audioguía» y el toque de reproducir. | «Y el paseo por Westminster lleva audioguía.» Después habla la audioguía, con su voz: una frase de la app, de 16 palabras y 6 segundos como mucho. No se inventa (parte 5). |
 | 7 | 26,6–31,6 | La imagen del gancho, otra vez. | Título: «¿Y el día 3?» / «Está en la app.» | «Viajes listos»: la hoja del viaje de Londres. Tienen que leerse «Londres», «3 días» y el botón «Copiar a mis viajes». El botón no se toca. | «El viaje entero, de tres días, está en la app, listo para copiar.» |
 | 8 | 31,6–36,6 | El fondo liso de la casa. Sin foto. | El cierre (parte 3). | Sin móvil. | «Desde dos euros con noventa y nueve el viaje. Sin suscripción.» |
@@ -87,7 +87,7 @@ Son 80 palabras, sin contar la frase de la audioguía.
 > Así te lo organiza Nomad.
 > Día uno. A la una y cuarto, comida en Dishoom. A mediodía se entra sin reserva.
 > A las seis, el Soho y Chinatown.
-> Día dos. A las tres, la Tate Modern, con guía obra a obra.
+> Día dos. A las cuatro y media, la Tate Modern, con guía obra a obra.
 > Y el paseo por Westminster lleva audioguía.
 > *(Aquí habla la audioguía, con su voz. La frase se copia de la app al grabar.)*
 > El viaje entero, de tres días, está en la app, listo para copiar.
@@ -122,7 +122,7 @@ El pie, sin emojis ni almohadillas:
 >
 > Día 1. A las 10:30, paseo por el centro histórico y Westminster, con audioguía de voz natural. A las 13:15, comida en Dishoom Covent Garden: a mediodía se entra sin reserva. A las 18:00, paseo por el Soho y Chinatown.
 >
-> Día 2. A las 15:00, la Tate Modern, con guía del museo obra a obra. La colección no cobra entrada. Viernes y sábado abre hasta las 21:00.
+> Día 2. A las 16:30, la Tate Modern, con guía del museo obra a obra. La colección no cobra entrada. Viernes y sábado abre hasta las 21:00.
 >
 > Así te lo organiza Nomad: el plan día a día, con sus horas.
 >
@@ -153,7 +153,7 @@ Lo que el contraste encontró mal. Aplicarlo es decisión tuya: es escribir en l
 | Torre de Londres (día 2, 09:30) | 34 EUR | 38 libras, unos 45 €. En la nota: domingo y lunes abre a las 10:00, y la entrada se compra con hora | https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/ |
 | Catedral de San Pablo (día 2, 17:30) | 23 EUR, de 17:30 a 19:00 | A esa hora está cerrada: la última entrada es a las 16:00. Cambiar el orden de la tarde: San Pablo a las 14:45 y la Tate Modern después, de 16:30 a 18:00. Precio: 27 libras, unos 32 €. En la nota: los domingos no se visita | https://www.stpauls.co.uk/visit-us |
 
-- **Ese cambio de orden mueve la Tate Modern de las 15:00 a las 16:30.** Si se aplica, la etiqueta del plano 5, la voz («a las tres») y el pie cambian con ella.
+- **Ese cambio de orden mueve la Tate Modern de las 15:00 a las 16:30.** Aplicado el 18-dic (NOMAD#484): la etiqueta del plano 5, la voz y el pie ya dicen 16:30.
 - La web de la Torre rechaza la lectura automática. El precio sale de lo que el buscador lee en ella, y otra página oficial sin fecha aún enseña 37 libras. Hay que abrir el enlace a mano antes de cambiar la fila.
 
 Lo que está «a medias» y las tomas enseñarían. El plan pinta el día entero, no una fila suelta:
