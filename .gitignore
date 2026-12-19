@@ -34,3 +34,7 @@ piezas/historias-animadas/primer-viaje-gratis/assets/musica/m1.*
 piezas/historias-animadas/primer-viaje-gratis/assets/musica/*.txt
 # Las fotos de Roma son del banco: variantes.sh las copia aquí para el render.
 piezas/historias-animadas/primer-viaje-gratis/assets/fotos/
+# Y las de la serie «48 horas en…»: trozos de los viajes listos copiados en la cuenta demo. Los fondos no:
+# son cortes de Mixkit y Commons que hacer.py rehace desde los originales (piezas/48-horas/METRAJE.md).
+!piezas/historias-animadas/48h-*/assets/tomas/*.mp4
+piezas/historias-animadas/48h-*/assets/fondos/

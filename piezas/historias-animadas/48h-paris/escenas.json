@@ -1,0 +1,265 @@
+{
+  "id": "48h-paris",
+  "titulo": "48 horas en París",
+  "firma": "48 horas en París",
+  "gancho": [
+    "48 horas",
+    "en París.",
+    "Ya organizadas."
+  ],
+  "cortes": {
+    "p1": 0,
+    "p2": 2.4,
+    "p3": 4.4,
+    "p4": 9.2,
+    "p5": 13.6,
+    "p6": 18.0,
+    "cita": 19.5,
+    "p7": 26.0,
+    "cierre": 31.0,
+    "fin": 36.0,
+    "palabra": 0.32
+  },
+  "planos": [
+    {
+      "id": "p1",
+      "de": "p1",
+      "a": "p2",
+      "fondo": "gancho-1"
+    },
+    {
+      "id": "p2",
+      "de": "p2",
+      "a": "p3",
+      "fondo": "gancho-2",
+      "titulo": [
+        "Así te lo organiza Nomad:",
+        "día a día, con sus horas."
+      ],
+      "chico": true
+    },
+    {
+      "id": "p3",
+      "de": "p3",
+      "a": "p4",
+      "fondo": "notre-dame",
+      "etiqueta": "Día 1 · 16:45",
+      "titulo": [
+        "Notre-Dame,",
+        "por dentro."
+      ],
+      "dato": "La entrada no se paga. La reserva es opcional."
+    },
+    {
+      "id": "p4",
+      "de": "p4",
+      "a": "p5",
+      "fondo": "procope",
+      "etiqueta": "Día 1 · 20:30",
+      "titulo": [
+        "Cena en",
+        "Le Procope."
+      ],
+      "dato": "Se presenta como el café más antiguo de París, de 1686."
+    },
+    {
+      "id": "p5",
+      "de": "p5",
+      "a": "p6",
+      "fondo": "louvre",
+      "etiqueta": "Día 2 · 09:30",
+      "titulo": [
+        "El Louvre,",
+        "obra a obra."
+      ],
+      "dato": "Con guía del museo. Cierra los martes."
+    },
+    {
+      "id": "p6",
+      "de": "p6",
+      "a": "p7",
+      "fondo": "parada-1",
+      "etiqueta": "Con audioguía",
+      "titulo": [
+        "El paseo lleva",
+        "audioguía."
+      ],
+      "pie": "Paseo por las Tullerías, día 2, 15:00",
+      "cita": [
+        "En 1564, Catalina de Médici",
+        "ordenó levantar un palacio",
+        "fuera de las murallas",
+        "medievales de París."
+      ]
+    },
+    {
+      "id": "p7",
+      "de": "p7",
+      "a": "cierre",
+      "fondo": "gancho-3",
+      "titulo": [
+        "¿Y el día 3?",
+        "Está en la app."
+      ]
+    }
+  ],
+  "fondos": {
+    "gancho-1": {
+      "tipo": "video",
+      "fuente": "mixkit-4145.mp4",
+      "desde": 0,
+      "x": 0.8,
+      "dura": 2.4,
+      "origen": "Mixkit 4145, «The Eiffel Tower and the buildings near it», Stock Video Free License"
+    },
+    "gancho-2": {
+      "tipo": "video",
+      "fuente": "mixkit-4145.mp4",
+      "desde": 2.4,
+      "x": 0.82,
+      "origen": "Mixkit 4145"
+    },
+    "notre-dame": {
+      "tipo": "video",
+      "fuente": "mixkit-4329.mp4",
+      "desde": 2,
+      "x": 0.42,
+      "origen": "Mixkit 4329, «The surroundings of Notre Dame Cathedral», Stock Video Free License. De antes del incendio de 2019: la aguja se rehízo igual"
+    },
+    "procope": {
+      "tipo": "video",
+      "fuente": "mixkit-4350.mp4",
+      "desde": 3,
+      "x": 0.45,
+      "origen": "Mixkit 4350, «Urban coffee shop», Stock Video Free License. No es Le Procope: es una terraza de noche, sin rótulo"
+    },
+    "louvre": {
+      "tipo": "foto",
+      "fuente": "commons-louvre-cour-carree.jpg",
+      "x": 0.42,
+      "y": 0.5,
+      "origen": "Wikimedia Commons, «Cour Carrée in Louvre Palace (28006726830).jpg», CC0. El Pabellón del Reloj, sin la pirámide"
+    },
+    "parada-1": {
+      "tipo": "foto",
+      "fuente": "commons-louvre-cour-carree.jpg",
+      "x": 0.86,
+      "origen": "Wikimedia Commons, «Cour Carrée in Louvre Palace (28006726830).jpg», CC0. La parada 1 del paseo es el Cour Carrée: la misma foto que el plano 5, por el ala derecha",
+      "y": 0.5
+    },
+    "gancho-3": {
+      "tipo": "video",
+      "fuente": "mixkit-4145.mp4",
+      "desde": 5,
+      "x": 0.85,
+      "origen": "Mixkit 4145"
+    }
+  },
+  "tomas": [
+    {
+      "id": "t1",
+      "de": "p1",
+      "a": "p2",
+      "fichero": "recorrido-48h-paris-plan.mp4",
+      "trozos": [
+        [
+          38.8,
+          41.2
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t2",
+      "de": "p2",
+      "a": "p3",
+      "fichero": "recorrido-48h-paris-plan.mp4",
+      "trozos": [
+        [
+          41.2,
+          43.2
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t3",
+      "de": "p3",
+      "a": "p4",
+      "fichero": "recorrido-48h-paris-plan.mp4",
+      "trozos": [
+        [
+          46.0,
+          49.6
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t4",
+      "de": "p4",
+      "a": "p5",
+      "fichero": "recorrido-48h-paris-plan.mp4",
+      "trozos": [
+        [
+          49.6,
+          54.0
+        ]
+      ],
+      "y0": 420
+    },
+    {
+      "id": "t5",
+      "de": "p5",
+      "a": "p6",
+      "fichero": "recorrido-48h-paris-paseo.mp4",
+      "trozos": [
+        [
+          24,
+          28.4
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t6",
+      "de": "p6",
+      "a": "p7",
+      "fichero": "recorrido-48h-paris-paseo.mp4",
+      "trozos": [
+        [
+          99.6,
+          104.2
+        ],
+        [
+          105,
+          111.4
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t7",
+      "de": "p7",
+      "a": "cierre",
+      "fichero": "recorrido-48h-paris-listos.mp4",
+      "trozos": [
+        [
+          25,
+          29
+        ],
+        [
+          33.2,
+          36.7
+        ]
+      ],
+      "y0": 330
+    }
+  ],
+  "cierre": [
+    "Nomad: guía de viajes",
+    "El viaje entero está en la app, listo para copiar.",
+    "Desde 2,99 € el viaje. Sin suscripción.",
+    "Enlace en el perfil"
+  ]
+}

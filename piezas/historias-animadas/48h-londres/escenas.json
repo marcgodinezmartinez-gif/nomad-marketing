@@ -1,0 +1,269 @@
+{
+  "id": "48h-londres",
+  "titulo": "48 horas en Londres",
+  "firma": "48 horas en Londres",
+  "gancho": [
+    "48 horas",
+    "en Londres.",
+    "Ya organizadas."
+  ],
+  "cortes": {
+    "p1": 0,
+    "p2": 2.4,
+    "p3": 4.4,
+    "p4": 10.2,
+    "p5": 13.2,
+    "p6": 18.2,
+    "cita": 19.7,
+    "p7": 26.6,
+    "cierre": 31.6,
+    "fin": 36.6,
+    "palabra": 0.32
+  },
+  "planos": [
+    {
+      "id": "p1",
+      "de": "p1",
+      "a": "p2",
+      "fondo": "gancho-1"
+    },
+    {
+      "id": "p2",
+      "de": "p2",
+      "a": "p3",
+      "fondo": "gancho-2",
+      "titulo": [
+        "Así te lo organiza Nomad:",
+        "día a día, con sus horas."
+      ],
+      "chico": true
+    },
+    {
+      "id": "p3",
+      "de": "p3",
+      "a": "p4",
+      "fondo": "comida",
+      "etiqueta": "Día 1 · 13:15",
+      "titulo": [
+        "Comida en",
+        "Dishoom."
+      ],
+      "dato": "En Covent Garden. A mediodía se entra sin reserva."
+    },
+    {
+      "id": "p4",
+      "de": "p4",
+      "a": "p5",
+      "fondo": "chinatown",
+      "etiqueta": "Día 1 · 18:00",
+      "titulo": [
+        "Paseo por el Soho",
+        "y Chinatown."
+      ]
+    },
+    {
+      "id": "p5",
+      "de": "p5",
+      "a": "p6",
+      "fondo": "tate",
+      "etiqueta": "Día 2 · 16:30",
+      "titulo": [
+        "Tate Modern,",
+        "obra a obra."
+      ],
+      "dato": "Con guía del museo. La colección no cobra entrada."
+    },
+    {
+      "id": "p6",
+      "de": "p6",
+      "a": "p7",
+      "fondo": "parada-1",
+      "etiqueta": "Con audioguía",
+      "titulo": [
+        "El paseo lleva",
+        "audioguía."
+      ],
+      "pie": "Paseo por el centro histórico y Westminster, día 1",
+      "cita": [
+        "A principios del siglo XIX,",
+        "este espacio albergaba",
+        "los establos reales."
+      ]
+    },
+    {
+      "id": "p7",
+      "de": "p7",
+      "a": "cierre",
+      "fondo": "gancho-3",
+      "titulo": [
+        "¿Y el día 3?",
+        "Está en la app."
+      ]
+    }
+  ],
+  "fondos": {
+    "gancho-1": {
+      "tipo": "video",
+      "fuente": "mixkit-4079.mp4",
+      "desde": 0,
+      "x": 0.38,
+      "dura": 2.4,
+      "origen": "Mixkit 4079, «Big Ben clock time lapse», Stock Video Free License"
+    },
+    "gancho-2": {
+      "tipo": "video",
+      "fuente": "mixkit-4079.mp4",
+      "desde": 2.4,
+      "x": 0.38,
+      "origen": "Mixkit 4079"
+    },
+    "comida": {
+      "tipo": "video",
+      "fuente": "mixkit-4150.mp4",
+      "desde": 0,
+      "x": 0.35,
+      "origen": "Mixkit 4150, la noria y el Támesis de día, Stock Video Free License. No es Dishoom: Londres a mediodía. Commons, la galería de la mesa con platos, contestó 429 el 18 y el 19-dic"
+    },
+    "chinatown": {
+      "tipo": "video",
+      "fuente": "mixkit-4261.mp4",
+      "desde": 0,
+      "x": 0.5,
+      "vel": 1,
+      "origen": "Mixkit 4261, «Chinatown at night time», Stock Video Free License. La puerta de Gerrard Street"
+    },
+    "tate": {
+      "tipo": "foto",
+      "fuente": "commons-tate-turbine-hall.jpg",
+      "x": 0.5,
+      "y": 0.5,
+      "origen": "Wikimedia Commons, «Tate Modern, Turbine Hall 2026-08-17.jpg», CC0. La sala de entrada, sin obras"
+    },
+    "parada-1": {
+      "tipo": "video",
+      "fuente": "mixkit-4459.mp4",
+      "x": 0.36,
+      "origen": "Mixkit 4459, Trafalgar Square de día, Stock Video Free License. La parada 1 del paseo es Trafalgar Square",
+      "desde": 0,
+      "vel": 0.6
+    },
+    "gancho-3": {
+      "tipo": "video",
+      "fuente": "mixkit-4079.mp4",
+      "desde": 5,
+      "x": 0.38,
+      "origen": "Mixkit 4079"
+    }
+  },
+  "tomas": [
+    {
+      "id": "t1",
+      "de": "p1",
+      "a": "p2",
+      "fichero": "recorrido-48h-londres-plan.mp4",
+      "trozos": [
+        [
+          30,
+          32.4
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t2",
+      "de": "p2",
+      "a": "p3",
+      "fichero": "recorrido-48h-londres-plan.mp4",
+      "trozos": [
+        [
+          32.4,
+          34.4
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t3",
+      "de": "p3",
+      "a": "p4",
+      "fichero": "recorrido-48h-londres-lugares.mp4",
+      "trozos": [
+        [
+          29,
+          32
+        ],
+        [
+          33.4,
+          37.4
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t4",
+      "de": "p4",
+      "a": "p5",
+      "fichero": "recorrido-48h-londres-plan.mp4",
+      "trozos": [
+        [
+          44,
+          48
+        ]
+      ],
+      "y0": 450
+    },
+    {
+      "id": "t5",
+      "de": "p5",
+      "a": "p6",
+      "fichero": "recorrido-48h-londres-plan.mp4",
+      "trozos": [
+        [
+          78,
+          83
+        ]
+      ],
+      "y0": 420
+    },
+    {
+      "id": "t6",
+      "de": "p6",
+      "a": "p7",
+      "fichero": "recorrido-48h-londres-paseo.mp4",
+      "trozos": [
+        [
+          104,
+          110
+        ],
+        [
+          113.5,
+          118.5
+        ]
+      ],
+      "y0": 330
+    },
+    {
+      "id": "t7",
+      "de": "p7",
+      "a": "cierre",
+      "fichero": "recorrido-48h-londres-listos.mp4",
+      "trozos": [
+        [
+          28.5,
+          32
+        ],
+        [
+          34,
+          37.5
+        ]
+      ],
+      "y0": 330
+    }
+  ],
+  "cierre": [
+    "Nomad: guía de viajes",
+    "El viaje entero está en la app, listo para copiar.",
+    "Desde 2,99 € el viaje. Sin suscripción.",
+    "Enlace en el perfil"
+  ]
+}

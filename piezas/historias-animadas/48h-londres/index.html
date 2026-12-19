@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Nomad &middot; 48 horas en Londres</title>
+    <link rel="stylesheet" href="assets/fuentes.css" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; padding: 0; background: #100E0B; }
+      .serif { font-family: 'Instrument Serif'; font-weight: 400; }
+      .sans  { font-family: 'Instrument Sans'; }
+
+      /* LA SERIE «48 HORAS EN…» (19-dic). La escribe 48h/hacer.py desde escenas.json: no se edita a mano.
+         Es el molde de puente-cerdanya: detrás una imagen, arriba la etiqueta y la frase, y el móvil con la app
+         GRABADA. El móvil está desde el primer fotograma. Sin voz ni música.
+         Todo texto entre y=230 e y=1480 y entre x=84 y x=900: un mismo vídeo para reel e historia. */
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #100E0B; color: #FFFDF9; }
+      #dia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #100E0B; }
+      .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; object-fit: cover; }
+      #velo { position: absolute; left: 0; top: 0; width: 1080px; height: 1100px;
+              background: linear-gradient(180deg, rgba(16,14,11,.86) 0%, rgba(16,14,11,.74) 45%, rgba(16,14,11,.38) 78%, rgba(16,14,11,0) 100%); }
+
+      /* El gancho: las tres líneas, desde el fotograma 0. */
+      .h { position: absolute; left: 84px; margin: 0; width: 816px; line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+           text-shadow: 0 4px 34px rgba(0,0,0,.45); }
+      #g-1 { top: 300px; font-size: 150px; }
+      #g-2 { top: 450px; font-size: 150px; color: #9BE6D2; }
+      #g-3 { position: absolute; left: 84px; top: 624px; margin: 0; width: 816px; font-size: 50px; line-height: 60px; font-weight: 700;
+             white-space: nowrap; text-shadow: 0 3px 24px rgba(0,0,0,.6); }
+
+      /* La firma, desde el plano 2. */
+      #m-icono { position: absolute; left: 84px; top: 236px; width: 56px; height: 56px; border-radius: 13px;
+                 background: url(assets/icono-app.png) center / cover no-repeat; }
+      #m-nombre { position: absolute; left: 156px; top: 242px; margin: 0; font-size: 34px; line-height: 44px; font-weight: 700; white-space: nowrap; }
+      #m-viaje { position: absolute; left: 290px; top: 244px; margin: 0; font-size: 30px; line-height: 42px; font-weight: 600;
+                 color: #9BE6D2; white-space: nowrap; }
+
+      .hora { position: absolute; left: 84px; top: 326px; margin: 0; padding: 10px 26px; border-radius: 32px; background: #FFFDF9;
+              color: #100E0B; font-size: 36px; line-height: 46px; font-weight: 700; white-space: nowrap; }
+      .dt { position: absolute; left: 84px; margin: 0; width: 816px; font-size: 112px; line-height: 1.02; letter-spacing: -.02em;
+            white-space: nowrap; text-shadow: 0 4px 34px rgba(0,0,0,.45); }
+      .dt.a { top: 420px; } .dt.b { top: 536px; }
+      .dt.chico { font-size: 84px; } .dt.chico.a { top: 340px; } .dt.chico.b { top: 430px; }
+      .dato { position: absolute; left: 84px; top: 664px; margin: 0; width: 816px; font-size: 38px; line-height: 46px; font-weight: 600;
+              white-space: nowrap; color: rgba(255,253,249,.94); text-shadow: 0 3px 24px rgba(0,0,0,.6); }
+      .pie { position: absolute; left: 84px; top: 664px; margin: 0; width: 816px; font-size: 32px; line-height: 40px; font-weight: 600;
+             white-space: nowrap; color: #9BE6D2; text-shadow: 0 3px 24px rgba(0,0,0,.6); }
+      /* Lo que dice la audioguía, en el sitio de la frase, palabra a palabra. */
+      #q-rotulo { position: absolute; left: 84px; top: 400px; margin: 0; font-size: 28px; line-height: 36px; font-weight: 700;
+                  letter-spacing: .14em; text-transform: uppercase; color: #9BE6D2; white-space: nowrap; }
+      .q { position: absolute; left: 84px; margin: 0; width: 816px; font-size: 52px; line-height: 64px; font-weight: 600;
+           white-space: nowrap; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+      .q span { opacity: .55; }
+
+      #movil { position: absolute; left: 200px; top: 730px; width: 680px; height: 1300px; border-radius: 70px 70px 0 0;
+               overflow: hidden; background: #FEFCF9; box-shadow: 0 0 0 13px #100E0B, 0 40px 120px rgba(0,0,0,.55); }
+      .toma { position: absolute; left: 0; top: 0; width: 680px; display: block; }
+
+      /* El cierre, sin tiendas. */
+      #cierre { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F5F0E8; color: #100E0B; }
+      #c-icono { position: absolute; left: 440px; top: 500px; width: 200px; height: 200px; display: block;
+                 border-radius: 45px; box-shadow: 0 24px 60px rgba(16,14,11,.22); }
+      #c-1 { position: absolute; left: 84px; top: 760px; width: 912px; margin: 0; text-align: center;
+             font-size: 92px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+      .c-l { position: absolute; left: 180px; width: 720px; margin: 0; text-align: center; white-space: nowrap; }
+      #c-2 { top: 900px; font-size: 42px; line-height: 54px; font-weight: 700; color: #106A63; }
+      #c-3 { top: 990px; font-size: 36px; line-height: 46px; font-weight: 500; color: rgba(16,14,11,.76); }
+      #c-4 { top: 1140px; font-size: 36px; line-height: 46px; font-weight: 600; color: rgba(16,14,11,.78); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="48h-londres" data-start="0" data-width="1080" data-height="1920" data-duration="36.6">
+      <div id="dia">
+        <video id="f-p1" class="foto clip" src="assets/fondos/gancho-1.mp4" data-start="0" data-duration="2.4" muted playsinline></video>
+        <video id="f-p2" class="foto clip" src="assets/fondos/gancho-2.mp4" data-start="2.4" data-duration="2.0" muted playsinline></video>
+        <video id="f-p3" class="foto clip" src="assets/fondos/comida.mp4" data-start="4.4" data-duration="5.8" muted playsinline></video>
+        <video id="f-p4" class="foto clip" src="assets/fondos/chinatown.mp4" data-start="10.2" data-duration="3.0" muted playsinline></video>
+        <img id="f-p5" class="foto" src="assets/fondos/tate.jpg" alt="" />
+        <video id="f-p6" class="foto clip" src="assets/fondos/parada-1.mp4" data-start="18.2" data-duration="8.4" muted playsinline></video>
+        <video id="f-p7" class="foto clip" src="assets/fondos/gancho-3.mp4" data-start="26.6" data-duration="5.0" muted playsinline></video>
+        <div id="velo"></div>
+        <p id="g-1" class="h serif">48 horas</p>
+        <p id="g-2" class="h serif">en Londres.</p>
+        <p id="g-3" class="sans">Ya organizadas.</p>
+        <div id="m-icono"></div>
+        <p id="m-nombre" class="sans">Nomad</p>
+        <p id="m-viaje" class="sans">&middot; 48 horas en Londres</p>
+        <p id="t-p2-a" class="dt chico a serif">Así te lo organiza Nomad:</p>
+        <p id="t-p2-b" class="dt chico b serif">día a día, con sus horas.</p>
+        <p id="h-p3" class="hora sans">Día 1 · 13:15</p>
+        <p id="t-p3-a" class="dt a serif">Comida en</p>
+        <p id="t-p3-b" class="dt b serif">Dishoom.</p>
+        <p id="d-p3" class="dato sans">En Covent Garden. A mediodía se entra sin reserva.</p>
+        <p id="h-p4" class="hora sans">Día 1 · 18:00</p>
+        <p id="t-p4-a" class="dt a serif">Paseo por el Soho</p>
+        <p id="t-p4-b" class="dt b serif">y Chinatown.</p>
+        <p id="h-p5" class="hora sans">Día 2 · 16:30</p>
+        <p id="t-p5-a" class="dt a serif">Tate Modern,</p>
+        <p id="t-p5-b" class="dt b serif">obra a obra.</p>
+        <p id="d-p5" class="dato sans">Con guía del museo. La colección no cobra entrada.</p>
+        <p id="h-p6" class="hora sans">Con audioguía</p>
+        <p id="t-p6-a" class="dt a serif">El paseo lleva</p>
+        <p id="t-p6-b" class="dt b serif">audioguía.</p>
+        <p id="p-p6" class="pie sans">Paseo por el centro histórico y Westminster, día 1</p>
+        <p id="q-rotulo" class="sans">La audiogu&iacute;a</p>
+        <p id="q-0" class="q sans" style="top: 448px;"><span>A</span> <span>principios</span> <span>del</span> <span>siglo</span> <span>XIX,</span></p>
+        <p id="q-1" class="q sans" style="top: 512px;"><span>este</span> <span>espacio</span> <span>albergaba</span></p>
+        <p id="q-2" class="q sans" style="top: 576px;"><span>los</span> <span>establos</span> <span>reales.</span></p>
+        <p id="t-p7-a" class="dt a serif">¿Y el día 3?</p>
+        <p id="t-p7-b" class="dt b serif">Está en la app.</p>
+        <div id="movil" data-layout-allow-overflow>
+          <video id="toma-t1" class="toma clip" src="assets/tomas/t1.mp4" data-start="0" data-duration="2.4" muted playsinline></video>
+          <video id="toma-t2" class="toma clip" src="assets/tomas/t2.mp4" data-start="2.4" data-duration="2.0" muted playsinline></video>
+          <video id="toma-t3" class="toma clip" src="assets/tomas/t3.mp4" data-start="4.4" data-duration="5.8" muted playsinline></video>
+          <video id="toma-t4" class="toma clip" src="assets/tomas/t4.mp4" data-start="10.2" data-duration="3.0" muted playsinline></video>
+          <video id="toma-t5" class="toma clip" src="assets/tomas/t5.mp4" data-start="13.2" data-duration="5.0" muted playsinline></video>
+          <video id="toma-t6" class="toma clip" src="assets/tomas/t6.mp4" data-start="18.2" data-duration="8.4" muted playsinline></video>
+          <video id="toma-t7" class="toma clip" src="assets/tomas/t7.mp4" data-start="26.6" data-duration="5.0" muted playsinline></video>
+        </div>
+      </div>
+      <div id="cierre">
+        <img id="c-icono" src="assets/icono-app.png" alt="" />
+        <p id="c-1" class="serif">Nomad: guía de viajes</p>
+        <p id="c-2" class="c-l sans">El viaje entero está en la app, listo para copiar.</p>
+        <p id="c-3" class="c-l sans">Desde 2,99 &euro; el viaje. Sin suscripción.</p>
+        <p id="c-4" class="c-l sans">Enlace en el perfil</p>
+      </div>
+    </div>
+    <script>
+      // Una sola línea de tiempo, pausada, registrada DESPUÉS de que carguen las fuentes. Estado inicial dentro del
+      // fromTo, nunca en CSS. Los cortes, en seco.
+      window.REEL = {"planos": [{"id": "p1", "de": 0, "a": 2.4, "etiqueta": false, "titulo": false, "dato": false, "pie": false, "cita": false, "tipo": "video"}, {"id": "p2", "de": 2.4, "a": 4.4, "etiqueta": false, "titulo": true, "dato": false, "pie": false, "cita": false, "tipo": "video"}, {"id": "p3", "de": 4.4, "a": 10.2, "etiqueta": true, "titulo": true, "dato": true, "pie": false, "cita": false, "tipo": "video"}, {"id": "p4", "de": 10.2, "a": 13.2, "etiqueta": true, "titulo": true, "dato": false, "pie": false, "cita": false, "tipo": "video"}, {"id": "p5", "de": 13.2, "a": 18.2, "etiqueta": true, "titulo": true, "dato": true, "pie": false, "cita": false, "tipo": "foto"}, {"id": "p6", "de": 18.2, "a": 26.6, "etiqueta": true, "titulo": true, "dato": false, "pie": true, "cita": true, "tipo": "video"}, {"id": "p7", "de": 26.6, "a": 31.6, "etiqueta": false, "titulo": true, "dato": false, "pie": false, "cita": false, "tipo": "video"}], "tomas": [{"id": "t1", "de": 0, "a": 2.4}, {"id": "t2", "de": 2.4, "a": 4.4}, {"id": "t3", "de": 4.4, "a": 10.2}, {"id": "t4", "de": 10.2, "a": 13.2}, {"id": "t5", "de": 13.2, "a": 18.2}, {"id": "t6", "de": 18.2, "a": 26.6}, {"id": "t7", "de": 26.6, "a": 31.6}], "cortes": {"p1": 0, "p2": 2.4, "p3": 4.4, "p4": 10.2, "p5": 13.2, "p6": 18.2, "cita": 19.7, "p7": 26.6, "cierre": 31.6, "fin": 36.6, "palabra": 0.32}};
+      document.fonts.ready.then(function () {
+        var R = window.REEL, C = R.cortes, FIN = C.fin, Z = C.cierre;
+        var tl = gsap.timeline({ paused: true });
+        var IN = { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" };
+        function a(id) { return document.getElementById(id); }
+        function corta(sel, t) { tl.to(sel, { autoAlpha: 0, duration: 0 }, t); }
+        function aparece(sel, t) { tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0 }, t); }
+        function entra(sel, t, dy) { tl.fromTo(sel, { autoAlpha: 0, y: dy || 24 }, Object.assign({}, IN), t); }
+        function ajusta(ids, tope) {
+          var ancho = 0, tam = parseFloat(getComputedStyle(a(ids[0])).fontSize);
+          ids.forEach(function (id) {
+            var r = document.createRange(); r.selectNodeContents(a(id));
+            ancho = Math.max(ancho, r.getBoundingClientRect().width);
+          });
+          if (ancho > tope) ids.forEach(function (id) { a(id).style.fontSize = Math.floor(tam * tope / ancho) + "px"; });
+        }
+        var lineasQ = Array.prototype.map.call(document.querySelectorAll(".q"), function (p) { return p.id; });
+        var pares = [["g-1", "g-2"], ["g-3"]];
+        R.planos.forEach(function (p) {
+          if (p.titulo) pares.push(["t-" + p.id + "-a", "t-" + p.id + "-b"]);
+          if (p.dato) pares.push(["d-" + p.id]);
+          if (p.pie) pares.push(["p-" + p.id]);
+        });
+        if (lineasQ.length) pares.push(lineasQ);
+        pares.forEach(function (par) { ajusta(par, 812); });
+        ["c-1", "c-2", "c-3", "c-4"].forEach(function (id) { ajusta([id], id === "c-1" ? 900 : 716); });
+        a("m-viaje").style.left = Math.round(156 + a("m-nombre").getBoundingClientRect().width + 16) + "px";
+
+        // ── El gancho: el título y el móvil, quietos desde el fotograma 0 ────────
+        var P2 = R.planos[1].de;
+        corta(["#g-1", "#g-2", "#g-3"], P2);
+        gsap.set(["#m-icono", "#m-nombre", "#m-viaje"], { autoAlpha: 0 });
+        entra(["#m-icono", "#m-nombre", "#m-viaje"], P2, 12);
+        corta(["#m-icono", "#m-nombre", "#m-viaje"], Z);
+
+        // ── Los planos ─────────────────────────────────────────────────────────
+        R.planos.forEach(function (p, k) {
+          var f = "#f-" + p.id;
+          if (k > 0) aparece(f, p.de);
+          corta(f, p.a);
+          if (p.etiqueta) {
+            tl.fromTo("#h-" + p.id, { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, p.de);
+            corta("#h-" + p.id, p.a);
+          }
+          if (p.titulo) {
+            entra("#t-" + p.id + "-a", p.de + 0.02, 30); entra("#t-" + p.id + "-b", p.de + 0.12, 30);
+            corta(["#t-" + p.id + "-a", "#t-" + p.id + "-b"], p.cita ? C.cita - 0.12 : p.a);
+          }
+          if (p.dato) { entra("#d-" + p.id, p.de + 0.3, 16); corta("#d-" + p.id, p.a); }
+          if (p.pie) { entra("#p-" + p.id, p.de + 0.3, 16); corta("#p-" + p.id, p.cita ? C.cita - 0.12 : p.a); }
+          if (p.cita) {
+            var sel = ["#q-rotulo"].concat(lineasQ.map(function (id) { return "#" + id; }));
+            gsap.set(sel, { autoAlpha: 0 });
+            entra("#q-rotulo", C.cita - 0.1, 14);
+            tl.fromTo(sel.slice(1), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: "none" }, C.cita - 0.08);
+            var n = 0;
+            document.querySelectorAll(".q span").forEach(function (sp) {
+              tl.fromTo(sp, { opacity: 0.55 }, { opacity: 1, duration: 0.14, ease: "none" }, C.cita + 0.15 + n * C.palabra);
+              n += 1;
+            });
+            if (C.cita + 0.15 + n * C.palabra > p.a + 0.01) throw new Error("la audioguía no cabe: " + n + " palabras");
+            sel.forEach(function (s) { corta(s, p.a); });
+          }
+        });
+        R.tomas.forEach(function (t) {
+          if (!a("toma-" + t.id)) throw new Error("falta la toma " + t.id + ": hacer.py tomas");
+          aparece("#toma-" + t.id, t.de); corta("#toma-" + t.id, t.a);
+        });
+        corta("#movil", Z);
+
+        // ── El cierre, quieto desde que acaba de entrar ────────────────────────
+        aparece("#cierre", Z);
+        corta("#dia", Z);
+        tl.fromTo("#c-icono", { autoAlpha: 0, y: 30, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, Z);
+        tl.fromTo("#c-1", { autoAlpha: 0, y: 24 }, Object.assign({}, IN), Z + 0.1);
+        ["#c-2", "#c-3"].forEach(function (s, k) { tl.fromTo(s, { autoAlpha: 0, y: 16 }, Object.assign({}, IN), Z + 0.3 + 0.08 * k); });
+        tl.fromTo("#c-4", { autoAlpha: 0, y: 16 }, Object.assign({}, IN), Z + 0.6);
+        tl.set({}, {}, FIN);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["48h-londres"] = tl;
+        if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+      });
+    </script>
+  </body>
+</html>
