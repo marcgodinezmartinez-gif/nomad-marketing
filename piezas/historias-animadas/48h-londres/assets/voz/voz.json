@@ -1,0 +1,74 @@
+{
+ "p1": {
+  "fichero": "p1.wav",
+  "entra": 0.15,
+  "voz": "Sulafat",
+  "dura": 2.75,
+  "texto": "Cuarenta y ocho horas en Londres, ya organizadas.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p2": {
+  "fichero": "p2.wav",
+  "entra": 3.4,
+  "voz": "Sulafat",
+  "dura": 1.5,
+  "texto": "Así te lo organiza Nomad.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p3": {
+  "fichero": "p3.wav",
+  "entra": 5.4,
+  "voz": "Sulafat",
+  "dura": 4.93,
+  "texto": "Día uno. A la una y cuarto, comida en Dishoom. A mediodía se entra sin reserva.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p4": {
+  "fichero": "p4.wav",
+  "entra": 10.93,
+  "voz": "Sulafat",
+  "dura": 2.49,
+  "texto": "A las seis, el Soho y Chinatown.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p5": {
+  "fichero": "p5.wav",
+  "entra": 14.02,
+  "voz": "Sulafat",
+  "dura": 4.05,
+  "texto": "Día dos. A las cuatro y media, la Tate Modern, con guía obra a obra.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p6": {
+  "fichero": "p6.wav",
+  "entra": 18.67,
+  "voz": "Sulafat",
+  "dura": 2.35,
+  "texto": "Y el paseo por Westminster lleva audioguía.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "cita": {
+  "fichero": "cita.wav",
+  "entra": 21.52,
+  "voz": "Charon",
+  "dura": 4.36,
+  "texto": "A principios del siglo XIX, este espacio albergaba los establos reales.",
+  "tono": "Narra como una guía turística cercana y entusiasta, con naturalidad de conversación real, en español de España"
+ },
+ "p7": {
+  "fichero": "p7.wav",
+  "entra": 26.58,
+  "voz": "Sulafat",
+  "dura": 4.01,
+  "texto": "El viaje entero, de tres días, está en la app, listo para copiar.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "cierre": {
+  "fichero": "cierre.wav",
+  "entra": 31.29,
+  "voz": "Sulafat",
+  "dura": 3.7,
+  "texto": "Desde dos euros con noventa y nueve el viaje. Sin suscripción.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ }
+}

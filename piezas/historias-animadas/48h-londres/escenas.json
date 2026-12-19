@@ -8,17 +8,17 @@
     "Ya organizadas."
   ],
   "cortes": {
-    "p1": 0,
-    "p2": 2.4,
-    "p3": 4.4,
-    "p4": 10.2,
-    "p5": 13.2,
-    "p6": 18.2,
-    "cita": 19.7,
-    "p7": 26.6,
-    "cierre": 31.6,
-    "fin": 36.6,
-    "palabra": 0.32
+    "p1": 0.0,
+    "p2": 3.2,
+    "p3": 5.2,
+    "p4": 10.73,
+    "p5": 13.82,
+    "p6": 18.47,
+    "cita": 21.37,
+    "p7": 26.38,
+    "cierre": 31.04,
+    "fin": 36.29,
+    "palabra": 0.396
   },
   "planos": [
     {
@@ -107,13 +107,13 @@
       "fuente": "mixkit-4079.mp4",
       "desde": 0,
       "x": 0.38,
-      "dura": 2.4,
+      "dura": 3.2,
       "origen": "Mixkit 4079, «Big Ben clock time lapse», Stock Video Free License"
     },
     "gancho-2": {
       "tipo": "video",
       "fuente": "mixkit-4079.mp4",
-      "desde": 2.4,
+      "desde": 3.2,
       "x": 0.38,
       "origen": "Mixkit 4079"
     },
@@ -163,8 +163,8 @@
       "fichero": "recorrido-48h-londres-plan.mp4",
       "trozos": [
         [
-          30,
-          32.4
+          29.8,
+          33.0
         ]
       ],
       "y0": 330
@@ -176,8 +176,8 @@
       "fichero": "recorrido-48h-londres-plan.mp4",
       "trozos": [
         [
-          32.4,
-          34.4
+          33.0,
+          35.0
         ]
       ],
       "y0": 330

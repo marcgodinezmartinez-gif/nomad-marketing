@@ -1,8 +1,8 @@
 #!/bin/bash
 # Renderiza un reel de la serie «48 horas en…» y sus fotogramas de revisión. Es el variantes.sh de
-# puente-cerdanya, con los cortes leídos de <carpeta>/escenas.json. Sin pista de sonido: la música se
-# elige en Instagram. Escribe en <salida> (por defecto salida/ del repo):
-#   nomad-<id>-reel-1080x1920.mp4     sin pista de sonido
+# puente-cerdanya, con los cortes leídos de <carpeta>/escenas.json. Con la voz de assets/voz/ si la hay
+# (voz.json); sin ella, sin pista de sonido. La música se elige en Instagram. Escribe en <salida> (por defecto salida/ del repo):
+#   nomad-<id>-reel-1080x1920.mp4     con la voz, o sin pista de sonido
 #   nomad-<id>-portada-1080x1920.png  el gancho, quieto
 # Y en <carpeta>/revision/, un PNG por plano y tres con las zonas seguras dibujadas.
 # Antes: python3 -I 48h/hacer.py <carpeta> fondos | tomas | html, y bash piezas/construir.sh (las fuentes).
@@ -55,7 +55,31 @@ python3 -c "from PIL import Image;Image.open('$D/revision/01-el-gancho.png').sav
 rm -rf "$T"
 [ "${SOLO_REVISION:-}" = 1 ] && { echo "revisión en $D/revision"; rm -f "$CHECK"; exit 0; }
 ( cd "$D" && $HF render --quiet --fps 30 --video-bitrate 12M --output "$OUT/.render.mp4" >/dev/null 2>&1 )
-ffmpeg -v error -y -i "$OUT/.render.mp4" -map 0:v:0 -c:v copy -an -movflags +faststart "$OUT/nomad-$ID-reel-1080x1920.mp4"
+# La voz, si la hay: cada toma de assets/voz/ en su segundo (voz.json), con un fundido corto en cada
+# punta para que no chasque, y el conjunto a -16 LUFS. Sin voz.json sale sin pista de sonido, como antes.
+if [ -f "$D/assets/voz/voz.json" ]; then
+  FIN=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['cortes']['fin'])" "$D/escenas.json")
+  python3 - "$D/assets/voz" "$FIN" "$OUT/.voz.wav" <<'PY'
+import json, subprocess, sys
+d, fin, sal = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+V = json.load(open(f'{d}/voz.json'))
+ent, fil = [], []
+for i, (k, v) in enumerate(V.items()):
+    ent += ['-i', f"{d}/{v['fichero']}"]
+    ms = int(round(v['entra'] * 1000))
+    fil.append(f"[{i}:a]aresample=48000,afade=t=in:d=0.01,afade=t=out:st={max(0, v['dura'] - 0.04):.3f}:d=0.04,"
+               f"adelay={ms}|{ms}[a{i}]")
+n = len(V)
+grafo = ';'.join(fil) + ';' + ''.join(f'[a{i}]' for i in range(n)) + \
+        f"amix=inputs={n}:normalize=0,apad,atrim=0:{fin},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[v]"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *ent, '-filter_complex', grafo, '-map', '[v]', '-ac', '1', sal], check=True)
+PY
+  ffmpeg -v error -y -i "$OUT/.render.mp4" -i "$OUT/.voz.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+    -ar 48000 -ac 2 -shortest -movflags +faststart "$OUT/nomad-$ID-reel-1080x1920.mp4"
+  rm -f "$OUT/.voz.wav"
+else
+  ffmpeg -v error -y -i "$OUT/.render.mp4" -map 0:v:0 -c:v copy -an -movflags +faststart "$OUT/nomad-$ID-reel-1080x1920.mp4"
+fi
 rm -f "$OUT/.render.mp4"
 echo "$OUT/nomad-$ID-reel-1080x1920.mp4"
 ( cd "$D" && $HF clean >/dev/null 2>&1 || true )

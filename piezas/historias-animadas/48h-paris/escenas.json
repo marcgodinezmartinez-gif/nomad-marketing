@@ -8,17 +8,17 @@
     "Ya organizadas."
   ],
   "cortes": {
-    "p1": 0,
-    "p2": 2.4,
-    "p3": 4.4,
-    "p4": 9.2,
-    "p5": 13.6,
-    "p6": 18.0,
-    "cita": 19.5,
-    "p7": 26.0,
-    "cierre": 31.0,
-    "fin": 36.0,
-    "palabra": 0.32
+    "p1": 0.0,
+    "p2": 3.1,
+    "p3": 5.19,
+    "p4": 9.77,
+    "p5": 15.06,
+    "p6": 20.55,
+    "cita": 24.32,
+    "p7": 30.78,
+    "cierre": 35.28,
+    "fin": 40.6,
+    "palabra": 0.363
   },
   "planos": [
     {
@@ -109,13 +109,13 @@
       "fuente": "mixkit-4145.mp4",
       "desde": 0,
       "x": 0.8,
-      "dura": 2.4,
+      "dura": 3.1,
       "origen": "Mixkit 4145, «The Eiffel Tower and the buildings near it», Stock Video Free License"
     },
     "gancho-2": {
       "tipo": "video",
       "fuente": "mixkit-4145.mp4",
-      "desde": 2.4,
+      "desde": 3.1,
       "x": 0.82,
       "origen": "Mixkit 4145"
     },
@@ -164,7 +164,7 @@
       "trozos": [
         [
           38.8,
-          41.2
+          41.9
         ]
       ],
       "y0": 330
@@ -176,8 +176,8 @@
       "fichero": "recorrido-48h-paris-plan.mp4",
       "trozos": [
         [
-          41.2,
-          43.2
+          41.9,
+          44.0
         ]
       ],
       "y0": 330
@@ -189,7 +189,7 @@
       "fichero": "recorrido-48h-paris-plan.mp4",
       "trozos": [
         [
-          46.0,
+          45.0,
           49.6
         ]
       ],
@@ -203,7 +203,7 @@
       "trozos": [
         [
           49.6,
-          54.0
+          54.8
         ]
       ],
       "y0": 420
@@ -215,8 +215,8 @@
       "fichero": "recorrido-48h-paris-paseo.mp4",
       "trozos": [
         [
-          24,
-          28.4
+          23.5,
+          29.0
         ]
       ],
       "y0": 330
@@ -246,11 +246,11 @@
       "trozos": [
         [
           25,
-          29
+          28
         ],
         [
           33.2,
-          36.7
+          36.4
         ]
       ],
       "y0": 330

@@ -1,0 +1,74 @@
+{
+ "p1": {
+  "fichero": "p1.wav",
+  "entra": 0.15,
+  "voz": "Sulafat",
+  "dura": 2.65,
+  "texto": "Cuarenta y ocho horas en París, ya organizadas.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p2": {
+  "fichero": "p2.wav",
+  "entra": 3.3,
+  "voz": "Sulafat",
+  "dura": 1.59,
+  "texto": "Así te lo organiza Nomad.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p3": {
+  "fichero": "p3.wav",
+  "entra": 5.39,
+  "voz": "Sulafat",
+  "dura": 3.98,
+  "texto": "Día uno. Por la tarde, Notre-Dame. La entrada no se paga.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p4": {
+  "fichero": "p4.wav",
+  "entra": 9.97,
+  "voz": "Sulafat",
+  "dura": 4.69,
+  "texto": "Para cenar, Le Procope: se presenta como el café más antiguo de París.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p5": {
+  "fichero": "p5.wav",
+  "entra": 15.26,
+  "voz": "Sulafat",
+  "dura": 4.89,
+  "texto": "Día dos. A las nueve y media, el Louvre, con guía obra a obra.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "p6": {
+  "fichero": "p6.wav",
+  "entra": 20.75,
+  "voz": "Sulafat",
+  "dura": 3.22,
+  "texto": "Por la tarde, las Tullerías. Y el paseo lleva audioguía.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "cita": {
+  "fichero": "cita.wav",
+  "entra": 24.47,
+  "voz": "Charon",
+  "dura": 5.81,
+  "texto": "En 1564, Catalina de Médici ordenó levantar un palacio fuera de las murallas medievales de París.",
+  "tono": "Narra como una guía turística cercana y entusiasta, con naturalidad de conversación real, en español de España"
+ },
+ "p7": {
+  "fichero": "p7.wav",
+  "entra": 30.98,
+  "voz": "Sulafat",
+  "dura": 3.85,
+  "texto": "El viaje entero, de tres días, está en la app, listo para copiar.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ },
+ "cierre": {
+  "fichero": "cierre.wav",
+  "entra": 35.53,
+  "voz": "Sulafat",
+  "dura": 3.77,
+  "texto": "Desde dos euros con noventa y nueve el viaje. Sin suscripción.",
+  "tono": "Locución de un vídeo corto de viajes para redes: cercana, con energía y ritmo ágil, en español de España"
+ }
+}

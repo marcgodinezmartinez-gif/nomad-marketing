@@ -1,34 +1,76 @@
-# UNA FRASE CON UNA VOZ DE LA APP (Kore, Puck, Charon…) por Gemini TTS, a WAV (5-oct).
+# UNA FRASE CON UNA VOZ DE GEMINI (Kore, Puck, Charon, Sulafat…) a WAV.
 #
-# Para ensayar montajes, no para publicar: lo que suena en un reel es la narración REAL de
-# la app (RODAJE.md, regla 3). Sirve también para el relevo de voces si al cambiar de voz
-# la app lee el mismo texto: entonces la misma frase con las tres voces es lo que la app
-# haría. La primera indicación de estilo NO se lee en voz alta (comprobado transcribiendo).
+# Desde el 19-dic va por la API de interacciones (`POST /v1beta/interactions`), como `narrate` en la
+# app (NOMAD, `_shared/vozDeGemini.ts`). El 3.1 se apagó el 18-dic, y con los modelos 3.8:
+# - El tono va en su campo (`speech_metadata.style`), nunca delante del texto: lo leerían en voz alta.
+# - Se pide el sonido en crudo (`audio/l16`, 24 kHz, el byte bajo primero). Un WAV de `generateContent`
+#   lleva detrás del sonido un trozo `C2PA` que, leído como sonido, son 0,16 s de ruido.
 #
-# OJO, medido el 5-oct: una de cuatro tomas se comió una palabra («Estás de la fachada» por
-# «Estás delante de la fachada»). Cada toma se transcribe antes de usarla
-# (`faster-whisper`, modelo medium: el small no lo detectó).
+# Cada toma se transcribe antes de usarla: el 5-oct una de cuatro se comió una palabra
+# («Estás de la fachada» por «Estás delante de la fachada»). Lo hace `transcribir.py`.
 #
-# Uso: python3 piezas/ia/voz.py <salida.wav> <voz> <modelo> "<texto>"
-#      p. ej. gemini-2.5-flash-preview-tts. La clave sale del entorno y no se imprime.
-import base64, json, os, subprocess, sys, urllib.request, urllib.error
+# Uso: python3 piezas/ia/voz.py <salida.wav> <voz> <modelo|-> "<texto>" ["<tono>"]
+#      Con «-», el modelo de la app (gemini-3.8-flash-tts). La clave sale del entorno y no se imprime.
+import base64, json, os, re, struct, sys, urllib.request, urllib.error, wave
 
 salida, voz, modelo, texto = sys.argv[1:5]
-FF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'node_modules', 'ffmpeg-static', 'ffmpeg')
-cuerpo = {'contents': [{'parts': [{'text': texto}]}],
-          'generationConfig': {'responseModalities': ['AUDIO'],
-                               'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voz}}}}}
-req = urllib.request.Request(
-    f'https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent',
-    data=json.dumps(cuerpo).encode(),
-    headers={'x-goog-api-key': os.environ['GEMINI_API_KEY'], 'Content-Type': 'application/json'})
+tono = sys.argv[5] if len(sys.argv) > 5 else ''
+if modelo == '-':
+    modelo = 'gemini-3.8-flash-tts'
+HZ = 24000
+parte = {'type': 'text', 'text': texto}
+if tono:
+    parte['annotations'] = [{'type': 'speech_metadata', 'style': tono}]
+cuerpo = {'model': modelo, 'input': [{'type': 'user_input', 'content': [parte]}],
+          'generation_config': {'speech_config': [{'voice': voz}]},
+          'response_format': {'type': 'audio', 'mime_type': 'audio/l16', 'sample_rate': HZ},
+          'store': False}
+req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
+                             data=json.dumps(cuerpo).encode(),
+                             headers={'x-goog-api-key': os.environ['GEMINI_API_KEY'], 'Content-Type': 'application/json'})
 try:
     with urllib.request.urlopen(req, timeout=180) as r:
         d = json.load(r)
 except urllib.error.HTTPError as e:
     sys.exit(f'HTTP {e.code}: {e.read().decode()[:600]}')
-parte = d['candidates'][0]['content']['parts'][0]['inlineData']
-pcm = base64.b64decode(parte['data'])          # PCM 16 bits, 24 kHz, mono
-subprocess.run([FF, '-nostdin', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1',
-                '-i', 'pipe:0', salida], input=pcm, check=True)
-print(salida, f'{len(pcm) / 48000:.2f} s')
+
+
+def sonido_de_un_wav(b):
+    """El trozo `data` de un WAV, con el tamaño que declara (nunca hasta el final del fichero)."""
+    if b[:4] != b'RIFF' or b[8:12] != b'WAVE':
+        return None, None
+    i, hz = 12, None
+    while i + 8 <= len(b):
+        nombre, largo = b[i:i + 4], struct.unpack('<I', b[i + 4:i + 8])[0]
+        if nombre == b'fmt ':
+            hz = struct.unpack('<I', b[i + 12:i + 16])[0]
+        if nombre == b'data':
+            fin = len(b) if largo == 0 or i + 8 + largo > len(b) else i + 8 + largo
+            return b[i + 8:fin], hz
+        i += 8 + largo + (largo % 2)
+    return None, None
+
+
+# TODAS las partes de audio, en orden: quedarse con la última sería decir sólo el final de la frase.
+pcm, hz = b'', HZ
+for paso in d.get('steps') or []:
+    for c in paso.get('content') or []:
+        if c.get('type') != 'audio' or not c.get('data'):
+            continue
+        b = base64.b64decode(c['data'])
+        mime = c.get('mime_type', '')
+        if b[:4] == b'RIFF':
+            b, h = sonido_de_un_wav(b)
+            if b is None:
+                sys.exit('un WAV sin trozo data')
+            hz = h or hz
+        else:
+            m = re.search(r'rate=(\d+)', mime)
+            hz = int(m.group(1)) if m else hz
+        pcm += b
+if not pcm:
+    sys.exit('la respuesta no trae audio: ' + json.dumps(d)[:400])
+uso = d.get('usage') or {}
+with wave.open(salida, 'wb') as w:          # 16 bits, mono, sin el trozo C2PA
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(hz); w.writeframes(pcm[:len(pcm) - len(pcm) % 2])
+print(salida, f'{len(pcm) / (2 * hz):.2f} s', 'fichas', uso.get('total_input_tokens'), uso.get('total_output_tokens'))
