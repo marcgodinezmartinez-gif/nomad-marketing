@@ -17,6 +17,10 @@ promoción, así que no paga la comisión de Apple.
 - **Atribución**: no se debe. El origen de cada fondo está en `escenas.json` (`origen`) y en
   `piezas/48-horas/METRAJE.md`.
 
+## Publicado
+
+El 21-dic, en @app.nomad. Ese día el dueño abrió la web de Notre-Dame: la entrada sigue sin pagarse.
+
 ## Lo que cambia respecto del guion
 
 - **El plano 6 (la audioguía)** lleva de fondo el Cour Carrée, la parada 1 del paseo: la misma foto que el plano 5, por el ala derecha. En Mixkit, la única toma de las Tullerías tiene la licencia restringida.
