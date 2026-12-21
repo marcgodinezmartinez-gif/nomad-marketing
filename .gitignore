@@ -38,3 +38,7 @@ piezas/historias-animadas/primer-viaje-gratis/assets/fotos/
 # son cortes de Mixkit y Commons que hacer.py rehace desde los originales (piezas/48-horas/METRAJE.md).
 !piezas/historias-animadas/48h-*/assets/tomas/*.mp4
 piezas/historias-animadas/48h-*/assets/fondos/
+# Vídeos hechos por código (marketing/): los fotogramas y las mezclas se recalculan. El vídeo final sí se guarda,
+# porque rehacerlo son dos horas de cálculo.
+marketing/*/tmp/
+!marketing/out/video-01.mp4
