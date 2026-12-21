@@ -140,6 +140,8 @@ class Ciudad:
         s.est = []; r = random.Random(3)
         for k in range(16): g = vacio('estrella'); losa([((.13 if i % 2 == 0 else .055)*math.sin(math.pi*i/5), (.13 if i % 2 == 0 else .055)*math.cos(math.pi*i/5)) for i in range(10)], mat_luz('luna', '#FFF3CF', '#FFF6DE'), .03, padre=g); losa(rect(.01, 9, cz=4.6), 'gris', .01, padre=g, bisel=0); g['p'] = (r.uniform(-5.5, 5.5), r.uniform(-3, 3), r.uniform(6.5, 10.5)); s.est.append(g)
         s.nub = [(nube(k), x, y, z) for k, (x, y, z) in enumerate(((-3.4, 15, 6.4), (3.6, 17, 7.6), (-1.6, 22, 8.6), (4.6, 24, 6.2), (-5.4, 25, 7.4)))]
+        for g in [s.solp, s.luna]+s.est+[q[0] for q in s.nub]:   # cuelgan de hilos: que no manchen el horizonte con su sombra
+            for o in g.children_recursive: o.visible_shadow = False
         s.sky = []   # recortes lejanos
         for k, (dy, hh, c) in enumerate(((27, 3.1, '#BFD9CF'), (33, 4.6, '#CFE3DA'))):
             r = random.Random(40+k); x = -16; q = [(-16, 0)]

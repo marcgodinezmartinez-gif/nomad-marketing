@@ -74,7 +74,7 @@ class Mesa:
             for o in esc:
                 if o not in oc: o.hide_render = False
         # la mano que pide auxilio, y el último bocadillo que la hunde
-        ha = 1.7 < td < 6.5; z = mezcla(-.4, 2.3, rebota(tramo(td, 1.75, 2.1))); z -= .95*rebota(tramo(td, 4.60, 4.85), 1.2); z -= 2.6*tramo(td, 6.2, 6.4)
+        ha = 2.34 < td < 6.5; z = mezcla(-.4, 2.3, rebota(tramo(td, 2.36, 2.72))); z -= .95*rebota(tramo(td, 4.60, 4.85), 1.2); z -= 2.6*tramo(td, 6.2, 6.4)
         s.mano.location = (.8, -2.05, z); s.mano.rotation_euler.y = math.radians(8*math.sin(td*8)*(1 if td < 4.6 else .15)-4)+tembleque(2, paso)
         for o in s.mano.children_recursive: o.hide_render = not ha
         # bocadillos: caen, se clavan y vibran
@@ -102,4 +102,4 @@ class Mesa:
         c = s.cam.location; s.foco.location = c+Vector((-1.6, -.8, 1.9)); apunta(s.foco, c+Vector((0, 1.75, -.1))); s.foco.data.energy = 185*suave(tramo(t, 8.75, 9.15))
     def igual(s, k):
         """Con la cámara quieta, un fotograma de cada dos es repetido: no hace falta calcularlo."""
-        t = k/30; return k % 2 == 1 and (t < 1.0 or 2.7 < t < 4.4 or 5.1 < t < 5.6)
+        t = k/30; return k % 2 == 1 and (t < 1.0 or 2.8 < t < 4.4 or 5.0 < t < 5.6)
