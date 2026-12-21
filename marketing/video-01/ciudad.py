@@ -45,6 +45,7 @@ def plano():
     for k in range(70): x, y = r.uniform(X0, X1), r.uniform(12.6, 18); X, Y = P(x, y); d.arc((X-24, Y-11, X+24, Y+15), 200, 340, fill='#BFE8E1', width=5)
     c = Cinta.__new__(Cinta); pts = [P(p[0], p[1]) for p in RUTA]; d.line(pts, fill='#FFFBF2', width=int(2.0*PX), joint='curve')
     for x, y in pts: d.ellipse((x-PX, y-PX, x+PX, y+PX), fill='#FFFBF2')
+    i = i.filter(ImageFilter.GaussianBlur(1.1))   # PIL dibuja sin suavizar: así no se ven los dientes
     a = np.asarray(i).astype(np.float32)   # dobleces: una luz y una sombra a cada lado
     for k in range(0, h, 6*PX): g = np.exp(-np.abs(np.arange(h)-k)/13.)[:, None, None]; s = np.sign(np.arange(h)-k)[:, None, None]; a *= 1-.07*g*(s > 0)+.03*g*(s < 0)
     for k in range(0, w, 8*PX): g = np.exp(-np.abs(np.arange(w)-k)/13.)[None, :, None]; s = np.sign(np.arange(w)-k)[None, :, None]; a *= 1-.07*g*(s > 0)+.03*g*(s < 0)

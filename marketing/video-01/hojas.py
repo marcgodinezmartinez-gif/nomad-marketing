@@ -1,5 +1,5 @@
 """Los papeles de la torre: listas, planos, billetes, calendario... Dibujados por código."""
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import random, math, os
 from papel import F_SERIF, F_SERIF_I, F_SANS, F_SANS_B, AQUI
 D = os.path.join(AQUI, 'tmp', 'hojas'); T='#14120F'; V='#0F766E'; M='#5EEAD4'; R='#E0644B'; G='#B9AF9F'
@@ -9,7 +9,8 @@ def garabato(d, x, y, w, r, c=G, g=7):
     p = [(x+k*w/14, y+r.uniform(-4, 4)) for k in range(15)]; d.line(p, fill=c, width=g, joint='curve')
 def todas():
     os.makedirs(D, exist_ok=True); r = random.Random(4); out = []
-    def g(i, n): p = f'{D}/{n}.png'; i.save(p); out.append(p)
+    def g(i, n):   # los planos se ven muy de cerca: más tamaño y sin dientes
+        p = f'{D}/{n}.png'; i = i.resize((i.size[0]*4, i.size[1]*4), Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.6)) if n.startswith('plano') else i; i.save(p); out.append(p)
     for k, tit in enumerate(('Día 1', 'Día 2', 'Pendiente')):
         i, d = hoja(('#FFFDF9', '#FBEFC9', '#DFF5EF')[k]); d.text((44, 34), tit, font=f(F_SERIF, 92), fill=T)
         for j in range(8):
