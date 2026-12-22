@@ -16,8 +16,8 @@ adaptarlos en Nomad». Nada de esto está montado ni publicado.
 en Instagram los carruseles consiguen más visualizaciones que los Reels; en TikTok se quedan en una décima parte de las
 interacciones del vídeo. Son cuentas que usan Metricool, no sólo de viajes.
 
-**Tema.** 40 publicaciones de viajes de TikTok, con las cifras que enseña su página pública. 39 son vídeos: sólo salió un
-carrusel. Medianas por cada 1.000 visitas:
+**Tema.** 40 vídeos de viajes de TikTok, con las cifras que enseña su página pública. Carruseles de TikTok con cifras no
+encontré: TikTok pidió iniciar sesión y no se forzó. Medianas por cada 1.000 visitas:
 
 | tema | cuántas | guardados | envíos |
 |---|---|---|---|
@@ -31,7 +31,7 @@ carrusel. Medianas por cada 1.000 visitas:
 los «me gusta»; los guardados, no.
 
 **Lo que esta muestra no dice.** Salió de un buscador, que enseña lo que ya funcionó: sirve para comparar temas, no para prometer
-visitas. El humor es una sola publicación. Y casi todas las cuentas tienen muchos más seguidores que @app.nomad.
+visitas. De los 14 itinerarios, 8 son de Londres. El humor es una sola publicación. Y casi todas las cuentas tienen muchos más seguidores que @app.nomad.
 
 ## Los que enseñan algo
 
