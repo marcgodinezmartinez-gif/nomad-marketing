@@ -16,7 +16,7 @@ adaptarlos en Nomad». Nada de esto está montado ni publicado.
 en Instagram los carruseles consiguen más visualizaciones que los Reels; en TikTok se quedan en una décima parte de las
 interacciones del vídeo. Son cuentas que usan Metricool, no sólo de viajes.
 
-**Tema.** 40 vídeos de viajes de TikTok, con las cifras que enseña su página pública. Carruseles de TikTok con cifras no
+**Tema.** 79 vídeos de TikTok, casi todos de viajes, con las cifras que enseña su página pública. Carruseles de TikTok con cifras no
 encontré: TikTok pidió iniciar sesión y no se forzó. Medianas por cada 1.000 visitas:
 
 | tema | cuántas | guardados | envíos |
@@ -25,13 +25,25 @@ encontré: TikTok pidió iniciar sesión y no se forzó. Medianas por cada 1.000
 | Avisos y trucos de un sitio | 11 | 23 | 13 |
 | Listas de ciudades o rutas por varios países | 9 | 12 | 6 |
 | Curiosidades | 5 | 10 | 2 |
-| Humor sobre quien organiza el viaje | 1 | 4 | 51 |
+| Escapadas y pueblos | 8 | 16 | 10 |
+| Regalar un viaje | 2 | 16 | 6 |
+| Museos y planes gratis | 6 | 15 | 13 |
+| Cuánto cuesta un viaje | 5 | 12 | 7 |
+| Un cuadro o una obra | 4 | 7 | 6 |
+| Humor de viaje y de grupo | 4 | 4 | 20 |
+| Presentar una app | 5 | 5 | 6 |
+| «Está sobrevalorado» | 3 | 3 | 4 |
+| Festivos y puentes | 3 | 2 | 6 |
+
+**Las visitas dicen otra cosa.** Los cinco vídeos que presentan una app se quedan entre 1.500 y 35.400. Los cuatro de un cuadro van
+de 234.900 a 1,5 millones: llegan a mucha gente y se guardan poco.
 
 **Instagram.** 64 carruseles de 23 cuentas de viajes: los que salen entre las seis últimas publicaciones de cada una. Sólo se ven
 los «me gusta»; los guardados, no.
 
 **Lo que esta muestra no dice.** Salió de un buscador, que enseña lo que ya funcionó: sirve para comparar temas, no para prometer
-visitas. De los 14 itinerarios, 8 son de Londres. El humor es una sola publicación. Y casi todas las cuentas tienen muchos más seguidores que @app.nomad.
+visitas. De los 14 itinerarios, 8 son de Londres. Con dos a seis vídeos por tema, un número
+suelto cambia mucho: el humor parecía 51 envíos con un vídeo y son 20 con cuatro. Y casi todas las cuentas tienen muchos más seguidores que @app.nomad.
 
 ## Los que enseñan algo
 
@@ -82,7 +94,7 @@ Los datos son de `piezas/48-horas/paris/CONTRASTE.md` (15-dic). La Orangerie y N
 
 ## Guion 3. Quién es quién en un viaje con amigos
 
-No lleva datos. Es el que se envía, y va con el reel «Siempre lo organizas tú».
+No lleva datos. Es de los que se envían, y va con el reel «Siempre lo organizas tú».
 
 1. «En todo viaje con amigos hay seis personas. ¿Cuál eres?»
 2. «El que organiza. Lleva el plan, las reservas y un plan B.»
@@ -101,9 +113,59 @@ donde…», y detrás la foto real de ese momento.
 **No se puede escribir sin el dueño**: hacen falta cuatro anécdotas que pasaran de verdad y el permiso de quien salga en las fotos.
 Las fotos con caras no entran en este repo, que es público.
 
+## Más ideas (22-dic, segunda pasada)
+
+Por orden de lo que haría. Ninguna está escrita entera salvo la 5 y la 6.
+
+**5. Roma en un día, andando.** Es el tema que más se guarda, y con GuideMapp de modelo: un solo día, seis paradas en orden y en cada
+una un truco o un aviso. Sirve de serie, una ciudad por semana, y de los viajes listos sale el orden.
+Tarjetas: «Roma en un día, andando y en este orden» · una por parada, con la hora y un aviso · «El día 2, ya organizado. Nomad: guía
+de viajes.» El viaje listo de Roma no está contrastado: cada parada se mira antes en su web.
+
+**6. Regalar un viaje en Reyes.** Tiene fecha: sale antes del 3-ene. Un vídeo de cómo regalar un viaje tiene 484.800 visitas.
+1. «¿Y si en Reyes regalas un viaje ya organizado?»
+2. «Elige la ciudad y los días.»
+3. «Hazle el plan. Nomad te lo escribe día a día, con sus horas.»
+4. «Escribe una pista por cada día y métela en un sobre.»
+5. «En el último sobre, la ciudad.»
+6. «Y el código del viaje, para que lo tenga en su móvil.»
+7. «Nomad: guía de viajes. Desde 2,99 € el viaje.»
+
+**7. Madrid: los museos gratis, por días y horas.** El de Madrid que salió tiene 1,1 millones de visitas; el de Barcelona, 247.500 con
+32 guardados y 22 envíos. Leído en su web: el Thyssen es gratis los lunes de 12:00 a 16:00 (colección) y los sábados de 21:00 a 23:00
+(exposiciones temporales). El Prado y el Reina Sofía no dejan leer su web desde aquí: se abren a mano antes de escribirlo.
+
+**8. Un cuadro, cinco detalles.** «Las bodas de Caná», el cuadro que está enfrente de la Gioconda. Una tarjeta por detalle, ampliado, y al
+final la foto hecha con la app y lo que contesta. Es lo que Nomad hace y las otras apps vistas no enseñan. El material real está en el
+repo de la app, rama `material-museo`. Cada dato se contrasta con el Louvre.
+
+**9. El grupo del viaje.** Un chat inventado, y que se note que es una broma: «¿A qué hora era?», «¿Quién tenía las entradas?», «¿Cuánto
+te debo?», ocho veces. Última tarjeta: el plan y las cuentas en un sitio. Un vídeo de tipos de persona en los grupos tiene 319.700
+visitas y 22 envíos.
+
+**10. Lo que costó el puente.** Tres días en la Cerdanya, con los gastos de verdad de la pantalla de Cuentas. Hacen falta las cifras y el sí
+del dueño y de sus amigos.
+
+**11. Tres escapadas de tres días, ya organizadas.** De los viajes listos, una ciudad por tarjeta y cómo es cada día. Sólo ciudades
+contrastadas: hoy, París, Londres y Viena.
+
+**12. Los puentes de 2027.** Se ve mucho y se guarda poco, así que sólo con un viaje listo por puente. Fechas nacionales, del
+[BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254): viernes 26 de marzo, martes 12 de octubre, lunes 1 de noviembre, lunes 6
+y miércoles 8 de diciembre.
+
+**No haría** «está sobrevalorado» (4,2 millones de visitas y 3 guardados por cada 1.000: atrae discusión, no viajeros) ni un carrusel que
+presente la app.
+
 ## La prueba
 
 - Guiones 1, 2 y 3, uno cada dos días, en Instagram. El mismo guion, en vídeo corto, en TikTok.
 - A los tres días de cada uno se apuntan visitas, guardados y envíos, que sólo ve el dueño.
 - Se repite con otra ciudad el que más guardados y envíos tenga por visita. Los otros no se repiten.
 - Las descargas por día se miran en las dos tiendas. Si en dos semanas no se mueven, se para.
+
+## Hasta dónde se puede mirar desde una sesión
+
+- **Instagram:** las publicaciones de @app.nomad, y las públicas de otras cuentas si se sabe cuál es, con sus «me gusta» y comentarios.
+  No se puede buscar ni ver guardados o envíos.
+- **TikTok:** una publicación pública con su enlace, con visitas, guardados y envíos. Las páginas de temas piden iniciar sesión.
+- El conector TikTok for Business caducó: lo renueva el dueño en claude.ai, Conectores. Es el de anuncios.
