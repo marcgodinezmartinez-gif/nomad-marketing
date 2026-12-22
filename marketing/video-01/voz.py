@@ -18,8 +18,12 @@ if __name__ == '__main__':
     sal = np.zeros(int(G['fin']*SR)); k = 0
     for f in G['voz']:
         N = len(re.findall(r'\w+', f.get('dicho', f['texto']))); p = w[k:k+N]; ini, fin = p[0][1], p[-1][2]
-        a = borde(e, int(max(ini-.30, w[k-1][2] if k else 0)*200), 1, int(ini*200)); b = borde(e, int(fin*200), 1, int(min(fin+.45, w[k+N][1] if k+N < len(w) else fin+.45)*200))
-        y = x[a*n:b*n].copy(); q = int(.012*sr); y[:q] *= np.linspace(0, 1, q); y[-q*3:] *= np.linspace(1, 0, q*3); y = resample_poly(y, SR, sr); v = f.get('vel', 1); y = ritmo(y, v) if v != 1 else y; i = int(f['ini']*SR)-int((ini-a/200)/v*SR); i = max(0, i); y = y[:len(sal)-i]; sal[i:i+len(y)] += y
+        # el transcriptor adelanta el principio de las palabras: se busca el silencio también dentro de la siguiente, o se come la ese final
+        dentro = lambda q: q[1]+.75*(q[2]-q[1]); a = borde(e, int((w[k-1][2] if k else max(0, ini-.30))*200), 1, int((dentro(p[0]) if k else ini)*200)); b = borde(e, int(fin*200), 1, int(min(fin+.45, dentro(w[k+N]) if k+N < len(w) else fin+.45)*200))
+        y = x[a*n:b*n].copy()
+        for i0, i1, db in f.get('realce', []):   # segundos de la toma: una ese floja que la música taparía
+            m = np.zeros(len(y)); m[max(0, int(i0*sr)-a*n):int(i1*sr)-a*n] = 1; q = int(.012*sr); m = np.convolve(m, np.ones(q)/q, 'same'); y *= 10**(db*m/20)
+        q = int(.012*sr); y[:q] *= np.linspace(0, 1, q); y[-q*3:] *= np.linspace(1, 0, q*3); y = resample_poly(y, SR, sr); v = f.get('vel', 1); y = ritmo(y, v) if v != 1 else y; i = int(f['ini']*SR)-int((ini-a/200)/v*SR); i = max(0, i); y = y[:len(sal)-i]; sal[i:i+len(y)] += y
         f['fin'] = round(f['ini']+(fin-ini)/v, 2); print(f"{f['ini']:6.2f} {f['fin']:6.2f}  {' '.join(z[0] for z in p)}"); k += N
     v = np.abs(sal) > .02; sal *= 10**(-18.5/20)/np.sqrt((sal[v]**2).mean())   # mismo nivel sea cual sea la toma
     sf.write(sys.argv[3] if len(sys.argv) > 3 else f'{AQUI}/tmp/voz.wav', sal, SR); json.dump(G, open(f"{AQUI}/{os.environ.get('GUION', 'guion.json')}", 'w'), ensure_ascii=False, indent=1)

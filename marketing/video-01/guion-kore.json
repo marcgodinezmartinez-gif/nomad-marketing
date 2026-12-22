@@ -413,9 +413,16 @@
    "texto": "¿Te suena?"
   },
   {
-   "ini": 6.5,
-   "fin": 9.04,
-   "texto": "Con Nomad, sólo dices dónde y qué días."
+   "ini": 6.25,
+   "fin": 8.79,
+   "texto": "Con Nomad, sólo dices dónde y qué días.",
+   "realce": [
+    [
+     8.75,
+     8.86,
+     9
+    ]
+   ]
   },
   {
    "ini": 9.6,
