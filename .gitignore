@@ -44,3 +44,6 @@ marketing/*/tmp/
 !marketing/out/video-01.mp4
 !marketing/out/video-01-con-voz.mp4
 !marketing/out/video-01-voz-kore.mp4
+
+# Carruseles: las escenas sin rotular. Se rehacen con escenas.py en unos minutos.
+piezas/carruseles/tmp/

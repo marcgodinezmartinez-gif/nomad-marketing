@@ -85,7 +85,7 @@ def main():
     print(f'Auditando {len(cred)} fotos del banco:')
     sospechosas = []
     for nombre, v in sorted(cred.items()):
-        if v.get('fuente') in ('unsplash', 'pexels'):
+        if v.get('fuente') in ('unsplash', 'pexels', 'flickr', 'mixkit'):
             print(f'  OK  {nombre:18} «{v["lic"]}», verificada a mano el {v.get("verificada", "?")}: {v["url"]}')
             continue
         if v.get('fuente') == 'dueño':   # las que hace el dueño: no hay licencia que mirar

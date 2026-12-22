@@ -1,0 +1,74 @@
+# Los tres carruseles de Navidad y Reyes
+
+Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Sin publicar.** 1080×1350, para Instagram.
+
+| carrusel | tarjetas | con qué está hecho | cuándo |
+|---|---|---|---|
+| `reyes` | 7 | Papel en 3D y una captura real del plan | Antes del 3-ene |
+| `quien` | 8 | Los muñecos de papel del vídeo 01 | Cuando sea |
+| `londres` | 7 | Fotos reales y una captura real del plan | Desde el 27-dic: los museos cierran del 24 al 26 |
+
+La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
+
+## Rehacerlos
+
+```bash
+P=/opt/v01/.venv/bin/python        # el entorno del vídeo 01: bpy, Pillow y numpy
+cd piezas/carruseles
+$P escenas.py q1,q2,q3,q4,q5,q6,q7,q8,r1,r2,r3,r4,r5,r6,r7 --spp 24   # unos 12 min
+$P montar.py                       # rótulos; salen en salida/carruseles/
+```
+
+Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
+
+## Lo que se comprobó
+
+- **Los horarios de Londres**, el 22-dic en la web de cada museo: National Gallery (viernes hasta las 21:00), Tate
+  Modern (viernes y sábado hasta las 21:00) y Victoria and Albert (viernes hasta las 22:00). La del British Museum no
+  contesta desde la sesión (403): su dato es el del 15-dic, de `piezas/48-horas/londres/CONTRASTE.md`. **Se miran otra
+  vez el día de publicar.**
+- **El 1 de enero de 2027 es viernes y la National Gallery cierra.** Va en el pie.
+- **Las fotos de Londres**: seis de Flickr, CC0 o dominio público, con la licencia leída en su ficha, y un fotograma de
+  Mixkit con licencia `Free`. Están en `banco/fotos/creditos.json`. Son de 1024 px: valen para un post y no para una
+  historia.
+- **El código del viaje**: quien entra con él manda una solicitud y quien organiza la acepta. El pie lo dice. El de la
+  tarjeta está tapado a propósito: no es el de ningún viaje.
+
+## Y dos cosas que costaron un rato
+
+- **Flickr contesta 429 al nombre que `curl` manda por defecto**, no a la cantidad de peticiones. Con un nombre propio
+  (`-A "image-downloader/1.0"`) baja a la primera. Sin cuenta da como mucho 1024 px.
+- **Las escenas se componen con el rótulo puesto.** Tres bocadillos y dos sellos quedaban bien en la escena y tapaban
+  texto al montarla.
+
+## Textos de publicación
+
+### Reyes
+
+Regalar un viaje está muy bien. Regalarlo ya organizado, mejor.
+
+Elige la ciudad y los días, hazle el plan y escribe una pista para cada día. En el último sobre, la ciudad y el código del viaje.
+
+Cuando entre con el código, te llega su solicitud. La aceptas y ya tiene el plan en su móvil.
+
+¿A quién se lo regalarías?
+
+#regalosreyes #regalaviajes #ideaspararegalar #escapadas #lisboa
+
+### Quién es quién
+
+En tu grupo también hay seis. ¿Cuál eres tú?
+
+Mándaselo a los demás y que cada uno confiese el suyo. Y al que organiza, dale las gracias.
+
+#viajarconamigos #viajeengrupo #humorviajero #organizarviajes #escapadaconamigos
+
+### Londres en viernes
+
+Cuatro museos de Londres, gratis y abiertos hasta tarde los viernes. Guárdalo para tu viaje.
+
+Ojo con las fiestas: el 1 de enero es viernes y la National Gallery cierra. Mira la web del museo antes de ir.
+
+¿A cuál irías primero?
+
+#londres #viajaralondres #museosdelondres #londresgratis #quehacerenlondres

@@ -66,6 +66,10 @@ y «10 mil+» descargas en Google Play, pero sólo 3 valoraciones en la App Stor
 5. Sin personas inventadas, sin emojis y con el tuteo de siempre. En TikTok, marcado como contenido comercial.
 6. Tamaño 1080 × 1350. Entre 7 y 8 tarjetas.
 
+**Montados el 22-dic, sin publicar: los guiones 1, 3 y 6.** Tarjetas, textos de publicación y cómo rehacerlos, en
+`piezas/carruseles/README.md`. Dos cambios sobre lo escrito aquí: el 3 y el 6 van con papel en 3D, no con foto, y el 6 cierra con
+«Guárdalo para la noche del 5».
+
 ## Guion 1. Londres en viernes
 
 Los datos son de `piezas/48-horas/londres/CONTRASTE.md` (15-dic). **Se publica a partir del 27-dic**: del 24 al 26 cierran.

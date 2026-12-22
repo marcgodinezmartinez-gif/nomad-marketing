@@ -518,5 +518,75 @@
     "sitio": "Roma",
     "url": "https://unsplash.com/photos/a-full-moon-is-seen-above-the-colossion-dMDNhmV2nbc",
     "verificada": "2026-11-25"
+  },
+  "f-londres-gallery-noche.jpg": {
+    "lic": "CC0",
+    "fuente": "flickr",
+    "autor": "Petre Birlea",
+    "titulo": "La National Gallery iluminada, de noche",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/13711884@N00/2916331913/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-gallery.jpg": {
+    "lic": "CC0",
+    "fuente": "flickr",
+    "autor": "Gary Todd",
+    "titulo": "La National Gallery, con su cúpula, desde Trafalgar Square",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/101561334@N08/36306682772/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-british.jpg": {
+    "lic": "CC0",
+    "fuente": "flickr",
+    "autor": "puffin11k",
+    "titulo": "Una estatua egipcia de granito en el British Museum",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/48125931@N00/13953381805/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-tate.jpg": {
+    "lic": "Dominio público (Public Domain Mark 1.0)",
+    "fuente": "flickr",
+    "autor": "Maggie Jones",
+    "titulo": "La sala de turbinas de la Tate Modern",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/24329363@N00/16138840657/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-va.jpg": {
+    "lic": "CC0",
+    "fuente": "flickr",
+    "autor": "jacquemart",
+    "titulo": "Bustos en el Victoria and Albert",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/26602223@N00/55690965956/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-va-torre.jpg": {
+    "lic": "Dominio público (Public Domain Mark 1.0)",
+    "fuente": "flickr",
+    "autor": "Maggie Jones",
+    "titulo": "La torre del Victoria and Albert, al atardecer",
+    "sitio": "Londres",
+    "url": "https://www.flickr.com/photos/24329363@N00/3276636695/",
+    "nota": "Licencia leída en su ficha de Flickr el 22-dic-2026. Original de 1024 px: sólo tamaño post.",
+    "verificada": "2026-12-22"
+  },
+  "f-londres-anochecer.jpg": {
+    "lic": "Mixkit Free (Stock Video Free License)",
+    "fuente": "mixkit",
+    "autor": "Mixkit",
+    "titulo": "El puente de la Torre al anochecer",
+    "sitio": "Londres",
+    "url": "https://mixkit.co/free-stock-video/tower-bridge-in-london-during-sunset-4457/",
+    "nota": "Fotograma del vídeo 4457. Sólo tamaño post.",
+    "verificada": "2026-12-22"
   }
 }
