@@ -76,7 +76,7 @@ if __name__ == '__main__':
         rs = []
         for k, t in enumerate(CARRUSELES[car], 1):
             im = base(t[0]); rotula(im, t[1], t[3] if len(t) > 3 else 74)
-            if t[0] == 'r3': recorte_app(im, 'plan-20nov-900.webp', (18, 610, 882, 1322), 930, 440, -1.2)
+            if t[0] == 'r3': recorte_app(im, 'plan-paris-dic-680.webp', (8, 244, 672, 838), 930, 420, -1.2)
             if t[0] == 'f-londres-va-torre': recorte_app(im, 'plan-londres-viernes-680.webp', (0, 545, 680, 962), 940, 545, -1.2)
             if len(t) > 2 and t[2]: firma(im, t[2])
             rs.append(guarda(im, car, k))

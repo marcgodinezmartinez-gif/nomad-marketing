@@ -10,6 +10,8 @@ Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Si
 
 La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
 
+**Las tarjetas acabadas están en `hechos/`**: las escenas de papel tardan 12 minutos en volver a calcularse.
+
 ## Rehacerlos
 
 ```bash
@@ -34,11 +36,14 @@ Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
 - **El código del viaje**: quien entra con él manda una solicitud y quien organiza la acepta. El pie lo dice. El de la
   tarjeta está tapado a propósito: no es el de ningún viaje.
 
+- **Las capturas del plan son de diciembre** (`plan-paris-dic-680.webp` y `plan-londres-viernes-680.webp`), sacadas de las
+  grabaciones de los reels de 48 horas. La de Lisboa de noviembre ponía «Tour guiado · gratis» y la app ya no lo pone.
+
 ## Y dos cosas que costaron un rato
 
 - **Flickr contesta 429 al nombre que `curl` manda por defecto**, no a la cantidad de peticiones. Con un nombre propio
   (`-A "image-downloader/1.0"`) baja a la primera. Sin cuenta da como mucho 1024 px.
-- **Las escenas se componen con el rótulo puesto.** Tres bocadillos y dos sellos quedaban bien en la escena y tapaban
+- **Las escenas se componen con el rótulo puesto.** Dos bocadillos y dos sellos quedaban bien en la escena y tapaban
   texto al montarla.
 
 ## Textos de publicación
@@ -53,7 +58,7 @@ Cuando entre con el código, te llega su solicitud. La aceptas y ya tiene el pla
 
 ¿A quién se lo regalarías?
 
-#regalosreyes #regalaviajes #ideaspararegalar #escapadas #lisboa
+#regalosreyes #regalaviajes #ideaspararegalar #escapadas #paris
 
 ### Quién es quién
 

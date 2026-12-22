@@ -46,7 +46,7 @@ def plano():
     return guarda(i, 'plano')
 def copia(n, w=520, h=430, borde=30, titulo=None):
     im = ImageOps.fit(Image.open(f'{FOTOS}/{n}.jpg').convert('RGB'), (w-2*borde, h-2*borde), Image.LANCZOS, centering=(.5, .45)); i, _ = hoja(w, h, '#FFFFFF'); i.paste(im, (borde, borde))
-    if titulo: ImageDraw.Draw(i).text((borde+44, borde+20), titulo, font=f(F_SERIF, 230), fill=PAPEL)
+    if titulo: ImageDraw.Draw(i).text((borde+44, borde+20), titulo, font=f(F_SERIF, 230), fill=NOCHE)
     return guarda(i, f'copia-{n}-{w}')
 def tarjeta(lineas, n, w=900, h=620, tam=112, pie=None):
     i, d = hoja(w, h); d.text((60, 40), lineas[0], font=f(F_SANS, 46), fill=VERDE)
@@ -184,19 +184,19 @@ def r2():
     lamina(calendario('Febrero', 0, 28, (5, 6, 7)), 2.75, None, (-.92, -.35, 1.60), -5)
 def r3(): plato('#0B4A46', 2.75, 9.6)
 def r4():
-    plato('#CF9526', 2.6, 9.6); s = sobre('Día 1', 3.3, 1.9, 'kraft', True); s.location = (0, -.2, .15); lamina(tarjeta(['Tu primera pista', 'Zapato cómodo.', 'Vas a subir', 'cuestas.'], 'pista', 900, 720, 134), 2.85, s, (.02, 0, 2.42), 2)
+    plato('#CF9526', 2.6, 9.6); s = sobre('Día 1', 3.3, 1.9, 'kraft', True); s.location = (0, -.2, .15); lamina(tarjeta(['Tu primera pista', 'Zapato cómodo.', 'Empiezas al lado', 'de un río.'], 'pista', 900, 720, 134), 2.85, s, (.02, 0, 2.42), 2)
     for tx, x, y, g, c, se in (('Día 2', -1.34, -1.5, -6, 'papel', 'coral'), ('Día 3', 1.34, -1.55, 6, '#EFE4CF', 'verde')):
         q = sobre(tx, 1.6, 1.1, c, sello=se); q.location = (x, y, .06); q.rotation_euler.y = math.radians(g)
         for o in q.children:
             if o.type == 'FONT': o.location.z = .16; o.scale = (.58,)*3
 def r5():
-    plato('#0F5F58', 2.6, 9.6); s = sobre('El último', 3.5, 1.7, 'kraft', True); s.location = (0, -.6, .02); lamina(copia('f-lisboa-puerto', 900, 1010, 46, 'Lisboa'), 2.35, s, (.0, 0, 2.36), -3)
+    plato('#0F5F58', 2.6, 9.6); s = sobre('El último', 3.5, 1.7, 'kraft', True); s.location = (0, -.6, .02); lamina(copia('f-paris-eiffel', 900, 1010, 46, 'París'), 2.35, s, (.0, 0, 2.36), -3)
     a = avion(); a.location = (-1.95, -.8, 3.0); a.rotation_euler.y = math.radians(-20); a.scale = (.62,)*3
 def r6():
-    plato('#A8392A', 2.6, 9.6); lamina(tarjeta(['Código del viaje', 'Lisboa', '3 días'], 'codigo', 900, 640, 150, 'LIS-'), 2.9, None, (-.86, .1, 1.95), -5)
+    plato('#A8392A', 2.6, 9.6); lamina(tarjeta(['Código del viaje', 'París', '3 días'], 'codigo', 900, 640, 150, 'PAR-'), 2.9, None, (-.86, .1, 1.95), -5)
     g = vacio('m', None, (1.36, -.7, 1.72)); g.rotation_euler.y = math.radians(6); losa(rect(1.55, 3.1, .24), 'tinta', .13, padre=g); losa(rect(1.40, 2.92, .18), 'crema', .03, padre=g, y=-.07); losa(rect(.42, .1, .05, 0, 1.32), 'tinta', .02, padre=g, y=-.09, bisel=0)
     for z, t in ((.88, 'Entra con'), (.56, 'el código')): letras(t, .34, 'tinta', F_SERIF, g, (0, -.10, z))
-    losa(rect(1.16, .42, .1, 0, .02), 'papel', .03, padre=g, y=-.09); letras('LIS-', .23, 'tinta', F_SANS, g, (-.32, -.115, .03)); losa(rect(.03, .24, 0, -.02, .02), 'verde', .01, padre=g, y=-.115, bisel=0)
+    losa(rect(1.16, .42, .1, 0, .02), 'papel', .03, padre=g, y=-.09); letras('PAR-', .23, 'tinta', F_SANS, g, (-.32, -.115, .03)); losa(rect(.03, .24, 0, -.02, .02), 'verde', .01, padre=g, y=-.115, bisel=0)
     losa(rect(1.16, .42, .2, 0, -.55), 'verde', .05, padre=g, y=-.10); letras('Unirse', .22, 'papel', F_SANS, g, (0, -.135, -.54))
 def r7():
     plato('#0F766E', 2.0, 10.0)
