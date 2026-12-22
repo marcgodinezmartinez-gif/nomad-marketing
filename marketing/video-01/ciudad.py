@@ -171,7 +171,7 @@ class Ciudad:
         s.cam.location = cp; apunta(s.cam, tg)
         # edificios: se levantan a su hora; al final se vuelven a tumbar
         for n, (g, p, l, t0, dur) in enumerate(s.todo):
-            y = l[1]; ver = (cp.y-4.5 < y < cp.y+27) if not noche else (y > SOHO-1.9 or n < 5)
+            y = l[1]; ver = (cp.y-(11 if n == 1 else 4.5) < y < cp.y+27) if not noche else (y > SOHO-1.9 or n < 5)
             if n < 5:
                 loc, gi, es = l, (-12, 0, 12, -14, 12)[n], 1
                 if noche: loc, gi, es = [((0, 0, -50), 0, 1), ((3.4, SOHO-11.4, 1.0), 90, 1.25), ((0, 0, -50), 0, 1), ((1.35, SOHO-5.3, .55), 180, 1.12), ((-2.6, SOHO-6.7, .3), 180, 1.0)][n]; ver = loc[2] > -40
