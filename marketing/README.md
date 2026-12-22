@@ -60,3 +60,13 @@ bash video-01/montar.sh tmp/voz.wav                                     # monta 
   leía «siudad» y «ves». No lo dice la transcripción, que sale perfecta: lo dicen los fonemas.
 - El nombre se escribe «Nómad» en el texto que se lee.
 
+### Con Kore, la voz de la app
+
+`out/video-01-voz-kore.mp4` es el mismo vídeo con la voz que lee las guías dentro de la app. Es de Google
+(Gemini) y se paga: unos 2 céntimos por tres tomas. Tiempos en `guion-kore.json`, toma en `voz/toma-kore.wav`.
+
+```bash
+python3 ../piezas/ia/voz.py toma.wav Kore - "$(cat video-01/voz/texto.txt)" "Español de España, de Madrid…"
+GUION=guion-kore.json python video-01/voz.py video-01/voz/toma-kore.wav video-01/voz/toma-kore.json video-01/tmp/voz-kore.wav
+GUION=guion-kore.json SALIDA=video-01-voz-kore.mp4 bash video-01/montar.sh tmp/voz-kore.wav
+```
