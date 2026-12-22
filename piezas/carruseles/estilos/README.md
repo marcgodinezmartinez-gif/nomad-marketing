@@ -1,7 +1,8 @@
 # Otros estilos para los carruseles (22-dic-2026)
 
 El dueño preguntó si el estilo de papel era el correcto. Las mismas tarjetas, en otros cuatro o cinco estilos, en `londres.jpg`,
-`quien.jpg` y `reyes.jpg`. Son muestras: **la decisión es suya y está pendiente**.
+`quien.jpg` y `reyes.jpg`. Son muestras. **Londres se quedó a mano**, con el mapa y las
+horas de la app («el de Londres a mano es top», 22-dic): está en `../a-mano.js`. Quién es quién y Reyes, por decidir.
 
 Lo que propuse:
 

@@ -6,7 +6,7 @@ Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Si
 |---|---|---|---|
 | `reyes` | 7 | Papel en 3D y una captura real del plan | Antes del 3-ene |
 | `quien` | 8 | Los muñecos de papel del vídeo 01 | Cuando sea |
-| `londres` | 7 | Fotos reales y una captura real del plan | Desde el 27-dic: los museos cierran del 24 al 26 |
+| `londres` | 7 | **A mano**: fotos reales, círculos y letra manuscrita, el mapa de la app y las horas en su estilo | Desde el 27-dic: los museos cierran del 24 al 26 |
 
 La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
 
@@ -21,6 +21,12 @@ $P escenas.py q1,q2,q3,q4,q5,q6,q7,q8,r1,r2,r3,r4,r5,r6,r7 --spp 24   # unos 12 
 $P montar.py                       # rótulos; salen en salida/carruseles/
 ```
 
+**Londres va aparte**, desde la raíz del repo y en unos diez segundos (necesita Playwright y ffmpeg):
+
+```bash
+node piezas/carruseles/a-mano.js          # las siete; o sólo unas: a-mano.js 02 06
+```
+
 Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
 
 ## Lo que se comprobó
@@ -33,6 +39,13 @@ Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
 - **Las fotos de Londres**: seis de Flickr, CC0 o dominio público, con la licencia leída en su ficha, y un fotograma de
   Mixkit con licencia `Free`. Están en `banco/fotos/creditos.json`. Son de 1024 px: valen para un post y no para una
   historia.
+- **El mapa de Londres es el de la app** (`banco/capturas/mapa-londres-1206.webp`): sale de la grabación de la guía del paseo por
+  Westminster. Se le quitaron los cinco pines de ese paseo y la palabra «Londres», que quedaba tapada a medias, y se le pusieron los
+  cuatro museos en su coordenada. Los pines, las letras y los colores son los de `MapPin.tsx` y `theme/tokens.ts`.
+- **La app no enseña a qué hora cierra un museo.** Las fichas usan su diseño para dar un dato nuestro. Por eso no llevan marco de
+  móvil ni barra de menú: no se presentan como una captura. La de la última tarjeta sí es una captura, sin tocar.
+- **Los 5 km** son del Victoria and Albert a la Tate Modern en línea recta (5,2 calculados con sus coordenadas).
+- **La foto pequeña de la Tate, en la captura de la última tarjeta, es CC BY-SA 2.0**: su autora va en el pie.
 - **El código del viaje**: quien entra con él manda una solicitud y quien organiza la acepta. El pie lo dice. El de la
   tarjeta está tapado a propósito: no es el de ningún viaje.
 
@@ -75,5 +88,7 @@ Cuatro museos de Londres, gratis y abiertos hasta tarde los viernes. Guárdalo p
 Ojo con las fiestas: el 1 de enero es viernes y la National Gallery cierra. Mira la web del museo antes de ir.
 
 ¿A cuál irías primero?
+
+Foto pequeña de la Tate, en la última imagen: Christine Matthews, CC BY-SA 2.0.
 
 #londres #viajaralondres #museosdelondres #londresgratis #quehacerenlondres

@@ -1,6 +1,6 @@
 """Pone los rótulos (tiras de papel del vídeo 01) encima de las escenas y de las fotos, y saca las tarjetas de 1080×1350.
 
-    /opt/v01/.venv/bin/python montar.py [quien|reyes|londres]
+    /opt/v01/.venv/bin/python montar.py [quien|reyes]      (Londres va aparte: a-mano.js)
 
 Lee tmp/<escena>.png (escenas.py) y banco/fotos/post/. Escribe salida/carruseles/<carrusel>/NN.jpg y una hoja con todas."""
 import sys, os
@@ -32,16 +32,7 @@ CARRUSELES = {
   ('r6', [('5. Y el código del viaje,', 104, 'papel', .8), ('para que lo lleve en su móvil.', S, 'menta', -.6, 100)]),
   ('r7', [('Guárdalo para', T+4, 'papel', .8), ('la noche del 5.', T+4, 'menta', -.8, 130)], ('Desde 2,99 € el viaje.',)),
  ],
- # Fotos reales. El penúltimo dato es la altura a la que empiezan los rótulos: donde la foto deja sitio.
- 'londres': [
-  ('f-londres-gallery-noche', [('Londres en viernes:', 118, 'papel', .8), ('cuatro museos gratis', 104, 'papel', -.6, 100), ('abiertos hasta tarde.', 104, 'menta', .6, 74)], (), 905),
-  ('f-londres-british', [('British Museum', 128, 'papel', .8), ('Los viernes, hasta las 20:30.', 60, 'menta', -.7, 96), ('Gratis. Recomiendan reservar antes.', 46, 'papel', .5, 74)], (), 960),
-  ('f-londres-gallery', [('National Gallery', 128, 'papel', .8), ('Los viernes, hasta las 21:00.', 60, 'menta', -.7, 96), ('Gratis.', 46, 'papel', .6, 74)], (), 960),
-  ('f-londres-tate', [('Tate Modern', 128, 'papel', .8), ('Viernes y sábados, hasta las 21:00.', 56, 'menta', -.6, 90), ('La colección, gratis.', 46, 'papel', .6, 74)], (), 960),
-  ('f-londres-va', [('Victoria and Albert', 124, 'papel', .8), ('Los viernes, hasta las 22:00.', 60, 'menta', -.7, 96), ('Gratis y sin reserva.', 46, 'papel', .6, 74)], (), 960),
-  ('f-londres-anochecer', [('No intentes los cuatro.', T, 'papel', .8), ('Elige uno o dos y ve sin prisa.', 58, 'menta', -.7, 100)], (), 110),
-  ('f-londres-va-torre', [('Y dentro, que alguien', 108, 'papel', .8), ('te lo cuente.', 108, 'menta', -.8, 130)], ('Obra a obra. Desde 2,99 € el viaje.',), 74),
- ]}
+}
 
 def base(n):
     if n.startswith('f-'): return Image.open(f'{RAIZ}/banco/fotos/post/{n}.jpg').convert('RGBA')
@@ -77,7 +68,6 @@ if __name__ == '__main__':
         for k, t in enumerate(CARRUSELES[car], 1):
             im = base(t[0]); rotula(im, t[1], t[3] if len(t) > 3 else 74)
             if t[0] == 'r3': recorte_app(im, 'plan-paris-dic-680.webp', (8, 244, 672, 838), 930, 420, -1.2)
-            if t[0] == 'f-londres-va-torre': recorte_app(im, 'plan-londres-viernes-680.webp', (0, 545, 680, 962), 940, 545, -1.2)
             if len(t) > 2 and t[2]: firma(im, t[2])
             rs.append(guarda(im, car, k))
         hoja(rs, f'{RAIZ}/salida/carruseles/{car}.jpg'); print(car, len(rs))
