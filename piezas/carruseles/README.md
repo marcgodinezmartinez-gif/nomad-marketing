@@ -1,12 +1,13 @@
-# Los tres carruseles de Navidad y Reyes
+# Los carruseles de Navidad y Reyes
 
-Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Sin publicar.** 1080×1350, para Instagram.
+Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Los publica el dueño.** 1080×1350, para Instagram.
 
 | carrusel | tarjetas | con qué está hecho | cuándo |
 |---|---|---|---|
 | `reyes` | 7 | Papel en 3D y una captura real del plan | Antes del 3-ene |
 | `quien` | 8 | Los muñecos de papel del vídeo 01 | Cuando sea |
-| `londres` | 7 | **A mano**: fotos reales, círculos y letra manuscrita, el mapa de la app y las horas en su estilo | Desde el 27-dic: los museos cierran del 24 al 26 |
+| `londres` | 7 | **A mano**: fotos reales, círculos y letra manuscrita, el mapa de la app y las horas en su estilo | El 23-dic, lo sube el dueño: el pie avisa de que cierran del 24 al 26 |
+| `espana-o-no` | 8 | **A mano**: siete fotos, dos botones con el estilo de la app y las soluciones al final | El 24-dic por la mañana, antes de la cena |
 
 La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
 
@@ -21,10 +22,11 @@ $P escenas.py q1,q2,q3,q4,q5,q6,q7,q8,r1,r2,r3,r4,r5,r6,r7 --spp 24   # unos 12 
 $P montar.py                       # rótulos; salen en salida/carruseles/
 ```
 
-**Londres va aparte**, desde la raíz del repo y en unos diez segundos (necesita Playwright y ffmpeg):
+**Los dos hechos a mano van aparte** (lo común está en `estilo-a-mano.js`), desde la raíz del repo y en unos diez segundos (necesita Playwright y ffmpeg):
 
 ```bash
 node piezas/carruseles/a-mano.js          # las siete; o sólo unas: a-mano.js 02 06
+node piezas/carruseles/espana-o-no.js     # el juego, ocho
 ```
 
 Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
@@ -46,6 +48,10 @@ Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
   móvil ni barra de menú: no se presentan como una captura. La de la última tarjeta sí es una captura, sin tocar.
 - **Los 5 km** son del Victoria and Albert a la Tate Modern en línea recta (5,2 calculados con sus coordenadas).
 - **La foto pequeña de la Tate, en la captura de la última tarjeta, es CC BY-SA 2.0**: su autora va en el pie.
+- **Las siete fotos del juego**: CC0 o dominio público, con la licencia y el sitio mirados en la página de cada una. El templo de
+  Dendur lleva la posición del Metropolitan de Nueva York. La madrasa dice sólo «Marruecos»: su título pone Marrakech y su
+  posición es Fez.
+- **El juego no es una función de la app.** Usa sus colores y sus letras, sin marco de móvil.
 - **El código del viaje**: quien entra con él manda una solicitud y quien organiza la acepta. El pie lo dice. El de la
   tarjeta está tapado a propósito: no es el de ningún viaje.
 
@@ -85,10 +91,20 @@ Mándaselo a los demás y que cada uno confiese el suyo. Y al que organiza, dale
 
 Cuatro museos de Londres, gratis y abiertos hasta tarde los viernes. Guárdalo para tu viaje.
 
-Ojo con las fiestas: el 1 de enero es viernes y la National Gallery cierra. Mira la web del museo antes de ir.
+Ojo con las fiestas: del 24 al 26 de diciembre cierran los cuatro. Y el 1 de enero es viernes, pero la National Gallery cierra. Mira la web del museo antes de ir.
 
 ¿A cuál irías primero?
 
 Foto pequeña de la Tate, en la última imagen: Christine Matthews, CC BY-SA 2.0.
 
 #londres #viajaralondres #museosdelondres #londresgratis #quehacerenlondres
+
+### ¿España o no?
+
+En toda cena de Nochebuena hay uno que ha estado en todas partes. Pásale esto y que lo demuestre.
+
+Siete fotos y una pregunta: ¿es España, sí o no? Las soluciones, en la última.
+
+¿Cuántas has acertado? Dilo en comentarios. Sin trampas.
+
+#adivinaellugar #viajarporespaña #rinconesdeespaña #humorviajero #nochebuena

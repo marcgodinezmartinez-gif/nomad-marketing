@@ -173,3 +173,32 @@ presente la app.
   No se puede buscar ni ver guardados o envíos.
 - **TikTok:** una publicación pública con su enlace, con visitas, guardados y envíos. Las páginas de temas piden iniciar sesión.
 - El conector TikTok for Business caducó: lo renueva el dueño en claude.ai, Conectores. Es el de anuncios.
+
+## Lo que dice App Fuel (22-dic-2026)
+
+App Fuel es una base de vídeos y anuncios de apps. La cuenta es gratis: cinco consultas y no se recargan. Se gastaron cuatro. Las
+muestras son de diez resultados, ordenados por visitas o por comentarios. **No se sabe si alguien pagó por esas visitas.**
+
+**1. Los comentarios llegan cuando se pide una palabra y se manda algo a cambio.** Comentarios por cada 1.000 visitas:
+
+| vídeo | visitas | comentarios | por 1.000 | qué pide |
+|---|---|---|---|---|
+| [Un planificador, en inglés](https://www.instagram.com/reel/DdhlnF8ReoB/) | 272.290 | 2.588 | 9,5 | «Comenta TRAVEL» |
+| [El mismo, otro vídeo](https://www.instagram.com/reel/DfVjUanxLaU/) | 367.524 | 3.136 | 8,5 | Tres pasos para usarla; el pie no se ve entero |
+| [El creador de una app, en español](https://www.tiktok.com/@xplorewithmanu/video/7705101251075132694) | 807.300 | 5.876 | 7,3 | «Comenta app y te lo paso» |
+| [Un museo de chocolate, en español](https://www.instagram.com/reel/DbQN7sGudO-/) | 1.970.945 | 1.787 | 0,9 | «Si quieres el link, pídemelo» |
+| [Cuatro apps para viajar, en español](https://www.instagram.com/reel/CqlDbBZpoLQ/) | 3.921.489 | 658 | 0,2 | Guardar y compartir |
+
+Entre los más comentados no salió ningún juego de adivinar: «¿España o no?» es una prueba, no una copia de algo que ya funciona.
+
+**2. El carrusel que más ha corrido es fotos y una palabra en cada una.** [Nueve fotos, un país por foto y la app sólo en la
+última](https://www.tiktok.com/@bella.travels/video/7645837896469056781): 9,6 millones de visitas con 5.868 seguidores. Es la misma
+estructura que usamos: la marca, al final.
+
+**3. El humor funciona dentro de la pantalla de la app.** Cuentas pequeñas enseñan el móvil con un grupo de nombre absurdo:
+[«argentinos colonizando Madrid»](https://www.instagram.com/reel/DXo32rTDAuu/) (2,2 millones de visitas, 1.437 seguidores) y
+[tirar tomates a un ex](https://www.instagram.com/reel/Dd7kAKZsoZS/) (1,25 millones, 295 seguidores). En Nomad sería un viaje de
+verdad con un título gracioso, grabado con el móvil en la mano.
+
+**4. En anuncios, casi todo es vídeo.** De 739 anuncios de apps parecidas en Meta, el 86,5 % son vídeo y el 1,6 % carrusel. Uno de
+los planificadores tiene 312, y su gancho más usado es decir el problema. La mitad dura 22 días o menos.

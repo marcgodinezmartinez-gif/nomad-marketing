@@ -598,5 +598,75 @@
     "url": "https://assets.mixkit.co/videos/4145/4145-1080.mp4",
     "nota": "Fotograma del vídeo 4145, licencia mirada el 18-dic (piezas/48-horas/METRAJE.md). Sólo tamaño post.",
     "verificada": "2026-12-18"
+  },
+  "f-espana-maspalomas.jpg": {
+    "lic": "Public Domain Mark 1.0",
+    "fuente": "flickr",
+    "autor": "Lark Ascending",
+    "titulo": "Dunes at Maspalomas",
+    "sitio": "Dunas de Maspalomas, Gran Canaria",
+    "url": "https://www.flickr.com/photos/90589513@N00/3311334516/",
+    "nota": "Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-nuevayork-dendur.jpg": {
+    "lic": "CC0 1.0",
+    "fuente": "flickr",
+    "autor": "Daquella manera",
+    "titulo": "The Temple of Dendur",
+    "sitio": "Templo de Dendur, dentro del Metropolitan de Nueva York",
+    "url": "https://www.flickr.com/photos/62518311@N00/53370823559/",
+    "nota": "La foto lleva la posición del museo (40,7805, -73,9623). Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-espana-frigiliana.jpg": {
+    "lic": "Public Domain Mark 1.0",
+    "fuente": "flickr",
+    "autor": "Julien Maury",
+    "titulo": "Frigiliana",
+    "sitio": "Frigiliana, Málaga",
+    "url": "https://www.flickr.com/photos/95274266@N06/40324531143/",
+    "nota": "Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-espana-formentera.jpg": {
+    "lic": "CC0 1.0",
+    "fuente": "flickr",
+    "autor": "Nicolas Vigier",
+    "titulo": "(sin título)",
+    "sitio": "Formentera",
+    "url": "https://www.flickr.com/photos/85825630@N00/42550800535/",
+    "nota": "El sitio sale de la etiqueta «formentera» de la foto. Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-marruecos-madrasa.jpg": {
+    "lic": "CC0 1.0",
+    "fuente": "flickr",
+    "autor": "Carlos ZGZ",
+    "titulo": "Ali Ben Youssef Medersa",
+    "sitio": "Una madrasa de Marruecos",
+    "url": "https://www.flickr.com/photos/31810462@N07/15744610301/",
+    "nota": "El título dice Marrakech y la posición de la foto es Fez: se dice sólo Marruecos. Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-espana-bardenas.jpg": {
+    "lic": "Public Domain Mark 1.0",
+    "fuente": "flickr",
+    "autor": "Enrique Ballarin Jourdan",
+    "titulo": "Bardenas reales",
+    "sitio": "Bardenas Reales, Navarra",
+    "url": "https://www.flickr.com/photos/194447525@N02/51692150502/",
+    "nota": "Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
+  },
+  "f-escocia-skye.jpg": {
+    "lic": "CC0 1.0",
+    "fuente": "flickr",
+    "autor": "Bill Kasman",
+    "titulo": "The Black Cuillin from Elgol",
+    "sitio": "Isla de Skye, Escocia",
+    "url": "https://www.flickr.com/photos/135996425@N04/27548341765/",
+    "nota": "Sólo tamaño post; el original que se puede bajar es de 1024 px.",
+    "verificada": "2026-12-22"
   }
 }
