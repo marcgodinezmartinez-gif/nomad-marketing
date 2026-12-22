@@ -4,7 +4,7 @@ import numpy as np, json, os, math
 from scipy.signal import lfilter, butter, sosfilt, fftconvolve, resample_poly
 from scipy.ndimage import maximum_filter1d
 import soundfile as sf
-AQUI = os.path.dirname(os.path.abspath(__file__)); G = json.load(open(f'{AQUI}/guion.json')); SR = 48000; DUR = G['fin']; N = int(DUR*SR); R = np.random.default_rng(7)
+AQUI = os.path.dirname(os.path.abspath(__file__)); G = json.load(open(f"{AQUI}/{os.environ.get('GUION', 'guion.json')}")); SR = 48000; DUR = G['fin']; N = int(DUR*SR); R = np.random.default_rng(7)
 mus = np.zeros((N+SR*3, 2)); efe = np.zeros_like(mus); eco = np.zeros_like(mus)
 def T(d): return np.arange(int(d*SR))/SR
 def pon(bus, x, t, v=1., pan=0., rev=0.):

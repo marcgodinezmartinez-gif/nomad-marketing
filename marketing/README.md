@@ -41,3 +41,22 @@ contactos: `bash hoja.sh ciudad 10,12,15.5`.
 2. En `ciudad.py`, la lista `s.mon` (qué, dónde y cuándo se levanta), `RUTA`, `PASO` y `CAM`.
 3. En `guion.json`, los textos. Las horas y los sitios salen de un viaje listo de la app, sin inventar.
 4. En `mesa.py`, la ciudad de la ficha.
+
+## La voz
+
+`out/video-01-con-voz.mp4` lleva una locución sintética, hecha aquí con un modelo abierto (VoxCPM2,
+Apache 2.0). La voz es inventada a partir de una descripción: no copia a ninguna persona.
+
+```bash
+python video-01/voz/generar.py toma "$(cat video-01/voz/texto.txt)" 3   # la locución entera, de una vez
+python video-01/voz/comprobar.py video-01/voz/toma-3.wav --fon         # qué dice, cuándo, y con qué acento
+GUION=guion-voz.json python video-01/voz.py video-01/voz/toma-3.wav video-01/voz/toma-3.json   # cada frase, a su segundo
+bash video-01/montar.sh tmp/voz.wav                                     # monta la versión con voz
+```
+
+- **Los rótulos y los tiempos de esta versión están en `guion-voz.json`**, aparte de `guion.json`: lleva
+  además los subtítulos de lo que dice la voz.
+- **El acento se comprueba, no se supone.** Otro modelo abierto (Qwen3-TTS) entendía «acento de Madrid» y
+  leía «siudad» y «ves». No lo dice la transcripción, que sale perfecta: lo dicen los fonemas.
+- El nombre se escribe «Nómad» en el texto que se lee.
+

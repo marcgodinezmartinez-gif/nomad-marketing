@@ -41,7 +41,7 @@ def cuadro(args):
     im = im.convert('RGBA')
     if con: im = pinta(im, k/30, GUION)
     im.convert('RGB').save(sal, quality=95, subsampling=0); return k
-GUION = json.load(open(f'{AQUI}/guion.json'))
+GUION = json.load(open(f"{AQUI}/{os.environ.get('GUION', 'guion.json')}"))
 if __name__ == '__main__':
     ent, sal = sys.argv[1], sys.argv[2]; os.makedirs(sal, exist_ok=True); f = sorted(glob.glob(f'{ent}/*.jpg'))
     with ProcessPoolExecutor() as ex: n = len(list(ex.map(cuadro, [(x, int(os.path.basename(x)[:4]), f'{sal}/{os.path.basename(x)}', '--sin' not in sys.argv) for x in f], chunksize=8)))

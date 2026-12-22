@@ -42,3 +42,4 @@ piezas/historias-animadas/48h-*/assets/fondos/
 # porque rehacerlo son dos horas de cálculo.
 marketing/*/tmp/
 !marketing/out/video-01.mp4
+!marketing/out/video-01-con-voz.mp4
