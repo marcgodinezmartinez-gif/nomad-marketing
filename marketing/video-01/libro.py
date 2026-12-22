@@ -35,3 +35,4 @@ class Libro:
         s.lomo.location.z = -.33; al = H/2/math.tan(math.atan(18/50)); k = suave(tramo(t, 25.2, 25.85)); j = suave(tramo(t, 25.75, 26.5)); l = tramo(t, 26.5, 29)
         g = math.exp(-max(0, t-26.28)*11)*(t > 26.28)*.10
         x = mezcla(0, W/2+.06, j); d = al*mezcla(1, 1.62, k)*mezcla(1, .80, j)*mezcla(1, .955, l); s.cam.location = (x+g*math.sin(t*70), -d*.16*j+g*math.cos(t*61), d); s.cam.rotation_euler = (0, 0, 0); apunta(s.cam, (x, .12*j, 0)) if j > 0 else None
+        s.cam.data.shift_y = -.062*j   # el libro sube en el cuadro: deja sitio debajo para el precio, sin entrar en la franja de los botones
