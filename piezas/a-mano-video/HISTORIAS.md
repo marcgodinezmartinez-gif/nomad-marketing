@@ -45,6 +45,8 @@ Todo se entiende sin sonido.
 >
 > #louvre #paris #viajaraparis #museos #curiosidades
 
+**Portada:** `portadas/louvre.jpg`. Se rehace con `portadas/portadas.js`. El texto cabe en lo que se ve en la cuadrícula del perfil.
+
 **Comentario fijado, nada más publicar:** «Las tropas de Napoleón se lo llevaron de Venecia. ¿Tú lo devolverías? Sí o no.»
 
 **Los datos**
