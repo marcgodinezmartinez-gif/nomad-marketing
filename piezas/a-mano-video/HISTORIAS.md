@@ -83,13 +83,19 @@ Todo se entiende sin sonido.
 >
 > La presa de Asuán iba a dejarlo bajo el agua. Lo desmontaron, viajó en barco de Alejandría a Valencia y se volvió a montar piedra a piedra en el Parque del Oeste. Fue un regalo de Egipto por ayudar a salvar otros templos.
 >
-> Regaló cuatro. ¿Sabes dónde están los otros tres? Sin buscarlo.
+> Regaló cuatro. Los otros tres están bajo techo. El de Madrid, al aire libre, y hay quien pide cubrirlo. ¿Tú lo cubrirías o lo dejarías como está?
+>
+> Mándaselo a quien pase por delante y no lo sepa.
 >
 > El paseo es un tour a pie de Nomad, con audioguía en cada parada. La app se descarga gratis y se paga por viaje, desde 2,99 €.
 >
 > #madrid #templodedebod #queverenmadrid #historia #curiosidades
 
-**La respuesta, en un comentario fijado al día siguiente:** «Dendur, en Nueva York. Ellesiya, en Turín. Taffa, en Leiden.»
+**Comentario fijado, nada más publicar:** «Una pista: los otros tres están dentro de museos. El de Madrid es el único al aire libre. ¿Tú lo cubrirías? Sí o no.»
+
+**Al día siguiente, la respuesta, también fijada:** «Dendur, en Nueva York. Ellesiya, en Turín. Taffa, en Leiden.»
+
+**Por qué dos preguntas.** La del vídeo sólo la contesta quien sabe. La de cubrirlo la contesta cualquiera, y es un debate de verdad: el Ayuntamiento [rechazó cubrirlo en febrero de 2025](https://www.elindependiente.com/tendencias/2025/02/18/madrid-lo-mata-polemica-por-el-estado-de-conservacion-del-templo-de-debod/amp/), porque lo ve en buen estado, y [hay quien sigue pidiéndolo](https://madridsecreto.co/en/outrage-in-madrid-the-temple-of-debod-is-vandalized-reigniting-the-debate-over-the-need-to-cover-it/). La cuenta pregunta y no toma partido.
 
 **Los datos:** [Wikipedia](https://es.wikipedia.org/wiki/Templo_de_Debod) (la presa, 1961, el barco «Benisa», Alejandría y Valencia en junio de 1970, las 2.300 piezas y los cuatro templos) y [Turismo de Madrid](https://www.madridcitytourism.com/puntos-de-interes/templo-de-debod) («reconstruido piedra a piedra», 1968 y 1972). La captura es del dueño, del 11-sep.
 
