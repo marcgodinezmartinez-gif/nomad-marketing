@@ -45,6 +45,7 @@ El primero del Louvre era un barrido: 180 grados en menos de dos segundos con un
 - **Algo que ver en cada ángulo:** gente, un banco, una puerta. Todo de cuerpo entero: un busto recortado flota en cuanto se ve el suelo.
 - **La cabeza** baja un poco al pisar, se inclina hacia el lado del giro y mira al suelo a la mitad.
 - **Poco desenfoque:** medio fotograma, no uno entero.
+- **Gira cuando se dice.** El giro va en «darte la vuelta», sin flecha que lo anuncie (lo pidió el dueño, 23-dic). La audioguía entra a mitad y dice «Gira 180 grados» mientras giras. Por eso ya no está la frase «Escucha lo que dice la audioguía»: caía cuando seguías mirando a la Gioconda.
 
 ## Lo que cuenta la historia va a mano; lo que es de Nomad va como en Nomad
 

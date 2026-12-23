@@ -43,8 +43,8 @@ export function luces(e, { sol = [-6, 11, 9], fuerza = 2.7, cielo = 1.25, color 
 export function dispara(escena, k, luz = 1) { cam.updateMatrixWorld(); R.setRenderTarget(rt); R.render(escena, cam); R.setRenderTarget(null); const u = post.uniforms; u.d.value = foco.d; u.a.value = foco.a; u.k.value = k; u.luz.value = luz; R.render(pe, pc); return gl; }
 export function mira(p, a, giro = 0, fov = 34) { cam.fov = fov; cam.position.set(...p); cam.up.set(Math.sin(giro), Math.cos(giro), 0); cam.lookAt(...a); cam.updateProjectionMatrix(); foco.d = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]); }
 export const pulso = (t, a, s) => a * (Math.sin(t * 1.3 + s) + .5 * Math.sin(t * 2.3 + s * 2));   // el temblor de quien lleva la cámara
-export function recorrido(P, t) {   // P: [segundo, [cámara], [a dónde mira], giro, fov]; suave entre una y otra
-  let i = 0; while (i < P.length - 1 && t >= P[i + 1][0]) i++; const A = P[i], B = P[Math.min(i + 1, P.length - 1)], u = A === B ? 0 : (B[5] || suave)(pr(t, A[0], B[0])), m = (x, y) => x.map((q, j) => mez(q, y[j], u)); const mv = (s, a) => a * (Math.sin(t * 1.3 + s) + .5 * Math.sin(t * 2.3 + s * 2));
+export function recorrido(P, t, o = 0) {   // P: [segundo, [cámara], [a dónde mira], giro, fov]; suave entre una y otra
+  let i = 0; while (i < P.length - 1 && t >= P[i + 1][0]) i++; const A = P[i], B = P[Math.min(i + 1, P.length - 1)], u = A === B ? 0 : (B[5] || suave)(pr(t, A[0], B[0])), m = (x, y) => x.map((q, j) => mez(q, y[j], u)); const mv = (s, a) => pulso(t + o, a, s);
   const p = m(A[1], B[1]), a = m(A[2], B[2]), d = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]) * .0026; mira([p[0] + mv(1, d), p[1] + mv(2, d), p[2]], a, mez(A[3] || 0, B[3] || 0, u) + mv(3, .0016), mez(A[4] || 34, B[4] || 34, u));
 }
 // ---------- papel
