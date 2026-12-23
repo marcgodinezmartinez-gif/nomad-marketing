@@ -36,6 +36,16 @@ Cada fotograma tarda entre 1,5 y 3 segundos. Con tres a la vez, un vídeo sale e
 
 **Cambiar un rótulo no obliga a repetir eso.** Los fotogramas se guardan también sin texto (`p-*`), y `TEXTO=1 node render.js louvre 0:99` sólo vuelve a escribir. Del templo faltan los que no cambiaron en la última pasada.
 
+## Un giro se hace como gira una persona
+
+El primero del Louvre era un barrido: 180 grados en menos de dos segundos con un encuadre de 34 grados. Pasaban nueve pantallas de pared vacía y sólo se veía un borrón («se ve bastante mal», 23-dic). Lo que vale:
+
+- **Dos pasos**, no una curva: `giroEn`, en `louvre.js`. Unos dos segundos y medio.
+- **El encuadre se abre** al empezar (de 34 a 58 grados) y se cierra al andar hacia el cuadro.
+- **Algo que ver en cada ángulo:** gente, un banco, una puerta. Todo de cuerpo entero: un busto recortado flota en cuanto se ve el suelo.
+- **La cabeza** baja un poco al pisar, se inclina hacia el lado del giro y mira al suelo a la mitad.
+- **Poco desenfoque:** medio fotograma, no uno entero.
+
 ## Lo que cuenta la historia va a mano; lo que es de Nomad va como en Nomad
 
 El dueño preguntó el 23-dic si el estilo casa con la app nueva. Casaban el papel, el verde y el mapa con paradas. No casaban dos cosas, y se cambiaron con su sí:

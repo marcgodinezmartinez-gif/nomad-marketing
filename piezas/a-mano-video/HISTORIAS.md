@@ -45,6 +45,8 @@ Todo se entiende sin sonido.
 >
 > #louvre #paris #viajaraparis #museos #curiosidades
 
+**Comentario fijado, nada más publicar:** «Las tropas de Napoleón se lo llevaron de Venecia. ¿Tú lo devolverías? Sí o no.»
+
 **Los datos**
 
 | Dato | Fuente |
