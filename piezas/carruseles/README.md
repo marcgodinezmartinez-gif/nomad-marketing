@@ -27,6 +27,7 @@ $P montar.py                       # rótulos; salen en salida/carruseles/
 ```bash
 node piezas/carruseles/a-mano.js          # las siete; o sólo unas: a-mano.js 02 06
 node piezas/carruseles/espana-o-no.js     # el juego, ocho
+node piezas/carruseles/plan-londres.js    # el plan que se manda por mensaje
 ```
 
 Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
@@ -93,11 +94,16 @@ Cuatro museos de Londres, gratis y abiertos hasta tarde los viernes. Guárdalo p
 
 Ojo con las fiestas: del 24 al 26 de diciembre cierran los cuatro. Y el 1 de enero es viernes, pero la National Gallery cierra. Mira la web del museo antes de ir.
 
-¿A cuál irías primero?
+Comenta LONDRES y te mando por mensaje un plan de tres días, con horas y precios.
 
 Foto pequeña de la Tate, en la última imagen: Christine Matthews, CC BY-SA 2.0.
 
 #londres #viajaralondres #museosdelondres #londresgratis #quehacerenlondres
+
+**A quien comente LONDRES** se le contesta en el comentario («te lo acabo de mandar») y se le manda por mensaje
+`hechos/plan-londres/plan-londres.jpg` con este texto:
+
+Aquí lo tienes: Londres en tres días, con horas y precios. Si lo quieres en el móvil, con la guía de voz de los paseos y los museos, está en Nomad: https://travelsnomad.com/app?utm_source=instagram&utm_medium=organic&utm_campaign=dm-londres
 
 ### ¿España o no?
 
