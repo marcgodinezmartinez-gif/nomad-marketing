@@ -3,7 +3,8 @@
 **Publicada el 23-dic-2026 a las 20:28, con el sí del dueño («dale metele 15€ al dia»).** Leído después en Meta:
 campaña, conjunto y anuncio en ACTIVE. Estaba programada para las 00:00 del 24-dic y **el dueño la adelantó desde su
 móvil: empezó el 23-dic a las 20:33**. El final sigue en el 27-dic a las 23:59, así que son cinco días de calendario y
-el gasto puede llegar a 75 €.
+el gasto puede llegar a 75 €. Se le ofreció adelantar el final y prefirió dejarlo: «aguántala hasta las 00:00
+del 28».
 
 El dueño quiere ganar audiencia y seguidores: «tengo 154 seguidores solo […] yo creo que si lo publicamos
 ganaremos mas audiencia y seguidores». Se le propusieron 10 € al día y decidió **15 € al día durante 4 días: 60 €
@@ -22,7 +23,8 @@ como máximo**, sin contar impuestos.
 - **A los 30 €** (hacia el 25-dic por la noche) se mira. Sigue si cada seguidor sale a menos de 1,50 €, o sea con 174
   seguidores o más si se han gastado 30 €, y si al menos 3 de cada 10 personas pasan de los 3 segundos. Si no, se para.
 - Los días 3 y 4, si va bien, entra también el reel del Templo de Debod.
-- La mirada la pide el dueño: no hay revisiones programadas.
+- La mirada la pide el dueño: no hay revisiones programadas. Si no la pide, corre hasta el final y se
+  valora entonces.
 
 ## Con qué se compara
 
