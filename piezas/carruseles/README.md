@@ -8,6 +8,7 @@ Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Lo
 | `quien` | 8 | Los muñecos de papel del vídeo 01 | Cuando sea |
 | `londres` | 7 | **A mano**: fotos reales, círculos y letra manuscrita, el mapa de la app y las horas en su estilo | El 23-dic, lo sube el dueño: el pie avisa de que cierran del 24 al 26 |
 | `espana-o-no` | 8 | **A mano**: siete fotos, dos botones con el estilo de la app y las soluciones al final | El 24-dic por la mañana, antes de la cena |
+| `sorteo-reyes` | 4 | **A mano**: tres viajes de Nomad, uno de cada precio | El 27-dic. **Antes, el nombre de quien organiza en las bases** (#25) |
 
 La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
 
@@ -28,6 +29,7 @@ $P montar.py                       # rótulos; salen en salida/carruseles/
 node piezas/carruseles/a-mano.js          # las siete; o sólo unas: a-mano.js 02 06
 node piezas/carruseles/espana-o-no.js     # el juego, ocho
 node piezas/carruseles/plan-londres.js    # el plan que se manda por mensaje
+node piezas/carruseles/sorteo-reyes.js    # el sorteo, cuatro
 ```
 
 Para mirar una escena rápido: `--alto 500 --spp 6`, tres segundos cada una.
@@ -114,3 +116,19 @@ Siete fotos y una pregunta: ¿es España, sí o no? Las soluciones, en la últim
 ¿Cuántas has acertado? Dilo en comentarios. Sin trampas.
 
 #adivinaellugar #viajarporespaña #rinconesdeespaña #humorviajero #nochebuena
+
+### Sorteo de Reyes
+
+Ya vienen los Reyes, y este año traen tres viajes en Nomad: uno de hasta 3 días, otro de hasta 7 y otro de hasta 30.
+
+Tú eliges el destino y te llega el plan día a día, con el mapa y la guía de voz de los paseos y los museos. Los vuelos y el hotel van por tu cuenta.
+
+Para participar:
+1. Sigue a @app.nomad.
+2. Comenta adónde irías y con quién.
+
+Tienes hasta el 5 de enero a las 20:00. El 6 decimos los tres nombres.
+
+BASES. Sorteo gratuito que organiza [TU NOMBRE], contacto: soporte@travelsnomad.com. Del 27 de diciembre de 2026 al 5 de enero de 2027 a las 20:00, hora peninsular. Para mayores de 18 años que vivan en España. Un comentario por persona. Sacamos tres al azar: el primero gana el viaje de hasta 30 días (6,99 €); el segundo, el de hasta 7 (4,99 €); el tercero, el de hasta 3 (2,99 €). Avisamos el 6 de enero por mensaje privado; si alguien no contesta en 5 días, pasa al siguiente. El ganador crea su viaje en la app antes del 30 de junio de 2027 y le devolvemos lo que pague por él. Sólo usamos tu nombre de usuario, para el sorteo, y lo borramos al terminar. Al participar liberas a Instagram de toda responsabilidad: no patrocina, avala ni administra este sorteo, ni está asociado a él.
+
+#sorteo #reyesmagos #viajar #escapadas #regalosdereyes
