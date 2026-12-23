@@ -17,7 +17,7 @@ async function dentro() {
   E.ch = [[.90, .21, 2], [.63, .142, 1], [.34, .074, 0]].map(([a, b, c], i) => { const m = papel(new T.Shape().absellipse(0, 0, a, b, 0, 2 * PI), mat(AZ[c]), { g: .02 }); m.position.set(cx, cy, -1.5 + i * .04); e.add(m); return m; }); E.sa = salpica(26, cx, cy + .02, -1.28, 1.35); e.add(E.sa);
   E.ds = [[-.62, .01], [-.31, -.09], [0, .06], [.31, -.09], [.62, .01]].map(([x, y]) => { const m = papel(new T.Shape().absellipse(0, 0, .085, .03, 0, 2 * PI), mat('#14110d'), { g: .02 }); m.position.set(cx + x, cy + y, -1.36); e.add(m); return m; });   // los desagües
   E.pr = paraguas(.44); { const [x, y] = q(836, 1100); E.pr.position.set(x, y - .06, -1.0); E.pr.rotation.z = -.12; } e.add(E.pr);
-  E.k1 = colgado(3.95, 1.46, ['En esta iglesia', '*llueve *dentro'], .76, '#1f6fae'); E.k2 = colgado(3.7, 1.46, ['Y está hecho', '*aposta'], .80); E.k3 = colgado(1.85, .78, ['*¿Entras?'], .58, '#1f6fae'); E.k4 = colgado(2.05, .78, ['*¿Esperas?'], .58); e.add(E.k1, E.k2, E.k3, E.k4);
+  E.k1 = colgado(3.95, 1.46, ['En esta iglesia', '*llueve *dentro'], .76, '#1f6fae'); E.k2 = colgado(3.7, 1.46, ['Y está hecho', '*aposta'], .80); E.k3 = colgado(1.85, .78, ['*¿Entras?'], .47, '#1f6fae'); E.k4 = colgado(2.05, .78, ['*¿Esperas?'], .47); e.add(E.k1, E.k2, E.k3, E.k4);
   E.ps = paseante(); E.pa = paraguas(.50, '#cf3328', 1.9); E.pa.position.set(-.16, 2.06, -.04); E.ps.add(E.pa); e.add(E.ps);
 }
 function aDentro(t, final) {
