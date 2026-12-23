@@ -39,7 +39,7 @@ Todo se entiende sin sonido.
 >
 > ¿Viste el gato antes de que lo enseñara? Dime la verdad.
 >
-> La voz es la audioguía de Nomad: te lleva por el museo obra por obra. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+> La voz que dice «gira 180 grados» es la audioguía de Nomad: te lleva por el museo obra por obra. La app se descarga gratis y se paga por viaje, desde 2,99 €.
 >
 > Mándaselo a quien vaya a París.
 >
