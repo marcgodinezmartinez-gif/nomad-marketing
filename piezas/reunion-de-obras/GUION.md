@@ -1,5 +1,7 @@
 # Reunión de obras
 
+**Descartada el 23-dic-2026.** Al dueño los cuadros que hablan le parecen hechos con IA. Lo que se prueba ahora está en `piezas/a-mano-video/`.
+
 Una serie de vídeos cortos. Los cuadros más famosos se reúnen por videollamada antes de que abra el museo, y discuten como en cualquier oficina.
 
 ## Por qué ésta

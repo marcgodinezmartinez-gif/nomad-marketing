@@ -2,6 +2,8 @@
 
 Escrito el 23-dic-2026. Nada de esto está publicado ni encendido.
 
+**La serie de los cuadros está descartada** (el dueño, el 23-dic: «no me convence, se ven hechos con IA»). El diagnóstico y las fases valen igual para lo que la sustituye: los vídeos a mano, en `piezas/a-mano-video/README.md`.
+
 ## Lo que pasa
 
 - El último reel tiene un **84 % de omisión** y unas 700 visitas en 24 horas.
