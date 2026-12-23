@@ -1,0 +1,110 @@
+# Las historias a mano: una función de la app, contada como un misterio
+
+El dueño, el 23-dic: potenciar «la audioguía y los tours por la ciudad», contarlo «como una historia» con «algún gancho que atraiga al público hasta el final» y «mini ganchos durante el vídeo».
+
+## El molde
+
+1. **El gancho, ya escrito en el primer fotograma.** Una pregunta o algo que se está haciendo mal.
+2. **Un minigancho cada dos o tres segundos.** Cada respuesta abre otra pregunta.
+3. **Una promesa a mitad que se cumple al final.** Es lo que sujeta hasta el último segundo.
+4. **La app entra dentro de la historia**, no detrás. Resuelve algo o señala el sitio.
+5. **El final pide un gesto fácil:** contestar, o mandárselo a alguien.
+
+Todo se entiende sin sonido.
+
+## 02 · «Lo que hay detrás» (la audioguía, 25 segundos)
+
+| Segundo | Qué engancha |
+|---|---|
+| 0 | «Si haces esta foto…»: la sala de la Gioconda, todos de espaldas con el móvil en alto |
+| 1,6 | «…te pierdes lo que hay detrás» |
+| 3,2 | La audioguía de la app, con su voz de verdad: «Gira 180 grados desde la Monna Lisa…» |
+| 6,2 | La mesa gira de golpe y aparece «Las bodas de Caná» |
+| 7,9 | «El cuadro más grande del Louvre. Casi 10 metros» |
+| 11 | La Gioconda, recortada a la misma escala: un sello |
+| 12,6 | «Y esconde un gato. ¿Lo ves?» (la promesa) |
+| 15 | «Las tropas de Napoleón se lo llevaron de Venecia» |
+| 16,4 | Las tijeras: «lo cortaron en trozos» |
+| 18,3 | «Y lo cosieron en París» |
+| 20 | El gato: «aquí, arañando un jarrón» |
+| 22,9 | «El Louvre, obra por obra, al oído» |
+
+**Texto para publicar:**
+
+> En la sala de la Gioconda, date la vuelta.
+>
+> Detrás está «Las bodas de Caná», de Veronés: el cuadro más grande del Louvre. Las tropas de Napoleón se lo llevaron de Venecia cortado y enrollado, y en París lo volvieron a coser.
+>
+> ¿Viste el gato antes de que lo enseñara? Dime la verdad.
+>
+> La voz es la audioguía de Nomad: te lleva por el museo obra por obra. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+>
+> Mándaselo a quien vaya a París.
+>
+> #louvre #paris #viajaraparis #museos #curiosidades
+
+**Los datos**
+
+| Dato | Fuente |
+|---|---|
+| Es el cuadro más grande del Louvre | [Louvre](https://www.louvre.fr/decouvrir/les-parcours-de-visite/chefs-d-oeuvre-du-louvre/une-star-face-a-132-personnages): «c'est le plus grand tableau du Louvre» |
+| Ocupa la pared de enfrente de la Gioconda | [Louvre](https://www.louvre.fr/decouvrir/le-palais/de-la-joconde-aux-noces-de-cana) |
+| 6,77 × 9,94 m | [Wikipedia](https://en.wikipedia.org/wiki/The_Wedding_at_Cana_(Veronese)). El Louvre dice «casi 10 metros» |
+| Se lo llevaron de Venecia las tropas de Napoleón | Louvre y Wikipedia. El año cambia (1797 o 1798): por eso no se dice |
+| Lo cortaron para el viaje y lo cosieron en París | Wikipedia y [Factum Arte](https://www.factum-arte.com/pag/38/a-facsimile-of-the-wedding-at-cana-by-paolo-veronese), que hizo la copia de Venecia. **La web del Louvre sólo dice «enrollado».** Los tres trozos del vídeo son un dibujo: nadie dice cuántos fueron |
+| El gato | Se ve en el cuadro, abajo a la derecha |
+| La Gioconda mide 79,4 × 53,4 cm | Está a esa escala. Es la medida de la tabla, sin marco |
+
+**El gato y las tijeras no están en la guía de la app.** La guía dice que gires, que es el más grande y que hay más de 130 invitados. Por eso el final no dice «Nomad te cuenta esto».
+
+**Ojo:** el dueño tiene en marcha otro vídeo con este mismo cuadro («En el Louvre, todos vienen a ver esto»). No van los dos la misma semana.
+
+## 03 · «¿En qué país está esto?» (el tour a pie, 26 segundos)
+
+| Segundo | Qué engancha |
+|---|---|
+| 0 | «¿En qué país está esto?»: un templo egipcio y su reflejo |
+| 1 | Tres opciones: Egipto, Sudán, España |
+| 2,8 | Se tachan dos |
+| 4 | «Está en Madrid. ¿Y qué hace aquí?» |
+| 7,6 | «Una presa en el Nilo iba a dejarlo bajo el agua» |
+| 10 | «Así que lo desmontaron»: el templo se parte en sillares |
+| 11,7 | «Y cruzó el mar en barco», de Alejandría a Valencia |
+| 14,3 | «2.300 piezas, una a una» |
+| 16,3 | «Fue un regalo de Egipto. Y no fue el único…» (la promesa) |
+| 18,3 | «Hoy es la parada 5 de este tour a pie. Y te la cuenta al oído» |
+| 22,5 | «Egipto regaló cuatro. ¿Dónde están los otros tres?» |
+
+**Texto para publicar:**
+
+> Este templo egipcio tiene unos 2.200 años y está en Madrid.
+>
+> La presa de Asuán iba a dejarlo bajo el agua. Lo desmontaron, viajó en barco de Alejandría a Valencia y se volvió a montar piedra a piedra en el Parque del Oeste. Fue un regalo de Egipto por ayudar a salvar otros templos.
+>
+> Regaló cuatro. ¿Sabes dónde están los otros tres? Sin buscarlo.
+>
+> El paseo es un tour a pie de Nomad, con audioguía en cada parada. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+>
+> #madrid #templodedebod #queverenmadrid #historia #curiosidades
+
+**La respuesta, en un comentario fijado al día siguiente:** «Dendur, en Nueva York. Ellesiya, en Turín. Taffa, en Leiden.»
+
+**Los datos:** [Wikipedia](https://es.wikipedia.org/wiki/Templo_de_Debod) (la presa, 1961, el barco «Benisa», Alejandría y Valencia en junio de 1970, las 2.300 piezas y los cuatro templos) y [Turismo de Madrid](https://www.madridcitytourism.com/puntos-de-interes/templo-de-debod) («reconstruido piedra a piedra», 1968 y 1972). La captura es del dueño, del 11-sep.
+
+La app escribe cada guía al abrirla: a otra persona le puede salir otro orden de paradas.
+
+## De dónde sale cada cosa
+
+- **La sala de la Gioconda:** [Commons](https://commons.wikimedia.org/wiki/File:Visitors_of_the_Louvre_taking_photographs_of_Mona_Lisa_(1325512_1920).jpg), CC0, leído en su ficha el 23-dic-2026. Nadie sale de cara.
+- **La Gioconda y «Las bodas de Caná»:** dominio público, por Commons.
+- **El templo en movimiento:** Mixkit, [4146](https://mixkit.co/free-stock-video/temple-in-madrid-4146/), licencia `Free`.
+- **El templo recortado:** `banco/fotos/post/f-debod-nubes.jpg`, Unsplash, Arthur Hinton.
+- **La costa y el Nilo** (`mediterraneo.json`): Natural Earth, dominio público.
+
+## Lo que no está aquí
+
+Este repo es público. La audioguía y las dos capturas del Louvre viven en el repo privado de la app, en la rama `material-museo`, y el dueño pidió que no se suban aquí. Van a `02-louvre/baja/`, que git ignora:
+
+- `audio/bodas-de-cana-kore-tramo-1.mp3` se copia como `audioguia-tramo-1.mp3`.
+- `imagen/bodas-de-cana.jpg`, tal cual.
+- `capturas/12-audioguia-sonando.png` se recorta dos veces: `app-reproductor.png` es (50, 1622, 1156, 1868) y `app-como-llegar.png` es (50, 2112, 1156, 2448).

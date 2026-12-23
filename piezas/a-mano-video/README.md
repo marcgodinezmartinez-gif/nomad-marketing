@@ -2,7 +2,7 @@
 
 Papel, fotos impresas, cinta y rotulador. Salen de los carruseles de «Londres en viernes», que es el estilo que el dueño ve más humano.
 
-**Estado (23-dic-2026):** hay un prototipo, «El león», de 16 segundos. Está sin publicar y espera a que el dueño lo vea.
+**Estado (23-dic-2026):** al dueño le gusta el camino («vamos por el buen camino»). Hay tres vídeos sin publicar: «El león» (prototipo), «Lo que hay detrás» y «¿En qué país está esto?». Los dos últimos cuentan la audioguía y el tour a pie como una historia: guion, texto y fuentes en `HISTORIAS.md`.
 
 ## Qué lo hace parecer de una persona
 
@@ -11,7 +11,7 @@ Papel, fotos impresas, cinta y rotulador. Salen de los carruseles de «Londres e
 3. **Nada sale igual dos veces.** La presión, la línea y el tamaño de la letra cambian un poco.
 4. **Las piezas se mueven a saltos**, como fotos hechas una a una. La cámara sí va suave.
 5. **Sonidos grabados**: lápiz, papel, cinta y el ruido de la calle.
-6. **Sin voz.** Una voz sintética delata el vídeo entero.
+6. **Sin voz de locutor.** Una voz sintética delata el vídeo entero. La única que suena es la audioguía de la app, porque es lo que se enseña.
 7. **La app, siempre en captura real**, impresa y pegada como una foto más.
 
 ## El guion de «El león»
@@ -51,4 +51,4 @@ Ninguna arregla lo que más se nota: que el metraje y la letra sean de alguien. 
 - **El plan y el mapa:** `banco/capturas/`, de la app. **Antes de publicar, se vuelve a capturar el plan**: el viaje listo de Londres cambió la cena el 18-dic.
 - **La letra:** Caveat, en `banco/fuentes/caveat`.
 
-`bash 01-leon/hacer.sh` lo hace entero.
+`bash 01-leon/hacer.sh` lo hace entero. Los otros, `bash hacer.sh 02-louvre` y `bash hacer.sh 03-debod`: lo común está en `comun.py`.
