@@ -16,6 +16,12 @@ const renglones = (L, tam) => (x, w, h) => { x.font = `700 ${tam}px Mano`; x.tex
 const cielo = (a, b) => { const c = document.createElement('canvas'); c.width = 8; c.height = 512; const x = c.getContext('2d'), q = x.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, a); q.addColorStop(1, b); x.fillStyle = q; x.fillRect(0, 0, 8, 512); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return matImg(t, { bumpScale: .5 }); };
 const nube = (s, e) => { const z = azar(s), S = new T.Shape(); let x = -1.2; S.moveTo(x, 0); for (let i = 0; i < 4; i++) { const w = .5 + .2 * z(), h = .45 + .35 * Math.sin((i + 1) / 5 * PI) + .12 * z(); S.bezierCurveTo(x - .05, h, x + w + .05, h, x + w * 1.05, .12 * (i < 3)); x += w * 1.05; } S.lineTo(x, 0); S.lineTo(-1.2, 0); const m = papel(S, mat('#fdfbf5'), { g: .05 }); m.scale.setScalar(e); return m; };
 function sol(r, c1, c2) { const g = new T.Group(), P = []; for (let i = 0; i < 48; i++) { const q = i % 4 < 2 ? r * 1.32 : r * 1.12, a = i / 48 * 2 * PI; P.push([Math.cos(a) * q, Math.sin(a) * q]); } g.r = papel(forma(P), mat(c2), { g: .05 }); const d = papel(new T.Shape().absarc(0, 0, r, 0, 2 * PI), mat(c1), { g: .06 }); d.position.z = .12; g.add(g.r, d); return g; }
+/** Quien pasa por delante, de espaldas y cerca de la cámara. */
+function paseante() {
+  const g = new T.Group(), b = new T.Shape(); b.moveTo(-.27, -.9); b.lineTo(-.29, .75); b.bezierCurveTo(-.32, 1.22, -.27, 1.38, -.10, 1.44); b.lineTo(.10, 1.44); b.bezierCurveTo(.27, 1.38, .32, 1.22, .29, .75); b.lineTo(.27, -.9); b.lineTo(-.27, -.9); g.add(papel(b, mat('#d9a441'), { g: .03 }));
+  const mo = papel(forma([[-.17, 1.30], [.17, 1.30], [.20, .62], [-.20, .62]]), mat('#46618f'), { g: .05 }); mo.position.z = .03; g.add(mo); const cu = papel(forma([[-.055, 1.38], [.055, 1.38], [.05, 1.56], [-.05, 1.56]]), mat('#c98f6b'), { g: .03 }); g.add(cu); const h = papel(new T.Shape().absellipse(0, 1.66, .135, .165, 0, 2 * PI), mat('#3a2a22'), { g: .05 }); h.position.z = .03; g.add(h); const au = papel(new T.Shape().absellipse(.135, 1.63, .028, .042, 0, 2 * PI), mat('#ffffff'), { g: .03 }); au.position.z = .06; g.add(au);
+  g.on = [.12, .20, .28].map(q => { const S = new T.Shape(); S.absarc(0, 0, q + .017, -.75, .75, false); S.absarc(0, 0, q - .017, .75, -.75, true); const m = papel(S, mat(APP.verde), { g: .015 }); m.position.set(.17, 1.63, .08); g.add(m); return m; }); return g;
+}
 // ---------- A · Madrid
 async function madrid() {
   const e = A = new T.Scene(); e.background = new T.Color('#9ccbe0'); E.la = luces(e, { sol: [-6, 10, 10], lado: 11 });
@@ -29,10 +35,10 @@ async function madrid() {
   E.ha = [['#2f7fae', -1.3, .16, 5], ['#3f93c2', .98, .2, 4], ['#2b76a6', 1.7, .24, 5], ['#57a9d0', 2.4, .26, 4], ['#3a8bbb', 3.2, .28, 5], ['#7cc0dc', 4.0, .28, 4]].map(([c, z, a, n], i) => { const m = papel(onda(16, 7, a, n * 3, i), mat(c), { g: .08 }); m.position.z = z; e.add(m); return m; });
   const zg = azar(31); E.go = Array.from({ length: 20 }, (_, i) => { const r = .045 + zg() * .075, m = papel(new T.Shape().absellipse(0, 0, r, r * 1.35, 0, 2 * PI), mat(['#7cc0dc', '#57a9d0', '#e8f5f8'][i % 3]), { g: .03 }); m.o = [(zg() - .5) * 4.4, 1.3 + zg() * 1.5, 1.1 + zg() * 1.2]; m.v = [(zg() - .5) * 8, 2 + zg() * 3.6, .5 + zg() * 1.5]; m.g = (zg() - .5) * 9; e.add(m); return m; });
   E.ed = [await recorte('telefonica', 8.0), await recorte('cibeles', 6.9)]; E.ed[0].position.set(-2.75, 0, -6.6); E.ed[1].position.set(2.75, 0, -5.9); E.ed.forEach(o => e.add(o)); const z = azar(5); for (let i = 0; i < 7; i++) { const w = 1.2 + z() * .7, h = 3.4 + z() * 2.6, o = papel(forma([[-w / 2, 0], [w / 2, 0], [w / 2, h], [w * .2, h], [w * .2, h + .35], [-w * .1, h + .35], [-w * .1, h], [-w / 2, h]]), mat(['#d98f6a', '#e3b182', '#c9785c', '#e8c79c'][i % 4]), { g: .06 }); for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(h / .6) - 1; b++) { const v = caja(.16, .26, .02, mat('#5d6f82')); v.castShadow = false; v.position.set((a - 1) * w * .29, .5 + b * .6, .04); o.add(v); } o.position.set(-4.4 + i * 1.5, 0, -8.2 - (i % 2) * .5); e.add(o); E.ed.push(o); }
-  E.nm = letras('2.200', 1.28, '#cf3328', .26); E.nm.position.set(-.05, 4.0, .35); e.add(E.nm);
+  E.ps = paseante(); e.add(E.ps); E.nm = letras('2.200', 1.28, '#cf3328', .26); E.nm.position.set(-.05, 4.0, .35); e.add(E.nm);
 }
 function aMadrid(t) {
-  const t0 = G.desde, tH = en('h', 'Hoy') + .06, tN = en('d3', '2.200'), tC = en('d3', 'copia'), a = en('d3') - .1, z = en('d4');
+  const t0 = G.desde, tH = en('h', 'Hoy') + .06, tn = en('n'), tA = en('n', 'audioguía') - .12, tK = en('kd'), tN = en('kd', '2.200'), a = tn - .1, z = en('d4');
   { const [p, q] = E.ca, c = entra((t - tH) / .42, 2), s = muelle(t, tH + .06, .62), f = entra((t - a - .12) / .42); p.position.y = 7.92 + Math.exp(-(t - t0) * 5) * .16; p.rotation.z = Math.sin((t - t0) * 6) * .035 * Math.exp(-(t - t0) * 1.5) + Math.sin(t * 2.1) * .008; p.c.position.y = -3 - c * 9; p.c.rotation.z = c * 1.5; p.c.rotation.x = c * 1.2; p.children.forEach((l, i) => { if (i) l.position.y = -1 + 1.01 + c * 5; }); p.visible = t < tH + .45; q.position.y = mez(13, 8.75, s) + f * 5; q.rotation.z = (1 - s) * -.35 + Math.sin(t * 2.3) * .015; q.visible = t > tH && t < a + .6; }
   { const n = Math.pow(clamp((t - t0 + .35) / (tH - t0 + .35)), 1.15), b = entra((t - tH) / .34, 1.8), N = mez(.75, 3.15, n) - b * 6; E.ha.forEach((o, i) => { o.position.y = N + .1 - i * .40 + Math.sin(t * 3.4 + i * 1.3) * .08; o.position.x = Math.sin(t * 1.3 + i * 2.1) * .5 + (i % 2 ? 1 : -1) * (t - t0) * .5; o.visible = b < 1; }); E.t.rotation.z = b < 1 ? Math.sin(t * 8) * .010 * n * (1 - b) : 0; }
   E.go.forEach((m, i) => { const w = t - tH - .02; m.visible = w > 0 && w < 1.2; if (m.visible) { m.position.set(m.o[0] + m.v[0] * w, m.o[1] + m.v[1] * w - 9.5 * w * w, m.o[2] + m.v[2] * w); m.rotation.z = m.g * w; } });
@@ -40,7 +46,8 @@ function aMadrid(t) {
   E.ar.forEach((o, i) => { const u = muelle(t, tH + .22 + i * .05, .6); o.scale.y = Math.max(.001, u); o.visible = u > .001; });
   E.ar.forEach((o, i) => { o.rotation.z = Math.sin(t * 1.1 + i) * .012; }); E.nu.forEach((o, i) => { o.position.x = o.x + Math.sin(t * .25 + i) * .5; }); E.so.r.rotation.z = t * .12; E.on.forEach((o, i) => { o.position.x = o.x + Math.sin(t * .9 + i * 1.7) * .28; });
   E.nm.l.forEach((b, i) => { const u = pr(t, tN + i * .085, tN + i * .085 + .3), c = entra(u, 2), r = u >= 1 ? Math.exp(-(t - tN - i * .085 - .3) * 9) * Math.abs(Math.sin((t - tN - i * .085 - .3) * 17)) * .28 : 0; b.position.y = mez(6, 0, c) + r; b.visible = u > 0; b.rotation.z = (1 - c) * (i % 2 ? .6 : -.6); });
-  recorrido([[t0, [.55, 1.15, 13.6], [0, 3.15, 0], .012], [tH - .05, [-.2, 1.5, 12.7], [0, 3.2, 0]], [tH + .75, [-.5, 2.2, 15.6], [0, 3.35, 0]], [a + .5, [-1.2, 2.4, 15.2], [0, 3.3, 0]], [tC + .4, [-6.8, 3.0, 12.4], [0, 2.9, -.2]], [tN + .3, [-3.6, 2.5, 13.8], [0, 3.2, 0]], [z + .4, [-.8, 2.2, 13.8], [0, 3.2, 0]]], t); foco.a = 34; foco.d -= .4;
+  recorrido([[t0, [.55, 1.15, 13.6], [0, 3.15, 0], .012], [tH - .05, [-.2, 1.5, 12.7], [0, 3.2, 0]], [tH + .75, [-.5, 2.2, 15.6], [0, 3.35, 0]], [tn + .1, [-.55, 2.2, 15.4], [0, 3.38, 0]], [tA + .5, [-1.1, 2.3, 14.9], [0, 3.8, 0]], [tN + .4, [-2.0, 2.4, 14.1], [0, 3.8, 0]], [z + .4, [-1.5, 2.3, 13.9], [0, 3.7, 0]]], t); foco.a = 34; foco.d -= .4;
+  { const u = suave((t - tn + .15) / 1.05), v = entra((t - z + .45) / .4), an = 1 - pr(t, tn + .75, tn + 1.0), p = cam.localToWorld(v3(mez(-2.1, -.60, u) - v * 1.6, -2.36 + Math.abs(Math.sin((t - tn) * 8.6)) * .05 * an, -6.2)); E.ps.visible = t > tn - .2; E.ps.position.copy(p); E.ps.quaternion.copy(cam.quaternion); E.ps.rotateZ(Math.sin((t - tn) * 8.6) * .03 * an + Math.sin(t * 1.4) * .006); E.ps.scale.setScalar(1.36); E.ps.on.forEach((m, i) => { const s = muelle(t, tK + i * .10, .35) * (1 + .12 * Math.sin((t - tK) * 9 - i * 1.1)); m.scale.setScalar(Math.max(.001, s)); }); }
 }
 /** La portada: el agua a media altura y el gancho dentro del recorte 3:4 del perfil. Sale a 2160 × 3840. */
 export const portada = t => { aMadrid(t); mira([.25, 1.9, 13.6], [0, 3.9, 0]); return fija(A, ['templo', 'piedra']); };
@@ -110,8 +117,16 @@ function aCuatro(t) {
   recorrido([[z - .4, [-7.4, 1.3, 10.4], [-1.42, 1.1, 2.4], .03], [z + .9, [-4.6, 2.0, 12.2], [-1.4, 1.05, 2.4], .01], [tC - .1, [-.4, 3.2, 12.6], [-1.25, .85, 2.4]], [tS + .2, [1.0, 13.4, 18.6], [.06, .35, .2]], [G.fin - 1.4, [-.2, 13.2, 18.9], [.06, .35, .2]], [G.fin, [-.5, 13.0, 18.7], [.06, .35, .2]]], t); foco.a = 22;
 }
 // ---------- montaje
+let ico; const SEM = 1;
+function tarjeta(t) {
+  const x = lienzo, tA = en('n', 'audioguía') - .12, tK = en('kd'), u = muelle(t, tA, .55) * (1 - entra((t - en('d4') + .3) / .3)); if (u <= .001) return; const w = 880, q0 = w / 840, h = 168 * q0 + 200, y = mez(-300, 288 + h / 2, u), pl = t > tK - .06, ap = Math.exp(-Math.pow((t - tK + .06) / .07, 2)); x.save(); x.translate(540, y); x.rotate(-.010 + (1 - u) * .06);
+  x.shadowColor = 'rgba(20,12,4,.45)'; x.shadowBlur = 28; x.shadowOffsetY = 14; x.fillStyle = APP.papel; x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, 40); x.fill(); x.shadowColor = 'transparent'; x.save(); x.clip(); x.drawImage(E.app.image, 30, 1002, 840, 164, -w / 2, -h / 2 + 4, w, 164 * q0); const a = w * .97, b = a * 246 / 1106, cy = h / 2 - 104; if (pl) x.drawImage(ico.rep, -a / 2, cy - b / 2, a, b); else x.drawImage(E.app.image, 30, 1170, 840, 146, -w / 2, cy - 73 * q0, w, 146 * q0); x.restore();
+  const cx = pl ? (.7595 - .5) * a : (651 / 840 - .5) * w; if (ap > .02) { x.fillStyle = `rgba(15,118,110,${.35 * ap})`; x.beginPath(); x.arc(cx, cy, 70, 0, 7); x.fill(); } if (pl) for (let i = 0; i < 3; i++) { const q = ((t - tK) * .9 + i / 3) % 1; x.strokeStyle = `rgba(15,118,110,${.75 * (1 - q)})`; x.lineWidth = 9 * (1 - q) + 1; x.beginPath(); x.arc(cx, cy, 56 + q * 90, 0, 7); x.stroke(); }
+  x.translate(w / 2 - 218, -h / 2 + 14); const s = muelle(t, tA + .12, .45); x.scale(Math.max(.001, s), Math.max(.001, s)); x.shadowColor = 'rgba(20,12,4,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 8; x.fillStyle = APP.papel; x.beginPath(); x.roundRect(-190, -52, 380, 104, 52); x.fill(); x.shadowColor = 'transparent'; x.save(); x.beginPath(); x.roundRect(-172, -36, 72, 72, 17); x.clip(); x.fillStyle = '#E8E1D6'; x.fillRect(-172, -36, 72, 72); x.drawImage(ico.ico, -172, -36, 72, 72); x.restore(); x.fillStyle = APP.tinta; x.font = '400 84px AppSerif'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText('Nomad', -80, 28); x.restore();
+}
+export const base = () => G.base || 0;
 const tr = () => [[en('d4') - .12, 'x', 1], [en('d6') - .16, 'y', 1], [en('d9') - .2, 'x', -1]];
-export async function monta() { await prepara(); G = await lee('act/guion-debod.json'); rotulos(G); tFrente = await tex('act/templo.jpg'); tPiedra = await tex('act/piedra.jpg'); E.app = await tex('act/app-debod.jpg'); await madrid(); egipto(); mapa(); cuatro(); await preparaCierre('debod'); return G.fin; }
+export async function monta() { await prepara(); G = await lee('act/guion-debod.json'); rotulos(G); tFrente = await tex('act/templo.jpg'); tPiedra = await tex('act/piedra.jpg'); E.app = await tex('act/app-debod.jpg'); await madrid(); egipto(); mapa(); cuatro(); await preparaCierre('debod'); const im = async f => { const i = new Image(); i.src = 'act/' + f; await i.decode(); return i; }; ico = { rep: await im('reproductor.png'), ico: await im('icono.png') }; return G.fin; }
 function escena(t, k) {
   const q = tr(), i = q.filter(z => t >= z[0]).length; [aMadrid, aEgipto, aMapa, aCuatro][i](t); const S = [A, B, C, D][i];
   for (const [c, eje, s] of q) { const d = .20, u = t < c ? entra(1 - (c - t) / d, 2) : -sale(1 - (t - c) / (d * 1.4) > 0 ? 1 - (t - c) / (d * 1.4) : 0, 1) * entra(1 - (t - c) / (d * 1.4), 2); if (Math.abs(t - c) < d * 1.5 && u) { if (eje === 'x') cam.rotateY(-s * u * .75); else cam.rotateX(s * u * .8); } }
@@ -121,7 +136,7 @@ export function cuadro(k) {
   const t = k / 30, ra = tr().some(z => t > z[0] - .2 && t < z[0] + .26); if (ra) expone(7, i => escena(t + i * .72 / 30, k)); else revela(escena(t, k)); return capa(k);
 }
 export function capa(k) {
-  const t = k / 30, limpio = foto(); subtitula(t, { y: 1436, fuera: ['h'], sem: 4 });
+  const t = k / 30, limpio = foto(); tarjeta(t); subtitula(t, { y: 1436, fuera: ['h'], sem: SEM });
   cierre(t, finDeVoz(G) + .45);
   return [foto(), limpio];
 }

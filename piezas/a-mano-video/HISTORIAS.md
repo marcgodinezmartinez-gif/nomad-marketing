@@ -81,7 +81,7 @@ Todo se entiende sin sonido.
 | 18,3 | «Hoy es la parada 5 de este tour a pie. Y te la cuenta al oído» |
 | 22,5 | «Egipto regaló cuatro. ¿Dónde están los otros tres?» |
 
-**El arranque se rehizo el 23-dic por la noche** (el dueño eligió la A de tres). La tabla de arriba es de la primera versión. El vídeo en 3D empieza así: «Una presa iba a hundir este templo. Hoy está en Madrid», entero y en grande desde el primer fotograma, con el agua subiendo. En «Hoy» el agua se va de golpe y aparece la ciudad. La frase siguiente dejó de repetir la presa: «Fue en los años sesenta. La presa de Asuán iba a dejarlo bajo el Nilo». La portada es `portadas/debod.jpg`, a 2160 × 3840.
+**El arranque se rehizo el 23-dic por la noche** (el dueño eligió la A de tres). La tabla de arriba es de la primera versión. El vídeo en 3D empieza así: «Una presa iba a hundir este templo. Hoy está en Madrid», entero y en grande desde el primer fotograma, con el agua subiendo. En «Hoy» el agua se va de golpe y aparece la ciudad. Después, Nomad: «Y al pasar por delante, te lo cuenta la audioguía de Nomad», cae la tarjeta de la parada y suena la guía, «Levantado hace más de 2.200 años…». Es la primera frase de la guía de esa parada, letra por letra, leída en la captura del dueño, con la voz Kore y el tono de la app. Luego sigue la historia: «En los años sesenta, la presa de Asuán iba a dejarlo bajo el Nilo». La portada es `portadas/debod.jpg`, a 2160 × 3840.
 
 **Texto para publicar:**
 

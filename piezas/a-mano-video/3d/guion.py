@@ -1,9 +1,9 @@
 """El guion y sus tiempos: cuándo empieza cada frase y cada palabra. De aquí salen los rótulos, la animación y el sonido."""
 import sys, json, wave, subprocess, difflib, re, unicodedata, os
-AQ=os.path.dirname(os.path.abspath(__file__)); RITMO=1.14   # la narradora, algo más viva; la audioguía suena tal cual
-G={'debod':{'fin':3.05,'desde':26/30,'frases':[ # (toma, rótulo tal como se lee, silencio antes, palabras en rojo)
- ('h','Una presa iba a hundir este templo. Hoy está en Madrid.',.10,'hundir Madrid.'),('d3','Y no es una copia: tiene 2.200 años.',.26,'2.200 años.'),
- ('d4','Fue en los años sesenta. La presa de Asuán iba a dejarlo bajo el Nilo.',.393,'presa Nilo.'),('d5','Así que lo desmontaron. Piedra a piedra.',.22,'desmontaron.'),('d6','Egipto se lo regaló a España… y cruzó el Mediterráneo en barco.',.3,'regaló barco.'),
+AQ=os.path.dirname(os.path.abspath(__file__)); RITMO=1.14; APP=('KORE','kd')   # la narradora, algo más viva; la audioguía suena tal cual
+G={'debod':{'fin':3.05,'desde':-38/30,'base':60,'frases':[ # (toma, rótulo tal como se lee, silencio antes, palabras en rojo)
+ ('h','Una presa iba a hundir este templo. Hoy está en Madrid.',.10,'hundir Madrid.'),('n','Y al pasar por delante, te lo cuenta la audioguía de Nomad.',.24,'Nomad.'),('kd','«Levantado hace más de 2.200 años…»',.10,'2.200'),
+ ('d4','En los años sesenta, la presa de Asuán iba a dejarlo bajo el Nilo.',.307,'presa Nilo.'),('d5','Así que lo desmontaron. Piedra a piedra.',.22,'desmontaron.'),('d6','Egipto se lo regaló a España… y cruzó el Mediterráneo en barco.',.3,'regaló barco.'),
  ('d7','Al llegar a Madrid, tocaba montar un puzle de 2.300 piezas.',.3,'2.300 piezas.'),('d8','Hoy es una parada de este tour a pie de Nomad. Llegas al templo, pulsas… y te lo cuenta al oído.',.35,'Nomad. oído.'),('d9','Por cierto: Egipto regaló cuatro templos. ¿Sabes dónde están los otros tres?',.35,'cuatro tres?')]},
 'louvre':{'fin':2.75,'frases':[('l1b','Si haces esta foto en el Louvre, te falta una cosa: darte la vuelta.',.12,'vuelta.'),('KORE','«Gira 180 grados desde la Monna Lisa; la pintura ocupa toda la pared frontal.»',.28,''),
  ('l4','Es el cuadro más grande del Louvre: casi 10 metros.',.35,'grande 10 metros.'),('l5','A su lado, la Gioconda parece un sello.',.12,'sello.'),('l6','Hay 130 personas… y un gato. A ver si lo encuentras.',.3,'gato.'),('l7','Estaba en un monasterio de Venecia. Hasta que llegaron las tropas de Napoleón.',.45,'Napoleón.'),
@@ -40,6 +40,6 @@ if __name__=='__main__':
         for q,txt,sil,rojo in g['frases']:
             f=f'{AQ}/baja/{q}.wav'
             if not os.path.exists(f): continue
-            if q!='KORE': subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af',f'atempo={RITMO}',f'{AQ}/baja/{q}-r.wav'],check=True); f=f'{AQ}/baja/{q}-r.wav'
+            if q not in APP: subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af',f'atempo={RITMO}',f'{AQ}/baja/{q}-r.wav'],check=True); f=f'{AQ}/baja/{q}-r.wav'
             W=palabras(m,f); P=txt.split(); T=alinea(P,W); ini=max(0,W[0][1]-.06); fin=W[-1][2]+.16; a=t+sil; V.append({'id':q,'a':round(a,3),'ini':round(ini,3),'fin':round(fin,3),'rojo':rojo.split(),'w':[[p,round(a+x-ini,3),round(a+y-ini,3)] for p,(x,y) in zip(P,T)]}); t=a+fin-ini-.1
-        json.dump({'fin':round(t+g['fin'],2),'desde':g.get('desde',0),'voz':V},open(f'{AQ}/act/guion-{n}.json','w'),ensure_ascii=False); print(n,round(t+g['fin'],2)); [print(' ',v['id'],v['a'],' '.join(f'{w[0]}@{w[1]:.1f}' for w in v['w'])) for v in V]
+        json.dump({'fin':round(t+g['fin'],2),'desde':g.get('desde',0),'base':g.get('base',0),'voz':V},open(f'{AQ}/act/guion-{n}.json','w'),ensure_ascii=False); print(n,round(t+g['fin'],2)); [print(' ',v['id'],v['a'],' '.join(f'{w[0]}@{w[1]:.1f}' for w in v['w'])) for v in V]

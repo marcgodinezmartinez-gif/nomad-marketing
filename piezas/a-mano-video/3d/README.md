@@ -28,7 +28,7 @@ Las dos historias de `../HISTORIAS.md`, rehechas el 23-dic. El dueño vio las pr
 ```bash
 npm i three@0.170 --prefix <carpeta> && ln -s <carpeta>/node_modules node_modules
 python activos.py && python guion.py
-node render.js debod 0.8667:12 & node render.js debod 12:24 & node render.js debod 24:99 & wait
+node render.js debod -1.2667:12 & node render.js debod 12:24 & node render.js debod 24:99 & wait
 bash montar.sh debod
 ```
 
@@ -44,8 +44,10 @@ De las reglas de [ContentSkills](https://github.com/blotato/contentskills) (MIT,
 - **Algo nuevo cada segundo o segundo y medio**, y nada quieto en el primero.
 - **La primera palabra, la más fuerte. Una idea por gancho.** Un dato concreto gana a una frase general.
 - **Tres comienzos escritos** por vídeo, y se elige uno.
+- **Nomad sale antes del segundo 7**, dentro de la historia: se ve la tarjeta de la app y se oye qué hace. En la primera versión del templo no aparecía hasta el 21, y el dueño vio el fallo: «si la gente no se queda hasta el final, no sabe el porqué». El final lo repite, no lo descubre.
+- **La marca, nunca detrás de «y» ni de «cuenta».** «Y Nomad» y «cuenta Nomad» suenan a «y no más» y «cuentan o más»; el transcriptor falló en las cinco tomas. «La audioguía de Nomad» se oye bien.
 
-**Cambiar el arranque no obliga a repetir el vídeo.** `desde`, en `guion.py`, es el segundo en el que empieza la película: con él, las frases de después caen en el mismo fotograma que antes y sus imágenes valen tal cual. Tiene que ser un número entero de fotogramas. Los rótulos se inclinan según su orden: si cambia cuántos hay delante, `sem` lo compensa.
+**Cambiar el arranque no obliga a repetir el vídeo.** `desde`, en `guion.py`, es el segundo en el que empieza la película: con él, las frases de después caen en el mismo fotograma que antes y sus imágenes valen tal cual. Tiene que ser un número entero de fotogramas. Puede ser negativo: `base` es lo que se suma al número de cada fotograma para que ninguno empiece por debajo de cero. Los rótulos se inclinan según su orden: si cambia cuántos hay delante, `sem` lo compensa.
 
 ## Un giro se hace como gira una persona
 
