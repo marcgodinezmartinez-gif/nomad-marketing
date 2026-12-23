@@ -47,7 +47,7 @@ Todo se entiende sin sonido.
 
 **Portada:** `portadas/louvre.jpg`. Se rehace con `portadas/portadas.js`. El texto cabe en lo que se ve en la cuadrícula del perfil.
 
-**Comentario fijado, nada más publicar:** «Las tropas de Napoleón se lo llevaron de Venecia. ¿Tú lo devolverías? Sí o no.»
+**Comentario fijado, nada más publicar:** «La Gioconda: ¿merece la cola o está sobrevalorada?» (El de devolver el cuadro a Venecia no le gustó al dueño.)
 
 **Los datos**
 
