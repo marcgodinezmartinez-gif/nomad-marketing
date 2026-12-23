@@ -53,6 +53,7 @@ export const cosas = {};
 export async function prepara() {
   cosas.papel = await tex('act/papel.jpg', { rep: .22 }); cosas.carton = await tex('act/carton.jpg', { rep: .16 }); cosas.bulto = await tex('act/papel.jpg', { rep: .22, color: false }); cosas.bimg = await tex('act/papel.jpg', { rep: 2.2, color: false });
   cosas.J = await J('act/piezas.json'); cosas.f = new Font(new TTFLoader().parse(await (await fetch('act/caveat.ttf')).arrayBuffer())); const ff = new FontFace('Mano', 'url(act/caveat.ttf)'); await ff.load(); document.fonts.add(ff);
+  for (const [n, f, w] of [['AppSans', 'sans-500', 500], ['AppSans', 'sans-700', 700], ['AppSerif', 'serif', 400]]) { const q = new FontFace(n, `url(act/${f}.ttf)`, { weight: String(w) }); await q.load(); document.fonts.add(q); }
 }
 export const mat = (color = '#fff', o = {}) => new T.MeshStandardMaterial({ color, map: o.carton ? cosas.carton : cosas.papel, bumpMap: cosas.bulto, bumpScale: 1.1, roughness: .95, metalness: 0, ...o.m });
 export const matImg = (map, o = {}) => new T.MeshStandardMaterial({ map, bumpMap: cosas.bimg, bumpScale: .7, roughness: .92, ...o });
@@ -100,6 +101,20 @@ export function subtitula(t, { y = 1392, tam = 104, fuera = [] } = {}) {
 }
 export const lienzo = F; export const tiras = () => trozos;
 export function revela(c) { F.setTransform(1, 0, 0, 1, 0, 0); F.globalAlpha = 1; F.drawImage(c, 0, 0); }
+// ---------- lo que es de Nomad va como en Nomad: sus colores, sus letras y su pantalla
+export const APP = { verde: '#0F766E', hecho: '#6E675C', andado: '#9CA3AF', papel: '#FFFDF9', tinta: '#14120F' };
+/** La cabeza de un pin del mapa de la app: disco del color, aro blanco y número en Instrument Sans. */
+export function cabeza(n, c) { const z = document.createElement('canvas'); z.width = z.height = 256; const x = z.getContext('2d'); x.fillStyle = APP.papel; x.fillRect(0, 0, 256, 256); x.fillStyle = c; x.beginPath(); x.arc(128, 128, 101, 0, 7); x.fill(); x.font = '700 142px AppSans'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = APP.papel; x.fillText(n, 128, 137); const t = new T.CanvasTexture(z); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+let cie; const img = async f => { const i = new Image(); i.src = 'act/' + f; await i.decode(); return i; };
+export async function preparaCierre(v) { const [a, b, c] = await Promise.all([img(`foto-${v}.jpg`), img(`capa-${v}.png`), img('icono.png')]); cie = { foto: a, capa: b, icono: c }; }
+/** El final: sube la portada de la app, tal como se ve al abrirla, y encima su nombre. */
+export function cierre(t, a) {
+  const u = 1 - Math.pow(1 - clamp((t - a) / .6), 5); if (u <= 0) return; const x = F, y = H * (1 - u), r = 110 * (1 - clamp((u - .9) / .1)), z = 1 + .075 * Math.pow(1 - clamp((t - a) / 2.8), 2); x.save(); x.fillStyle = `rgba(20,18,15,${.42 * u})`; x.fillRect(0, 0, W, H); x.translate(0, y);
+  x.beginPath(); x.roundRect(0, 0, W, H + 200, [r, r, 0, 0]); x.clip(); x.fillStyle = APP.tinta; x.fillRect(0, 0, W, H + 200); x.drawImage(cie.foto, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, cie.foto.height * z); x.globalAlpha = suave((t - a - .28) / .4); x.drawImage(cie.capa, 0, 0); x.globalAlpha = 1; x.restore();
+  const s = 1 - Math.pow(1 - clamp((t - a - .62) / .42), 4); if (s <= 0) return; x.save(); x.globalAlpha = clamp(s * 1.6); x.translate(W / 2, 640 + (1 - s) * 46); x.scale(.95 + .05 * s, .95 + .05 * s); x.shadowColor = 'rgba(0,0,0,.34)'; x.shadowBlur = 44; x.shadowOffsetY = 18; x.fillStyle = APP.papel; x.beginPath(); x.roundRect(-352, -118, 704, 236, 60); x.fill(); x.shadowColor = 'transparent';
+  x.save(); x.beginPath(); x.roundRect(-316, -80, 160, 160, 37); x.clip(); x.fillStyle = '#E8E1D6'; x.fillRect(-316, -80, 160, 160); x.drawImage(cie.icono, -316, -80, 160, 160); x.restore(); x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = APP.tinta; x.font = '400 128px AppSerif'; x.fillText('Nomad', -118, 18); x.fillStyle = APP.hecho; x.font = '500 45px AppSans'; x.fillText('guía de viajes', -114, 76); x.restore();
+}
+export const finDeVoz = g => { const v = g.voz.at(-1); return v.a + v.fin - v.ini; };
 export const foto = () => fin.toDataURL('image/jpeg', .94);
 export const lee = J;
 /** Varias exposiciones en un mismo fotograma: el barrido de una cámara de verdad. */

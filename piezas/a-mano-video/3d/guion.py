@@ -1,11 +1,11 @@
 """El guion y sus tiempos: cuándo empieza cada frase y cada palabra. De aquí salen los rótulos, la animación y el sonido."""
 import sys, json, wave, subprocess, difflib, re, unicodedata, os
 AQ=os.path.dirname(os.path.abspath(__file__)); RITMO=1.14   # la narradora, algo más viva; la audioguía suena tal cual
-G={'debod':{'fin':2.1,'frases':[ # (toma, rótulo tal como se lee, silencio antes, palabras en rojo)
+G={'debod':{'fin':3.05,'frases':[ # (toma, rótulo tal como se lee, silencio antes, palabras en rojo)
  ('d1','¿En qué país dirías que está este templo?',.12,'país'),('d2','En España. En pleno Madrid.',.42,'Madrid.'),('d3','Y no es una copia: tiene 2.200 años.',.28,'2.200 años.'),
  ('d4','En los años sesenta, una presa en el Nilo iba a dejarlo bajo el agua.',.5,'presa agua.'),('d5','Así que lo desmontaron. Piedra a piedra.',.22,'desmontaron.'),('d6','Egipto se lo regaló a España… y cruzó el Mediterráneo en barco.',.3,'regaló barco.'),
  ('d7','Al llegar a Madrid, tocaba montar un puzle de 2.300 piezas.',.3,'2.300 piezas.'),('d8','Hoy es una parada de este tour a pie de Nomad. Llegas al templo, pulsas… y te lo cuenta al oído.',.35,'Nomad. oído.'),('d9','Por cierto: Egipto regaló cuatro templos. ¿Sabes dónde están los otros tres?',.35,'cuatro tres?')]},
-'louvre':{'fin':2.0,'frases':[('l1b','Si haces esta foto en el Louvre, te falta una cosa: darte la vuelta.',.12,'vuelta.'),('l3','Escucha lo que dice la audioguía.',.25,'audioguía.'),('KORE','«Gira 180 grados desde la Monna Lisa; la pintura ocupa toda la pared frontal.»',.3,''),
+'louvre':{'fin':2.75,'frases':[('l1b','Si haces esta foto en el Louvre, te falta una cosa: darte la vuelta.',.12,'vuelta.'),('l3','Escucha lo que dice la audioguía.',.25,'audioguía.'),('KORE','«Gira 180 grados desde la Monna Lisa; la pintura ocupa toda la pared frontal.»',.3,''),
  ('l4','Es el cuadro más grande del Louvre: casi 10 metros.',.35,'grande 10 metros.'),('l5','A su lado, la Gioconda parece un sello.',.12,'sello.'),('l6','Hay 130 personas… y un gato. A ver si lo encuentras.',.3,'gato.'),('l7','Estaba en un monasterio de Venecia. Hasta que llegaron las tropas de Napoleón.',.45,'Napoleón.'),
  ('l8','Para llevárselo, lo cortaron. Lo enrollaron. Y en París lo volvieron a coser.',.3,'cortaron. enrollaron. coser.'),('l9','¿Y el gato? Aquí está. Arañando un jarrón.',.35,'gato? jarrón.'),('l10','Nomad te lleva por el museo obra por obra, al oído.',.4,'obra oído.')]}}
 nor=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())

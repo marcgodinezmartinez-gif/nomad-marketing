@@ -36,6 +36,17 @@ Cada fotograma tarda entre 1,5 y 3 segundos. Con tres a la vez, un vídeo sale e
 
 **Cambiar un rótulo no obliga a repetir eso.** Los fotogramas se guardan también sin texto (`p-*`), y `TEXTO=1 node render.js louvre 0:99` sólo vuelve a escribir. Del templo faltan los que no cambiaron en la última pasada.
 
+## Lo que cuenta la historia va a mano; lo que es de Nomad va como en Nomad
+
+El dueño preguntó el 23-dic si el estilo casa con la app nueva. Casaban el papel, el verde y el mapa con paradas. No casaban dos cosas, y se cambiaron con su sí:
+
+- **La ruta** era roja y un atajo inventado. Ahora sigue el trazado de la captura, punto a punto: gris lo andado, verde lo que falta. Los pines llevan la letra y los colores del mapa de la app (`APP` y `cabeza`, en `mundo.js`).
+- **El cierre** era un papel con «Nomad» a mano. Ahora sube la portada de la app a pantalla completa, con su nombre en una tarjeta (`cierre`, en `mundo.js`).
+
+La letra a mano, el papel y el rojo se quedan: son la voz de quien cuenta. El rojo no entra en nada que sea de la app.
+
+**De dónde sale la portada.** De `portada/`: la foto y lo que va encima, en dos capas. Es el componente real de la app (`PortadaDeListos`), con los datos de los viajes de ese día, pintado en un navegador. No es una captura de un móvil. Si la portada cambia, se repite. El Louvre acaba en París. El templo acaba en Japón, porque una ciudad europea parecería la respuesta a «¿dónde están los otros tres?».
+
 ## Las voces
 
 - Narradora: Sulafat (`gemini-3.8-flash-tts`, con `piezas/ia/voz.py`), la misma del reel de París. En el texto se escribe «Nómad» para que lo diga bien.
@@ -46,7 +57,8 @@ Cada fotograma tarda entre 1,5 y 3 segundos. Con tres a la vez, un vídeo sale e
 
 - Napoleón: Jacques-Louis David, «Napoleón cruzando los Alpes». [Dominio público](https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg).
 - Mapa: Natural Earth, dominio público. Papel y cartón: ambientCG, CC0.
-- Letra: Caveat. Sonidos: Mixkit, licencia gratuita.
+- Fotos de la portada: París, de Rosivan Morais, y Kioto, de Luca Sammarco. Pexels, sin atribución obligatoria.
+- Letra: Caveat; en lo de la app, Instrument Serif e Instrument Sans (OFL). Sonidos: Mixkit, licencia gratuita.
 - El resto, en `../HISTORIAS.md`.
 
 ## Lo que se ilustra y no se afirma

@@ -28,4 +28,4 @@ def debod():
 def icono(): im=cv2.cvtColor(cv2.imread(R+'banco/marca/icono-app.png',cv2.IMREAD_UNCHANGED),cv2.COLOR_BGRA2RGBA); cv2.imwrite(O+'icono.png',cv2.cvtColor(cv2.resize(im,(320,320),interpolation=cv2.INTER_AREA),cv2.COLOR_RGBA2BGRA))
 icono(); debod()
 if os.path.exists(f'{AQ}/louvre_piezas.py'): import louvre_piezas; louvre_piezas.haz(recorta,guarda,J)
-import shutil; shutil.copy(CAV,O+'caveat.ttf'); json.dump(J,open(O+'piezas.json','w'),separators=(',',':')); print({k:(len(v.get('p',v)) if isinstance(v,dict) else len(v)) for k,v in J.items()}, os.path.getsize(O+'piezas.json'))
+import shutil; [shutil.copy(f'{AQ}/portada/{f}',O+f) for f in os.listdir(f'{AQ}/portada') if f[-3:] in ('jpg','png','ttf')]; shutil.copy(CAV,O+'caveat.ttf'); json.dump(J,open(O+'piezas.json','w'),separators=(',',':')); print({k:(len(v.get('p',v)) if isinstance(v,dict) else len(v)) for k,v in J.items()}, os.path.getsize(O+'piezas.json'))
