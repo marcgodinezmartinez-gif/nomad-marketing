@@ -1,7 +1,7 @@
 """Los sonidos del Louvre, atados a las palabras."""
 def pon(M,en,dura,baja,G):
     P=M.pon; fin=G['fin']
-    [P(1113,.35+i*.62,.13) for i in range(6)]; P(1489,.05,.07)                                   # las fotos de la gente
+    [P(1113,a+.12,.12) for a in (.3,.75,1.05,1.35,1.6,1.85,2.1,2.3,3.4,4.3,4.9)]; [P(2380,a-.02,.09) for a in (.75,1.05,1.35,1.6,1.85,2.1,2.3)]; P(1489,.05,.07)                                   # las fotos de la gente
     P(1530,en('l1b','darte')-.06,.22); P(1489,en('l1b','darte')+.02,.12); P(2380,en('l3')+.0,.20); P(1113,en('KORE')-.16,.30)
     a=en('KORE','180')-.12; P(baja(1489,.62),a-.15,.30); P(1489,a+.35,.20); P(baja(2299,.8),a+1.62,.26)   # el giro
     a=en('l4'); P(1489,a-.1,.12); P(1530,en('l4','casi')-.1,.20); [P(2364,en('l4','casi')+.04+i*.07,.08) for i in range(7)]
