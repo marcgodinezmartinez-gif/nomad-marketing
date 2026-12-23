@@ -1,0 +1,59 @@
+# Las historias en papel y en 3D
+
+Las dos historias de `../HISTORIAS.md`, rehechas el 23-dic. El dueño vio las primeras y dijo: «bastante simples, les faltan más animaciones profesionales y que haya una voz que los relate».
+
+## Qué cambia
+
+- **Un mundo de verdad, no capas planas.** Papel con grosor, luz, sombras y una cámara que se mueve dentro y desenfoca como un objetivo.
+- **La sala del Louvre está a escala real** (1 unidad = 1 metro). La Gioconda mide 53 × 79 cm y Las bodas de Caná, 9,94 × 6,77 m. El giro de 180° es un giro de verdad.
+- **El templo está hecho de 39 piedras**, cortadas por las juntas de la foto. Las mismas piedras se levantan, viajan en barco y vuelven a montarse.
+- **Una narradora** cuenta la historia. La audioguía de la app suena con su propia voz y se distingue.
+- **Todo salta con la palabra que se dice.** Los edificios suben en «pleno Madrid», la presa cae en «presa» y el gato aparece en «Aquí está».
+- **Los rótulos salen palabra a palabra**, a mano. Los números van en cifras.
+
+## Las piezas
+
+| Fichero | Qué hace |
+|---|---|
+| `guion.py` | El texto y el momento de cada palabra (`act/guion-*.json`). Acelera a la narradora un 14 % |
+| `activos.py`, `louvre_piezas.py` | Recortan fotos, cuadro y mapa. Todo va a `act/` |
+| `mundo.js` | El motor: luz, desenfoque, papel, muelles, rótulos |
+| `debod.js`, `louvre.js` | Las dos películas |
+| `sonido.py`, `louvre_sonido.py` | La voz y los sonidos. Los ruidos bajan cuando ella habla |
+| `render.js` | Fotogramas en Chromium, sin tarjeta gráfica |
+| `montar.sh` | El MP4 |
+
+## Cómo se hace uno
+
+```bash
+npm i three@0.170 --prefix <carpeta> && ln -s <carpeta>/node_modules node_modules
+python activos.py && python guion.py
+node render.js debod 0:12 & node render.js debod 12:24 & node render.js debod 24:99 & wait
+bash montar.sh debod
+```
+
+Cada fotograma tarda entre 1,5 y 3 segundos. Con tres a la vez, un vídeo sale en unos 25 minutos.
+
+**Cambiar un rótulo no obliga a repetir eso.** Los fotogramas se guardan también sin texto (`p-*`), y `TEXTO=1 node render.js louvre 0:99` sólo vuelve a escribir. Del templo faltan los que no cambiaron en la última pasada.
+
+## Las voces
+
+- Narradora: Sulafat (`gemini-3.8-flash-tts`, con `piezas/ia/voz.py`), la misma del reel de París. En el texto se escribe «Nómad» para que lo diga bien.
+- Audioguía: la de la app, tal cual suena, con Kore.
+- Las tomas se transcribieron una a una antes de montarlas.
+
+## De dónde sale cada cosa
+
+- Napoleón: Jacques-Louis David, «Napoleón cruzando los Alpes». [Dominio público](https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg).
+- Mapa: Natural Earth, dominio público. Papel y cartón: ambientCG, CC0.
+- Letra: Caveat. Sonidos: Mixkit, licencia gratuita.
+- El resto, en `../HISTORIAS.md`.
+
+## Lo que se ilustra y no se afirma
+
+- **Los cortes del cuadro.** Consta que se cortó y se volvió a coser, y no en cuántas piezas. Los tres trozos son un dibujo.
+- **La fachada de Venecia y el Louvre** son de papel, sin medidas de verdad.
+- **Los números 1 y 2** de la última escena no son obras concretas. El 3 sí: en la guía, Las bodas de Caná es la 3 de 10.
+- **El gato no sale en la guía de la app.** Por eso el final dice «obra por obra, al oído» y no «te lo cuenta».
+
+`act/`, `baja/`, `f-*` y `p-*` no se suben: llevan la captura y la audioguía, que son privadas.

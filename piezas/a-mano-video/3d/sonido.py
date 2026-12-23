@@ -1,0 +1,24 @@
+"""La voz y los sonidos. `python sonido.py debod|louvre`. Sin música: se elige en Instagram, por debajo de la voz."""
+import sys, json, os, subprocess; import numpy as np
+AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.dirname(AQ)); from comun import Mezcla
+V=sys.argv[1]; G=json.load(open(f'{AQ}/act/guion-{V}.json')); M=Mezcla(G['fin'],[f'{AQ}/baja/s'])
+def en(i,p=None): v=next(q for q in G['voz'] if q['id']==i); return v['a'] if p is None else next(w for w in v['w'] if w[0].startswith(p))[1]
+def dura(y,a,d,g,ent=.3,sal=.5,o=0):   # un ambiente que entra y sale
+    y=M.son(y); y=np.tile(y,1+int((o+d)*M.SR/len(y)))[int(o*M.SR):int((o+d)*M.SR)].copy(); n=len(y); t=np.arange(n)/M.SR; M.pon((y*np.clip(t/ent,0,1)*np.clip((d-t)/sal,0,1)).astype(np.float32),a,g)
+def baja(i,k):   # el mismo sonido, más grave
+    y=M.son(i); return np.interp(np.arange(0,len(y),k),np.arange(len(y)),y).astype(np.float32)
+P=M.pon
+if V=='debod':
+    dura(1208,0,en('d4')+.1,.05); [P(2380,en('d1','país')-.1+i*.12,.15) for i in range(3)]; P(1530,en('d2','España')-.05,.20); P(3141,en('d2','España')+.45,.16)
+    [P(1105 if i<2 else 2380,en('d2','pleno')-.04+i*.10,.24 if i<2 else .10) for i in range(6)]; P(1489,en('d3','copia')-.1,.10); [P(baja(2498,.8),en('d3','2.200')+.24+i*.085,.17) for i in range(5)]
+    a=en('d4'); P(1489,a-.3,.26); dura(1195,a-.1,en('d6')-a-.1,.07,.6,.5); P(baja(756,.62),en('d4','presa')+.16,.40); P(baja(2299,.9),en('d4','presa')+.18,.28); dura(1194 if os.path.exists(f'{AQ}/baja/s/1194.mp3') else 1195,en('d4','iba')-.1,2.6,.17,1.2,.9,6)
+    a=en('d5','desmontaron')-.1; dura(400,a,1.6,.11,.1,.6); [P(3141,a+i*.17,.10+.03*(i%3)) for i in range(7)]; P(1489,en('d6')-.32,.28); P(1530,en('d6','regaló'),.20); P(2364,en('d6','regaló')+.08,.16)
+    a=en('d6','cruzó')-.25; dura(1195,a-.6,en('d7')-a+.9,.12,.5,.7,9); P(3076,a+.1,.10); P(1198,a,.10)
+    a=en('d7','Madrid')-.1; b=en('d7','piezas')+.1; [P(3141 if i%3 else baja(3141,.8),a+i/38*(b-a-.3)+.5,.12+.05*(i%4==0)) for i in range(0,39,2)]; P(baja(756,.8),b+.28,.22)
+    a=en('d8')-.1; P(1489,a,.12); P(1105,a+.05,.20); [P(2364,en('d8','este')+i*.13+.06,.10) for i in range(6)]; dura(3194,en('d8','este')-.1,1.3,.05); P(1113,en('d8','pulsas')+.1,.34); [P(2358,en('d8','pulsas')+.30+i*.12,.08) for i in range(4)]
+    a=en('d9'); P(1489,a-.38,.26); [P(1105,en('d9','cuatro')-.08+i*.14,.18) for i in range(3)]; [P(2358,en('d9','¿Sabes')+.02+i*.16,.13) for i in range(3)]
+else: import louvre_sonido; louvre_sonido.pon(M,en,dura,baja,G)
+fin=G['voz'][-1]; P(2380,fin['a']+fin['fin']-fin['ini']+.04,.2)
+S=M.x.copy(); M.x[:]=0
+for v in G['voz']: f=f"{AQ}/baja/{v['id']}{'' if v['id']=='KORE' else '-r'}.wav"; M.voz(f,v['ini'],v['fin'],v['a'],.60 if v['id']!='KORE' else .56)
+e=np.abs(M.x); k=int(.12*M.SR); e=np.convolve(np.pad(e,(k,k)),np.ones(k)/k,'same')[k:-k]; M.x+=S*(1-.45*np.clip(e/.06,0,1)); M.guarda(f'{AQ}/mezcla-{V}.wav')   # los ruidos se apartan cuando habla

@@ -2,6 +2,8 @@
 
 El dueño, el 23-dic: potenciar «la audioguía y los tours por la ciudad», contarlo «como una historia» con «algún gancho que atraiga al público hasta el final» y «mini ganchos durante el vídeo».
 
+**Los guiones de abajo son los de la primera versión, sin narradora.** El texto que se dice en la de ahora está en `3d/guion.py`. Los datos y las fuentes son los mismos.
+
 ## El molde
 
 1. **El gancho, ya escrito en el primer fotograma.** Una pregunta o algo que se está haciendo mal.

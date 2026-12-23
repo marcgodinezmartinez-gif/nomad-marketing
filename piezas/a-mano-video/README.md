@@ -2,7 +2,7 @@
 
 Papel, fotos impresas, cinta y rotulador. Salen de los carruseles de «Londres en viernes», que es el estilo que el dueño ve más humano.
 
-**Estado (23-dic-2026):** al dueño le gusta el camino («vamos por el buen camino»). Hay tres vídeos sin publicar: «El león» (prototipo), «Lo que hay detrás» y «¿En qué país está esto?». Los dos últimos cuentan la audioguía y el tour a pie como una historia: guion, texto y fuentes en `HISTORIAS.md`.
+**Estado (23-dic-2026):** al dueño le gusta el camino («vamos por el buen camino»). «El león» es el prototipo. «Lo que hay detrás» y «¿En qué país está esto?» cuentan la audioguía y el tour a pie como una historia (`HISTORIAS.md`). La primera versión le pareció «bastante simple»; la que vale es la de `3d/`, con cámara, luz y una narradora. Ninguno está publicado.
 
 ## Qué lo hace parecer de una persona
 
@@ -11,7 +11,7 @@ Papel, fotos impresas, cinta y rotulador. Salen de los carruseles de «Londres e
 3. **Nada sale igual dos veces.** La presión, la línea y el tamaño de la letra cambian un poco.
 4. **Las piezas se mueven a saltos**, como fotos hechas una a una. La cámara sí va suave.
 5. **Sonidos grabados**: lápiz, papel, cinta y el ruido de la calle.
-6. **Sin voz de locutor.** Una voz sintética delata el vídeo entero. La única que suena es la audioguía de la app, porque es lo que se enseña.
+6. **La voz cuenta, no anuncia.** «El león» va sin voz. Las historias llevan narradora desde el 23-dic, por decisión del dueño, y la audioguía de la app suena con la suya.
 7. **La app, siempre en captura real**, impresa y pegada como una foto más.
 
 ## El guion de «El león»

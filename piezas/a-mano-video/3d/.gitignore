@@ -1,0 +1,8 @@
+act/
+baja/
+f-*/
+p-*/
+*.mp4
+mezcla-*.wav
+node_modules
+node_modules/
