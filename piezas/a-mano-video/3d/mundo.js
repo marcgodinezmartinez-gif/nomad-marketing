@@ -22,9 +22,9 @@ export const cam = new T.PerspectiveCamera(34, W / H, .1, 200);
 export const foco = { d: 10, a: .0 };   // distancia enfocada y cuánto se desenfoca lo demás
 const post = new T.ShaderMaterial({
   depthTest: false, depthWrite: false,
-  uniforms: { c: { value: rt.texture }, z: { value: rt.depthTexture }, n: { value: .1 }, f: { value: 200 }, d: { value: 10 }, a: { value: 0 }, k: { value: 0 }, luz: { value: 1 } },
+  uniforms: { c: { value: rt.texture }, z: { value: rt.depthTexture }, n: { value: .1 }, f: { value: 200 }, d: { value: 10 }, a: { value: 0 }, k: { value: 0 }, gr: { value: .026 }, luz: { value: 1 } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `uniform sampler2D c,z;uniform float n,f,d,a,k,luz;varying vec2 v;const vec2 px=vec2(1./1080.,1./1920.);
+  fragmentShader: `uniform sampler2D c,z;uniform float n,f,d,a,k,luz,gr;varying vec2 v;const vec2 px=vec2(1./1080.,1./1920.);
   float prof(vec2 p){float q=texture2D(z,p).r;return n*f/(f-q*(f-n));}
   float coc(vec2 p){float q=prof(p);return clamp(abs(q-d)/q*a,0.,15.);}
   float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -32,7 +32,7 @@ const post = new T.ShaderMaterial({
   void main(){float C=coc(v);vec3 s=toma(v);float w=1.;
    if(a>.01){float g=rnd(v+k*.01)*6.283;for(int i=1;i<26;i++){float r=sqrt(float(i)/26.)*15.,t=float(i)*2.39996+g;vec2 p=v+vec2(cos(t),sin(t))*r*px;float q=coc(p);float m=smoothstep(r-1.5,r+1.5,min(q,max(C,q*.55)+.0));s+=toma(p)*m;w+=m;}}
    vec3 o=s/w*luz;o=o*(1.+o*.10)/(1.+o*.18);o=pow(clamp(o,0.,1.),vec3(1./2.2));o=mix(o,o*o*(3.-2.*o),.30);
-   vec2 q=(v-vec2(.5,.52))*vec2(.82,1.);o*=1.-.62*dot(q,q)*1.15;o+=(rnd(v*vec2(1.3,1.7)+fract(k*.137))-.5)*.026;gl_FragColor=vec4(o,1.);}`
+   vec2 q=(v-vec2(.5,.52))*vec2(.82,1.);o*=1.-.62*dot(q,q)*1.15;o+=(rnd(v*vec2(1.3,1.7)+fract(k*.137))-.5)*gr;gl_FragColor=vec4(o,1.);}`
 });
 const pe = new T.Scene(); pe.add(new T.Mesh(new T.PlaneGeometry(2, 2), post)); const pc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export function luces(e, { sol = [-6, 11, 9], fuerza = 2.7, cielo = 1.25, color = '#fff1dc', lado = 12, tierra = '#c9b9a0' } = {}) {
@@ -41,6 +41,11 @@ export function luces(e, { sol = [-6, 11, 9], fuerza = 2.7, cielo = 1.25, color 
   s.sigue = p => { s.target.position.copy(p); s.position.set(p.x + sol[0], p.y + sol[1], p.z + sol[2]); }; return s;
 }
 export function dispara(escena, k, luz = 1) { cam.updateMatrixWorld(); R.setRenderTarget(rt); R.render(escena, cam); R.setRenderTarget(null); const u = post.uniforms; u.d.value = foco.d; u.a.value = foco.a; u.k.value = k; u.luz.value = luz; R.render(pe, pc); return gl; }
+/** Una foto fija para portadas: al doble de tamaño, sin desenfoque ni grano, y con las texturas grandes que haya en act/xl-*.jpg. */
+export async function fija(escena, nombres, K = 2) {
+  const G = Object.fromEntries(await Promise.all(nombres.map(async n => [n, await tex(`act/xl-${n}.jpg`)]))); escena.traverse(m => [m.material].flat().forEach(q => { const n = q?.map?.image?.src?.split('/').pop().replace('.jpg', ''); if (G[n]) q.map = G[n]; }));
+  R.setSize(W * K, H * K, false); rt.setSize(W * K, H * K); foco.a = 0; post.uniforms.gr.value = .006; dispara(escena, 0); return gl.toDataURL('image/jpeg', .97);
+}
 export function mira(p, a, giro = 0, fov = 34) { cam.fov = fov; cam.position.set(...p); cam.up.set(Math.sin(giro), Math.cos(giro), 0); cam.lookAt(...a); cam.updateProjectionMatrix(); foco.d = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]); }
 export const pulso = (t, a, s) => a * (Math.sin(t * 1.3 + s) + .5 * Math.sin(t * 2.3 + s * 2));   // el temblor de quien lleva la cámara
 export function recorrido(P, t, o = 0) {   // P: [segundo, [cámara], [a dónde mira], giro, fov]; suave entre una y otra

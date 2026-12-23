@@ -1,5 +1,5 @@
 // «Date la vuelta»: Las bodas de Caná, en la sala donde está, a escala real (1 unidad = 1 metro).
-import { T, W, H, PI, clamp, pr, suave, sale, entra, mez, muelle, azar, cam, foco, luces, dispara, mira, pulso, recorrido, tex, cosas, prepara, mat, matImg, forma, papel, recorte, caja, plano, cartel, escribe, letras, rotulos, subtitula, lienzo, revela, foto, lee, expone, APP, cabeza, cierre, preparaCierre, finDeVoz } from './mundo.js';
+import { T, W, H, PI, clamp, pr, suave, sale, entra, mez, muelle, azar, cam, foco, luces, dispara, mira, pulso, recorrido, fija, tex, cosas, prepara, mat, matImg, forma, papel, recorte, caja, plano, cartel, escribe, letras, rotulos, subtitula, lienzo, revela, foto, lee, expone, APP, cabeza, cierre, preparaCierre, finDeVoz } from './mundo.js';
 let G, S, V; const E = {}, v3 = (...a) => new T.Vector3(...a), BW = 9.94, BH = 6.77, BY = 1.15, FZ = 31, OJO = [0, 3.4, 28];
 const en = (id, n) => { const v = G.voz.find(q => q.id === id); return n ? v.w.find(w => w[0].startsWith(n))[1] : v.a; }; const min = x => Math.max(.001, x);
 const pl = (x, y, z) => [-x, BY + y, FZ - z];   // del cuadro (visto de frente) a la sala
@@ -91,6 +91,7 @@ function aVenecia(t) {
 let tarj; const tr = () => [[en('l7') - .14, 'x', 1], [en('l9') - .14, 'x', -1]];
 export async function monta() { await prepara(); G = await lee('act/guion-louvre.json'); rotulos(G); [E.bodas, E.gio, E.app] = await Promise.all(['bodas', 'gioconda', 'app-louvre'].map(n => tex(`act/${n}.jpg`))); await sala(); await venecia(); tarj = new Image(); tarj.src = 'act/reproductor.png'; await tarj.decode(); await preparaCierre('louvre'); return G.fin; }
 function escena(t, k) { const q = tr(), i = q.filter(z => t >= z[0]).length; (i === 1 ? aVenecia : aSala)(t); for (const [c, eje, s] of q) { const d = .20, x = 1 - (t - c) / (d * 1.4), u = t < c ? entra(1 - (c - t) / d, 2) : -entra(x, 2); if (Math.abs(t - c) < d * 1.5 && u) cam.rotateY(-s * u * .75); } return dispara(i === 1 ? V : S, k); }
+export const portada = t => { aSala(t); return fija(S, ['gioconda', 'g-calvo', 'g-canas', 'g-hombre', 'g-movil', 'g-nuca']); };
 export function cuadro(k) {
   const t = k / 30, tG = TG(), gi = t > tG - .1 && t < tG + 2.85, ra = tr().some(z => t > z[0] - .2 && t < z[0] + .26), ve = t > en('l10') + .1 && t < en('l10') + .9; if (gi || ra || ve) expone(gi ? 8 : 7, i => escena(t + i * (gi ? .42 : .85) / 30, k)); else revela(escena(t, k)); return capa(k);
 }

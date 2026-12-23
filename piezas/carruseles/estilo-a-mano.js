@@ -31,9 +31,9 @@ const w = f => `${U}banco/fuentes/webfonts/${f}`, css = `
 .paso{display:flex;align-items:center;gap:13px;padding:0 18px;height:46.5px}.paso:nth-child(2){margin-top:5px}.hora{width:52px;font-family:Ser;font-size:22px;line-height:21px;color:${TINTA}}.hora u{display:block;font-family:San;font-size:8.5px;line-height:10px;font-weight:600;letter-spacing:.09em;color:${GRIS}}
 .firma{position:absolute;left:74px;right:74px;bottom:56px;background:${PAPEL};border-radius:34px;padding:20px;display:flex;align-items:center;gap:26px;box-shadow:0 12px 34px #0007}.firma img{width:102px;border-radius:24px}.firma b{display:block;font-size:46px;line-height:54px}.firma span{font-size:36px;font-weight:600;color:${VERDE}}`;
 // Escribe salida/carruseles/<carpeta>/NN.jpg. Con nombres en la orden, sólo ésas.
-const montar = async (carpeta, tarjetas, extra = '', alto = 1350) => {
+const montar = async (carpeta, tarjetas, extra = '', alto = 1350, escala = 1) => {
   const SAL = `${R}/salida/carruseles/${carpeta}`; fs.mkdirSync(SAL, { recursive: true });
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: alto } }), tmp = SAL + '/_.html', q = process.argv.slice(2);
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: alto }, deviceScaleFactor: escala }), tmp = SAL + '/_.html', q = process.argv.slice(2);
   for (const [n, h] of Object.entries(tarjetas)) { if (q.length && !q.includes(n)) continue; fs.writeFileSync(tmp, `<meta charset=utf8><style>${css}${extra}</style>${h}`); await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: `${SAL}/_.png` }); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${SAL}/_.png`, '-q:v', '2', '-pix_fmt', 'yuvj444p', `${SAL}/${n}.jpg`]); }
   for (const x of ['_.html', '_.png']) fs.unlinkSync(`${SAL}/${x}`); await b.close();
 };

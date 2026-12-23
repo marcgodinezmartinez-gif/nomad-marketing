@@ -45,7 +45,7 @@ Todo se entiende sin sonido.
 >
 > #louvre #paris #viajaraparis #museos #curiosidades
 
-**Portada:** `portadas/louvre.jpg`. Se rehace con `portadas/portadas.js`. El texto cabe en lo que se ve en la cuadrícula del perfil.
+**Portada:** `portadas/louvre.jpg`, a 2160×3840. Se rehace con `portadas/grandes.py`, `portadas/base.js louvre 2.33` y `portadas/portadas.js`. **No vale un fotograma del vídeo:** lleva el desenfoque y el grano de la cámara, y el dueño lo notó. La Gioconda grande es de [Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg), dominio público. El texto cabe en lo que se ve en la cuadrícula del perfil.
 
 **Comentario fijado, nada más publicar:** «La Gioconda: ¿merece la cola o está sobrevalorada?» (El de devolver el cuadro a Venecia no le gustó al dueño.)
 
