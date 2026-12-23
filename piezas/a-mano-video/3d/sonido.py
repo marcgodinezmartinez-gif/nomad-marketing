@@ -9,8 +9,9 @@ def baja(i,k):   # el mismo sonido, más grave
     y=M.son(i); return np.interp(np.arange(0,len(y),k),np.arange(len(y)),y).astype(np.float32)
 P=M.pon
 if V=='debod':
-    dura(1208,0,en('d4')+.1,.05); [P(2380,en('d1','país')-.1+i*.12,.15) for i in range(3)]; P(1530,en('d2','España')-.05,.20); P(3141,en('d2','España')+.45,.16)
-    [P(1105 if i<2 else 2380,en('d2','pleno')-.04+i*.10,.24 if i<2 else .10) for i in range(6)]; P(1489,en('d3','copia')-.1,.10); [P(baja(2498,.8),en('d3','2.200')+.24+i*.085,.17) for i in range(5)]
+    t0=G['desde']; tH=en('h','Hoy')+.06; dura(1195,t0,tH-t0+.12,.13,.02,.12,.5); dura(1194 if os.path.exists(f'{AQ}/baja/s/1194.mp3') else 1195,t0,tH-t0+.15,.20,.05,.12,6); P(baja(756,.62),en('h','presa')-.02,.20); P(baja(2299,.9),en('h','hundir'),.10)   # el agua sube…
+    P(1489,tH-.12,.30); P(3141,tH+.10,.16); dura(1208,tH,en('d4')-tH+.1,.05); [P(1105 if i<2 else 2380,tH+.04+i*.09,.24 if i<2 else .11) for i in range(6)]; [P(2358,tH+.12+i*.09,.07) for i in range(4)]   # …y se va de golpe
+    P(1489,en('d3','copia')-.1,.10); [P(baja(2498,.8),en('d3','2.200')+.24+i*.085,.17) for i in range(5)]
     a=en('d4'); P(1489,a-.3,.26); dura(1195,a-.1,en('d6')-a-.1,.07,.6,.5); P(baja(756,.62),en('d4','presa')+.16,.40); P(baja(2299,.9),en('d4','presa')+.18,.28); dura(1194 if os.path.exists(f'{AQ}/baja/s/1194.mp3') else 1195,en('d4','iba')-.1,2.6,.17,1.2,.9,6)
     a=en('d5','desmontaron')-.1; dura(400,a,1.6,.11,.1,.6); [P(3141,a+i*.17,.10+.03*(i%3)) for i in range(7)]; P(1489,en('d6')-.32,.28); P(1530,en('d6','regaló'),.20); P(2364,en('d6','regaló')+.08,.16)
     a=en('d6','cruzó')-.25; dura(1195,a-.6,en('d7')-a+.9,.12,.5,.7,9); P(3076,a+.1,.10); P(1198,a,.10)
@@ -21,4 +22,4 @@ else: import louvre_sonido; louvre_sonido.pon(M,en,dura,baja,G)
 fin=G['voz'][-1]; a=fin['a']+fin['fin']-fin['ini']+(.45 if V=='debod' else .12); P(1489,a-.12,.16); P(2358,a+.66,.10)
 S=M.x.copy(); M.x[:]=0
 for v in G['voz']: f=f"{AQ}/baja/{v['id']}{'' if v['id']=='KORE' else '-r'}.wav"; M.voz(f,v['ini'],v['fin'],v['a'],.60 if v['id']!='KORE' else .56)
-e=np.abs(M.x); k=int(.12*M.SR); e=np.convolve(np.pad(e,(k,k)),np.ones(k)/k,'same')[k:-k]; M.x+=S*(1-.45*np.clip(e/.06,0,1)); M.guarda(f'{AQ}/mezcla-{V}.wav')   # los ruidos se apartan cuando habla
+e=np.abs(M.x); k=int(.12*M.SR); e=np.convolve(np.pad(e,(k,k)),np.ones(k)/k,'same')[k:-k]; M.x+=S*(1-.45*np.clip(e/.06,0,1)); i=int(round(G.get('desde',0)*M.SR)); M.x=M.x[i:]; M.N=len(M.x); M.guarda(f'{AQ}/mezcla-{V}.wav')   # los ruidos se apartan cuando habla

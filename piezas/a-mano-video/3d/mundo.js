@@ -98,10 +98,10 @@ export function rotulos(g) {
   }
   trozos.forEach((z, i) => { z.a = z.w[0][1] - .05; const s = trozos[i + 1]; z.b = Math.min(s ? s.w[0][1] - .05 : 1e9, z.w.at(-1)[2] + .75); });
 }
-export function subtitula(t, { y = 1392, tam = 104, fuera = [] } = {}) {
+export function subtitula(t, { y = 1392, tam = 104, fuera = [], sem = 3 } = {}) {
   const z = trozos.find(q => t >= q.a && t < q.b); if (!z || fuera.includes(z.id)) return; const x = F; x.font = `700 ${tam}px Mano`; const esp = tam * .23; let L = [[]], an = [0];
   const tot = z.w.reduce((s, p) => s + x.measureText(p[0]).width + esp, -esp), tope = tot > 900 ? Math.max(tot / 2 + 130, 520) : 940; for (const p of z.w) { const m = x.measureText(p[0]).width; if (an.at(-1) + m > tope && L.at(-1).length) { L.push([]); an.push(0); } L.at(-1).push([p, m]); an[an.length - 1] += m + esp; }
-  const lh = tam * .92, w = Math.max(...an) - esp + 96, h = L.length * lh + 58, i = trozos.indexOf(z), e = mez(.72, 1, muelle(t, z.a, .34)), r = azar(i + 3), g = (r() - .5) * .045; x.save(); x.translate(W / 2, y); x.rotate(g + (1 - e) * .15); x.scale(e, e);
+  const lh = tam * .92, w = Math.max(...an) - esp + 96, h = L.length * lh + 58, i = trozos.indexOf(z), e = mez(.72, 1, muelle(t, z.a, .34)), r = azar(i + sem), g = (r() - .5) * .045; x.save(); x.translate(W / 2, y); x.rotate(g + (1 - e) * .15); x.scale(e, e);
   x.shadowColor = 'rgba(20,12,4,.42)'; x.shadowBlur = 22; x.shadowOffsetY = 11; x.fillStyle = '#fcf9f1'; x.beginPath(); const n = 16; for (let q = 0; q <= n; q++) x.lineTo(-w / 2 + w * q / n, -h / 2 + (r() - .5) * 7); for (let q = 0; q <= n; q++) x.lineTo(w / 2 - w * q / n, h / 2 + (r() - .5) * 9); x.closePath(); x.fill(); x.shadowColor = 'transparent';
   x.textBaseline = 'middle'; L.forEach((l, j) => { let px = -(an[j] - esp) / 2; for (const [p, m] of l) { const s = muelle(t, p[1] - .04, .26); if (s > 0) { x.save(); x.translate(px + m / 2, (j - (L.length - 1) / 2) * lh + 2); x.scale(mez(.5, 1, s), mez(.5, 1, s)); x.globalAlpha = clamp((t - p[1] + .05) / .06); x.fillStyle = p[3] ? '#cf3328' : '#1b1919'; x.fillText(p[0], -m / 2, 0); x.restore(); } px += m + esp; } }); x.restore();
 }

@@ -28,13 +28,24 @@ Las dos historias de `../HISTORIAS.md`, rehechas el 23-dic. El dueño vio las pr
 ```bash
 npm i three@0.170 --prefix <carpeta> && ln -s <carpeta>/node_modules node_modules
 python activos.py && python guion.py
-node render.js debod 0:12 & node render.js debod 12:24 & node render.js debod 24:99 & wait
+node render.js debod 0.8667:12 & node render.js debod 12:24 & node render.js debod 24:99 & wait
 bash montar.sh debod
 ```
 
 Cada fotograma tarda entre 1,5 y 3 segundos. Con tres a la vez, un vídeo sale en unos 25 minutos.
 
 **Cambiar un rótulo no obliga a repetir eso.** Los fotogramas se guardan también sin texto (`p-*`), y `TEXTO=1 node render.js louvre 0:99` sólo vuelve a escribir. Del templo faltan los que no cambiaron en la última pasada.
+
+## El arranque
+
+De las reglas de [ContentSkills](https://github.com/blotato/contentskills) (MIT, leído el 23-dic) se quedan cuatro. Se midió con ellas el primer templo: entre el segundo 1 y el 2 cambiaba un 7 % de la imagen cada medio segundo (en el del Louvre, un 30 %), y lo primero que se leía era «¿En qué».
+
+- **El gancho entero y en grande desde el primer fotograma**, no palabra a palabra. Va en un cartel de la escena (`renglones`, en `debod.js`) y el rótulo de abajo calla mientras tanto (`fuera`).
+- **Algo nuevo cada segundo o segundo y medio**, y nada quieto en el primero.
+- **La primera palabra, la más fuerte. Una idea por gancho.** Un dato concreto gana a una frase general.
+- **Tres comienzos escritos** por vídeo, y se elige uno.
+
+**Cambiar el arranque no obliga a repetir el vídeo.** `desde`, en `guion.py`, es el segundo en el que empieza la película: con él, las frases de después caen en el mismo fotograma que antes y sus imágenes valen tal cual. Tiene que ser un número entero de fotogramas. Los rótulos se inclinan según su orden: si cambia cuántos hay delante, `sem` lo compensa.
 
 ## Un giro se hace como gira una persona
 
