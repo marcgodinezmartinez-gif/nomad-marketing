@@ -107,6 +107,93 @@ Todo se entiende sin sonido.
 
 La app escribe cada guía al abrirla: a otra persona le puede salir otro orden de paradas.
 
+## 04 · «Cuando baje la bola, no te comas la uva» (el reloj de la Puerta del Sol, 32 segundos)
+
+**Para el 29 o el 30 de diciembre.** Después de Nochevieja ya no sirve. Vídeo: `3d/reloj.js`.
+
+| Segundo | Qué se oye | Qué se ve |
+|---|---|---|
+| 0 | «Cuando baje la bola, no te comas la uva.» | La torre, la bola y una mano con la uva, tachada |
+| 2,6 | «En Madrid, cada parada te la cuenta la audioguía de Nomad.» | Alguien con cascos mira arriba. Cae el reproductor de la app |
+| 5,5 | «La bola cae 28 segundos antes. Así que… quieto.» | Baja la bola y corre la cuenta atrás |
+| 9,2 | «Luego, los cuartos. Van de dos en dos. Tampoco.» | Las dos campanas, «ding, dong». La uva, tachada |
+| 12,6 | «Y ahora sí. Doce uvas, una cada tres segundos.» | Un plato con doce uvas, puestas como las horas |
+| 16,2 | «¿Y sabes quién hizo el reloj? Un leonés, exiliado en Londres.» | La maquinaria por dentro. Un barco de León a Londres |
+| 20,2 | «Tardó tres años… y se lo regaló a Madrid.» | El reloj, con un lazo |
+| 22,7 | «Y sigue dando la hora con la misma maquinaria, desde 1866.» | Los engranajes |
+| 27 | «Mándaselo a quien siempre empieza con los cuartos.» | La plaza llena. Uno levanta la uva antes de tiempo |
+
+**Texto para publicar:**
+
+> Cuando baje la bola, no te comas la uva.
+>
+> Baja unos 28 segundos antes de las doce. Luego suenan los cuartos, de dos en dos. Tampoco. Las tuyas son las doce siguientes: una cada tres segundos.
+>
+> El reloj lo hizo José Rodríguez Losada, un relojero leonés exiliado en Londres. Tardó tres años y se lo regaló a Madrid. Da la hora desde 1866.
+>
+> Mándaselo a quien siempre empieza con los cuartos.
+>
+> Con Nomad paseas por Madrid con una audioguía en cada parada. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+>
+> #nochevieja #uvas #campanadas #puertadelsol #madrid
+
+**Comentario fijado:** «Di la verdad: ¿llegas a la doce o te quedas con la boca llena en la seis?»
+
+**Los datos**
+
+| Dato | Fuente |
+|---|---|
+| 28 segundos antes de las doce: 7 cayendo y 21 de cuartos | [Libertad Digital](https://www.libertaddigital.com/cultura/historia/2019-12-18/dos-caracteristicas-que-hacen-al-reloj-de-la-puerta-del-sol-diferente-al-resto-1276649560/). [El Debate](https://www.eldebate.com/espana/madrid/20251221/interior-reloj-sol-cuando-suena-ultima-campanada-satisfaccion-total-nosotros_366191_amp.html): los relojeros sueltan el mecanismo 28 segundos antes |
+| Una campanada cada tres segundos | Libertad Digital y [Wikipedia](https://es.wikipedia.org/wiki/Reloj_de_Gobernaci%C3%B3n) |
+| Lo regaló, y tardó tres años | [El Independiente](https://www.elindependiente.com/tendencias/2017/12/30/asi-se-fabricaria-hoy-el-reloj-de-la-puerta-del-sol/amp/) y Wikipedia |
+| Exiliado en Londres | [Wikipedia](https://es.wikipedia.org/wiki/Jos%C3%A9_Rodr%C3%ADguez_Losada) |
+| 19 de noviembre de 1866, con la misma maquinaria | Libertad Digital y Wikipedia |
+
+**Lo que está simplificado.** Las doce uvas caen en dos segundos, no en 36. El viaje a Londres es un barco y ya: no sabemos por dónde fue. El señor del sombrero es un dibujo inventado, no su retrato. La torre está dibujada mirando [una foto de Commons](https://commons.wikimedia.org/wiki/File:Real_Casa_de_Correos_-_03.jpg), que no sale en el vídeo.
+
+**Lo que no se dice:** que fue pastor, que perdió una ternera ni que arregló el Big Ben. O lo cuenta una sola fuente o se da como rumor. Y la frase de Nomad habla de Madrid en general, porque no tenemos la captura de esa parada: si llega, la tarjeta se cambia sin repetir el vídeo (`TEXTO=1`).
+
+## 05 · «En esta iglesia llueve dentro» (el Panteón de Roma, 37 segundos)
+
+**Para enero.** Vídeo: `3d/panteon.js`. Es un grabado de 1768 cortado en capas: todo está en sepia y sólo tiene color lo que se cuenta.
+
+| Segundo | Qué se oye | Qué se ve |
+|---|---|---|
+| 0 | «En esta iglesia llueve dentro. Y está hecho aposta.» | La cámara entra entre las columnas. Llueve por el agujero |
+| 3,5 | «Si entras, te lo cuenta la audioguía de Nomad.» | Alguien con cascos y paraguas. Cae la tarjeta de la parada |
+| 5,6 | La audioguía: «Cuando llueve, el agua cae al interior y desaparece por el suelo…» | El charco se va |
+| 9,8 | «Es el Panteón de Roma. Y su fachada miente.» | La inscripción, rodeada |
+| 12,9 | «Primero, el agujero. 9 metros. Sin cristal.» | Un metro, y un cristal tachado |
+| 16,2 | «¿Y no se inunda? El suelo no es plano: el agua resbala a los lados… y se va.» | El suelo, cortado de lado |
+| 21 | «Aquí pone que lo hizo Agripa. Pues no.» | «NO», encima |
+| 23,5 | «El suyo se quemó. Éste es de Adriano, que dejó puesto el nombre de Agripa.» | Fuego |
+| 27 | «Casi 1.900 años… y nadie ha hecho una cúpula así más grande.» | La cúpula, medida |
+| 31 | «Si ese día llueve, ¿entras… o esperas a que pare?» | Dentro otra vez, con el paraguas |
+
+**Texto para publicar:**
+
+> En esta iglesia llueve dentro. Y está hecho aposta.
+>
+> El Panteón de Roma tiene un agujero de 9 metros en el techo, sin cristal. No se inunda porque el suelo es más alto en el centro: el agua resbala y se va por el desagüe.
+>
+> Y la fachada engaña. Pone que lo hizo Agripa, pero aquel se quemó. Éste es de Adriano, que dejó el nombre del otro.
+>
+> Si ese día llueve, ¿entras o esperas a que pare?
+>
+> La parada del vídeo es de un tour a pie de Nomad, con audioguía. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+>
+> #roma #panteon #queverenroma #historia #curiosidades
+
+**Comentario fijado:** «¿Roma con lluvia o Roma con sol y cola? Tienes que elegir una.»
+
+**Los datos:** en `../conocias/PANTEON.md`. La segunda fuente que faltaba para la cúpula, la mayor del mundo de hormigón sin armar, ya está: la web de turismo de [Italia](https://www.italia.it/en/lazio/rome/pantheon) y [Wikipedia en inglés](https://en.wikipedia.org/wiki/Pantheon,_Rome). El vídeo lo dice en un cartel. La medida del agujero baila entre 8,2 y 9 metros según quién la dé: usamos la que da la app.
+
+**Lo que está exagerado.** La curva del suelo: de verdad son unos 30 cm. Y no se dice cuántos desagües hay, porque las fuentes no coinciden.
+
+**La frase de la audioguía** es la de la captura del dueño (`banco/capturas/tourpanteon-900.webp`), letra por letra y con la voz de la app.
+
+**Las láminas**, las tres de dominio público o CC0: [Piranesi, 1768](https://www.artic.edu/artworks/48058), el interior; [Piranesi, 1761](https://www.clevelandart.org/art/1922.5), la fachada; y [Panini, 1747](https://www.clevelandart.org/art/1974.39), el interior en color.
+
 ## De dónde sale cada cosa
 
 - **La sala de la Gioconda:** [Commons](https://commons.wikimedia.org/wiki/File:Visitors_of_the_Louvre_taking_photographs_of_Mona_Lisa_(1325512_1920).jpg), CC0, leído en su ficha el 23-dic-2026. Nadie sale de cara.

@@ -18,10 +18,12 @@ Las dos historias de `../HISTORIAS.md`, rehechas el 23-dic. El dueño vio las pr
 | `guion.py` | El texto y el momento de cada palabra (`act/guion-*.json`). Acelera a la narradora un 14 % |
 | `activos.py`, `louvre_piezas.py` | Recortan fotos, cuadro y mapa. Todo va a `act/` |
 | `mundo.js` | El motor: luz, desenfoque, papel, muelles, rótulos |
-| `debod.js`, `louvre.js` | Las dos películas |
-| `sonido.py`, `louvre_sonido.py` | La voz y los sonidos. Los ruidos bajan cuando ella habla |
+| `debod.js`, `louvre.js`, `reloj.js`, `panteon.js` | Las cuatro películas |
+| `piezas.js` | Lo que se repite: el cartel colgado, el rotulador que rodea y tacha, la persona con cascos, el paraguas y la tarjeta de la app |
+| `sonido.py` y `<vídeo>_sonido.py` | La voz y los sonidos. Los ruidos bajan cuando ella habla |
 | `render.js` | Fotogramas en Chromium, sin tarjeta gráfica |
 | `montar.sh` | El MP4 |
+| `portada-hd.js` | La portada en foto fija, a 2160×3840 |
 
 ## Cómo se hace uno
 

@@ -1,6 +1,8 @@
 # Lo que va después del templo (23-dic-2026)
 
-El dueño pidió pensar el siguiente vídeo «y otras ideas de estilo». Hay tres muestras, un fotograma de cada una. **Nada está montado: falta su sí.**
+El dueño pidió pensar el siguiente vídeo «y otras ideas de estilo». Hay tres muestras, un fotograma de cada una.
+
+**El mismo día dijo «monta los dos».** El 1 y el 2 están hechos: guion, textos y fuentes, en `HISTORIAS.md` (04 y 05). El 3 queda para carruseles. Lo de abajo es la propuesta tal como se escribió.
 
 | | Historia | Estilo | Muestra | Cuándo |
 |---|---|---|---|---|
