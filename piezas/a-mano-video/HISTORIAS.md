@@ -109,6 +109,8 @@ Todo se entiende sin sonido.
 
 La app escribe cada guía al abrirla: a otra persona le puede salir otro orden de paradas.
 
+**Los tres vídeos en papel (templo, reloj y Panteón) empiezan con la intro de la serie**, «Historias contadas por Nomad»: `3d/README.md`. El del Louvre, no.
+
 ## 04 · «Cuando baje la bola, no te comas la uva» (el reloj de la Puerta del Sol, 32 segundos)
 
 **Para el 29 o el 30 de diciembre.** Después de Nochevieja ya no sirve. Vídeo: `3d/reloj.js`.
@@ -135,6 +137,8 @@ La app escribe cada guía al abrirla: a otra persona le puede salir otro orden d
 >
 > Mándaselo a quien siempre empieza con los cuartos.
 >
+> Aquí contamos la historia de los sitios que vas a visitar. Síguenos y no te pierdas la próxima.
+>
 > Con Nomad paseas por Madrid con una audioguía en cada parada. La app se descarga gratis y se paga por viaje, desde 2,99 €.
 >
 > #nochevieja #uvas #campanadas #puertadelsol #madrid
@@ -157,7 +161,7 @@ La app escribe cada guía al abrirla: a otra persona le puede salir otro orden d
 
 ## 05 · «En esta iglesia llueve dentro» (el Panteón de Roma, 37 segundos)
 
-**Para enero.** Vídeo: `3d/panteon.js`. Es un grabado de 1768 cortado en capas: todo está en sepia y sólo tiene color lo que se cuenta.
+**Para el 26 de diciembre** (adelantado el 24-dic: el texto del templo lo anuncia). Vídeo: `3d/panteon.js`. Es un grabado de 1768 cortado en capas: todo está en sepia y sólo tiene color lo que se cuenta.
 
 | Segundo | Qué se oye | Qué se ve |
 |---|---|---|
@@ -181,6 +185,8 @@ La app escribe cada guía al abrirla: a otra persona le puede salir otro orden d
 > Y la fachada engaña. Pone que lo hizo Agripa, pero aquel se quemó. Éste es de Adriano, que dejó el nombre del otro.
 >
 > Si ese día llueve, ¿entras o esperas a que pare?
+>
+> La próxima historia es para Nochevieja: cuándo te puedes comer la primera uva. Síguenos para no perdértela.
 >
 > La parada del vídeo es de un tour a pie de Nomad, con audioguía. La app se descarga gratis y se paga por viaje, desde 2,99 €.
 >
