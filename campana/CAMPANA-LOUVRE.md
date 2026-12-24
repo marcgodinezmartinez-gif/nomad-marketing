@@ -26,6 +26,19 @@ como máximo**, sin contar impuestos.
 - La mirada la pide el dueño: no hay revisiones programadas. Si no la pide, corre hasta el final y se
   valora entonces.
 
+## La primera mirada (24-dic, 09:19, la pidió el dueño)
+
+9,81 € gastados, 101 visitas al perfil a 0,10 € y **2 seguidores nuevos** (contados por él: 156). Son 4,90 € por seguidor
+y 1 de cada 50 visitas; en noviembre fue 1 de cada 15. Los 3 segundos los pasa el 30 %. Llegan al final 57 de 2.110
+reproducciones.
+
+El anuncio lleva gente. Falla el perfil: quien llega por una historia encuentra, en las doce últimas publicaciones, una sola
+historia como ésa. Las demás hablan de la app, y seis dicen algo que ya no vale: el viaje gratis hasta el 3 de diciembre
+(25-nov), y el 1,99 € o «sale en octubre» (5-oct, 29-sep, 25-sep, 16-sep y 11-sep). La del 31-oct dice «Android, pronto».
+
+Propuesto al dueño, sin tocar el anuncio: adelantar el templo a hoy y el Panteón al 26, fijar las tres historias arriba, archivar
+las seis caducadas y cambiar la bio. Se vuelve a contar a los 30 €.
+
 ## Con qué se compara
 
 La de noviembre («Así funciona», 18,29 €): 180 visitas al perfil a 0,10 € y 12 seguidores a 1,52 €. Era 1 de cada
