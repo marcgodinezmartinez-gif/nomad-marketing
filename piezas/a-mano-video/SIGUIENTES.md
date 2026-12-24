@@ -44,3 +44,12 @@ El dueño pidió pensar el siguiente vídeo «y otras ideas de estilo». Hay tre
 - **Minigancho:** la fachada dice «lo hizo Agripa», y no fue él.
 - **El grabado:** Piranesi, 1768, [Art Institute of Chicago](https://www.artic.edu/artworks/48058), dominio público según su ficha. Las columnas van delante y la cúpula detrás, así que la cámara entra entre ellas. `act/g-panteon.jpg` es la imagen de 3.000 px recortada en (340, 160, 2660, 2070).
 - **La serie sale sola.** Piranesi también grabó la Piazza Navona, y su propio título dice que está sobre las ruinas del circo: [48207](https://www.artic.edu/artworks/48207). «Debajo de esta plaza hay un estadio».
+
+## Lo que ya se ha contado (24-dic, aviso del dueño)
+
+En septiembre salieron en carrusel de fotos los búnkers del Carmel, el templo de Debod y el Panteón (`../conocias/`). El templo y el
+Panteón se repiten en vídeo, y ahí se acaba: **la próxima historia es de un sitio nuevo.** Con los datos ya comprobados hay dos:
+la Piazza Navona (debajo hay un estadio; el grabado de Piranesi vale para el estilo del Panteón) y el Park Güell (iba a ser una
+urbanización y se vendieron dos parcelas).
+
+Los tres carruseles anuncian «sale en octubre» y el 1,99 €: se le ha propuesto archivarlos.
