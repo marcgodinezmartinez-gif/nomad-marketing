@@ -93,6 +93,8 @@ Todo se entiende sin sonido.
 >
 > Mándaselo a quien pase por delante y no lo sepa.
 >
+> La próxima historia: una iglesia de Roma en la que llueve dentro. Síguenos para no perdértela.
+>
 > El paseo es un tour a pie de Nomad, con audioguía en cada parada. La app se descarga gratis y se paga por viaje, desde 2,99 €.
 >
 > #madrid #templodedebod #queverenmadrid #historia #curiosidades
