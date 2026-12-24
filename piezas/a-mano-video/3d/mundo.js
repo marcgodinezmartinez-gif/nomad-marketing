@@ -3,7 +3,7 @@ import * as T from 'three';
 import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
 import { Font } from 'three/addons/loaders/FontLoader.js';
 export { T };
-export const W = 1080, H = 1920, FPS = 30, PI = Math.PI;
+const Q = new URLSearchParams(location.search); export const W = +Q.get('w') || 1080, H = +Q.get('h') || 1920, FPS = 30, PI = Math.PI;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const pr = (t, a, b) => clamp((t - a) / (b - a));
 export const suave = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -22,9 +22,9 @@ export const cam = new T.PerspectiveCamera(34, W / H, .1, 200);
 export const foco = { d: 10, a: .0 };   // distancia enfocada y cuánto se desenfoca lo demás
 const post = new T.ShaderMaterial({
   depthTest: false, depthWrite: false,
-  uniforms: { c: { value: rt.texture }, z: { value: rt.depthTexture }, n: { value: .1 }, f: { value: 200 }, d: { value: 10 }, a: { value: 0 }, k: { value: 0 }, gr: { value: .026 }, luz: { value: 1 } },
+  uniforms: { c: { value: rt.texture }, z: { value: rt.depthTexture }, n: { value: .1 }, f: { value: 200 }, d: { value: 10 }, a: { value: 0 }, k: { value: 0 }, gr: { value: .026 }, luz: { value: 1 }, vi: { value: +(Q.get('vi') ?? .62) } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `uniform sampler2D c,z;uniform float n,f,d,a,k,luz,gr;varying vec2 v;const vec2 px=vec2(1./1080.,1./1920.);
+  fragmentShader: `uniform sampler2D c,z;uniform float n,f,d,a,k,luz,gr,vi;varying vec2 v;const vec2 px=vec2(1./1080.,1./1920.);
   float prof(vec2 p){float q=texture2D(z,p).r;return n*f/(f-q*(f-n));}
   float coc(vec2 p){float q=prof(p);return clamp(abs(q-d)/q*a,0.,15.);}
   float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -32,7 +32,7 @@ const post = new T.ShaderMaterial({
   void main(){float C=coc(v);vec3 s=toma(v);float w=1.;
    if(a>.01){float g=rnd(v+k*.01)*6.283;for(int i=1;i<26;i++){float r=sqrt(float(i)/26.)*15.,t=float(i)*2.39996+g;vec2 p=v+vec2(cos(t),sin(t))*r*px;float q=coc(p);float m=smoothstep(r-1.5,r+1.5,min(q,max(C,q*.55)+.0));s+=toma(p)*m;w+=m;}}
    vec3 o=s/w*luz;o=o*(1.+o*.10)/(1.+o*.18);o=pow(clamp(o,0.,1.),vec3(1./2.2));o=mix(o,o*o*(3.-2.*o),.30);
-   vec2 q=(v-vec2(.5,.52))*vec2(.82,1.);o*=1.-.62*dot(q,q)*1.15;o+=(rnd(v*vec2(1.3,1.7)+fract(k*.137))-.5)*gr;gl_FragColor=vec4(o,1.);}`
+   vec2 q=(v-vec2(.5,.52))*vec2(.82,1.);o*=1.-vi*dot(q,q)*1.15;o+=(rnd(v*vec2(1.3,1.7)+fract(k*.137))-.5)*gr;gl_FragColor=vec4(o,1.);}`
 });
 const pe = new T.Scene(); pe.add(new T.Mesh(new T.PlaneGeometry(2, 2), post)); const pc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export function luces(e, { sol = [-6, 11, 9], fuerza = 2.7, cielo = 1.25, color = '#fff1dc', lado = 12, tierra = '#c9b9a0' } = {}) {
