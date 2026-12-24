@@ -39,6 +39,9 @@ historia como ésa. Las demás hablan de la app, y seis dicen algo que ya no val
 Propuesto al dueño, sin tocar el anuncio: adelantar el templo a hoy y el Panteón al 26, fijar las tres historias arriba, archivar
 las seis caducadas y cambiar la bio. Se vuelve a contar a los 30 €.
 
+**Bio cambiada por el dueño el 24-dic, antes de las 09:38**, con 156 seguidores en su captura de las 09:35. Desde ahí se cuenta el efecto. El
+templo no lo sube hoy: no le ve sentido con el Louvre en campaña.
+
 ## Con qué se compara
 
 La de noviembre («Así funciona», 18,29 €): 180 visitas al perfil a 0,10 € y 12 seguidores a 1,52 €. Era 1 de cada
