@@ -51,6 +51,22 @@ De las reglas de [ContentSkills](https://github.com/blotato/contentskills) (MIT,
 
 **Cambiar el arranque no obliga a repetir el vídeo.** `desde`, en `guion.py`, es el segundo en el que empieza la película: con él, las frases de después caen en el mismo fotograma que antes y sus imágenes valen tal cual. Tiene que ser un número entero de fotogramas. Puede ser negativo: `base` es lo que se suma al número de cada fotograma para que ninguno empiece por debajo de cero. Los rótulos se inclinan según su orden: si cambia cuántos hay delante, `sem` lo compensa.
 
+## La intro de la serie (24-dic, idea del dueño)
+
+«Historias contadas por Nomad»: la tapa de un libro de papel que se abre y deja ver la historia (`intro.js`). Primero se probó una
+etiqueta pequeña sobre el gancho; al dueño no le gustó y prefirió una intro.
+
+- **Retrasa el gancho 0,87 segundos, no más.** El vídeo corre ya por detrás mientras la tapa se abre, y la voz entra con ella.
+  Siete de cada diez se van antes del segundo 3: cada décima cuenta.
+- **El título se lee entero en el primer fotograma.** Nada aparece letra a letra.
+- **El reel del Louvre no la lleva**: sirve para comparar cuántos pasan de los 3 segundos con ella y sin ella.
+- **No cambia los fotogramas del vídeo.** Se monta aparte:
+
+```bash
+BASE=debod B0=22 node render.js intro 0:9 f-intro-debod   # B0: el número del primer fotograma (0 en casi todos)
+INTRO=1 SALE=debod-intro.mp4 bash montar.sh debod
+```
+
 ## Un giro se hace como gira una persona
 
 El primero del Louvre era un barrido: 180 grados en menos de dos segundos con un encuadre de 34 grados. Pasaban nueve pantallas de pared vacía y sólo se veía un borrón («se ve bastante mal», 23-dic). Lo que vale:
