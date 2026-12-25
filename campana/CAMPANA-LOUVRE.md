@@ -59,6 +59,13 @@ templo no lo sube hoy: no le ve sentido con el Louvre en campaña.
 - **El reel del templo**, publicado el 24-dic a las 10:19 y sin anuncio: 4 me gusta y 1 comentario a las 36 horas. Las visualizaciones no se
   pueden leer desde una sesión.
 
+**El dueño contó después: 160 seguidores y 0 descargas nuevas.** A las 00:28 del 26-dic iban 35,84 € y 499 visitas:
+
+- 6 seguidores desde el principio: 5,97 € cada uno, 1 de cada 83 visitas. El tope era 1,50 €. **No se cumple ninguna de las dos condiciones.**
+- Desde que cambió la bio (156 seguidores, 9,81 € y 101 visitas): 4 seguidores en 398 visitas, 1 de cada 100. Antes era 1 de cada 50. Son números
+  pequeños: no dicen que la bio nueva sea peor, sólo que no lo ha arreglado.
+- Se le recomienda pararla. Sigue activa: la decisión es suya.
+
 ## Con qué se compara
 
 La de noviembre («Así funciona», 18,29 €): 180 visitas al perfil a 0,10 € y 12 seguidores a 1,52 €. Era 1 de cada
