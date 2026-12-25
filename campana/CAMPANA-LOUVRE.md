@@ -42,6 +42,23 @@ las seis caducadas y cambiar la bio. Se vuelve a contar a los 30 €.
 **Bio cambiada por el dueño el 24-dic, antes de las 09:38**, con 156 seguidores en su captura de las 09:35. Desde ahí se cuenta el efecto. El
 templo no lo sube hoy: no le ve sentido con el Louvre en campaña.
 
+## La segunda mirada (25-dic, 22:30, la pidió el dueño): ya pasa de los 30 €
+
+| | 24-dic, 09:19 | 25-dic, 22:30 |
+|---|---|---|
+| gastado | 9,81 € | 33,72 € |
+| visitas al perfil | 101 a 0,10 € | 465 a 0,07 € |
+| pasan de los 3 segundos | 30 % | 26 % (2.311 de 8.763) |
+| llegan al final | 57 de 2.110 | 192 de 8.719 |
+| seguidores que Meta le apunta | sin anotar | 4 |
+
+- Reels: 26,51 € y 356 visitas. Historias: 7,21 € y 109 visitas. Al mismo precio, 0,07 €.
+- **La condición de los 3 segundos ya no se cumple** (pedía 30 %). La de los seguidores depende del número que cuente el dueño: a 1,50 €
+  cada uno, con 33,72 € tendrían que ser 177 o más.
+- Quedan dos días, unos 30 € más.
+- **El reel del templo**, publicado el 24-dic a las 10:19 y sin anuncio: 4 me gusta y 1 comentario a las 36 horas. Las visualizaciones no se
+  pueden leer desde una sesión.
+
 ## Con qué se compara
 
 La de noviembre («Así funciona», 18,29 €): 180 visitas al perfil a 0,10 € y 12 seguidores a 1,52 €. Era 1 de cada
