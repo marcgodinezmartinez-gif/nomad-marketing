@@ -33,3 +33,23 @@ Los anuncios de antes casi no trajeron comentarios: el Louvre, 2 con 36 €. Aqu
 - La mirada la pide el dueño. No hay revisiones programadas.
 
 **Punto de partida, 26-dic:** 160 seguidores, 0 comentarios y 1 «me gusta» en el reel.
+
+## La primera mirada (26-dic, 19:48, la pidió el dueño)
+
+Aprobada y saliendo. Sólo 0,92 € gastados y 299 personas: orienta y no decide.
+
+| | Ronda, 0,92 € | Louvre, entera (36,30 €) |
+|---|---|---|
+| pasan de los 3 segundos | 47 % (169 de 357) | 26 % (2.541 de 9.842); el primer día, 29 % |
+| de ésos, llegan a los 15 | 43 % | 52 % |
+| ven el vídeo hasta el final | 6 % (dura 57 s) | 2 % (dura 38 s) |
+| «me gusta» | 61 | 90 |
+| comentarios | 1 | 2 |
+| compartidos | 2 | 5 |
+| seguidores que le apunta Meta | 1 | 4 |
+
+- **No es una comparación limpia.** Aquí Meta busca gente que reacciona y no hay historias; en el Louvre buscaba visitas al perfil.
+- Dos de cada tres personas a las que llega tienen 45 años o más.
+- Reels: 0,75 € y 128 de 250 pasan de 3 s. Feed: 0,17 € y 41 de 107; de ahí salió el comentario.
+- Instagram da 0 comentarios fuera del anuncio: parece que falta el fijado del dueño. Lo que escriben en el anuncio no se puede leer desde la sesión.
+- No se toca. El corte sigue siendo a los 20 €.
