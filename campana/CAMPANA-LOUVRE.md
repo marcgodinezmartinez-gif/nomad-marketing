@@ -78,3 +78,26 @@ No es dinero que vuelva en ventas (NOMAD#429).
 
 En la cuenta queda un borrador viejo, de octubre, de un cambio en otro anuncio (`120248772319240710`), con un error de
 Meta. No es de esta campaña y no se ha tocado.
+
+## 26-dic: por qué no se ven los vídeos
+
+El dueño: «eso no resuelve que no se vean mis vídeos». Medido en Meta, con lo que ya se había pagado:
+
+| Vídeo | Cómo empieza | Pasan de 3 s | De ésos, llegan a 15 s | «Me gusta» por cada 1.000 personas |
+|---|---|---|---|---|
+| Louvre | Una sorpresa sobre un sitio | 26 % | 52 % | 10 |
+| Demo de septiembre (dos campañas) | La app en un móvil | 26 y 37 % | 20 y 24 % | 1 y 6 |
+| Así funciona (al perfil) | El logo | 25 % | 20 % | 4 |
+| Roma, viaje gratis | Tres segundos de rótulo de marca | 13 % | 34 % | 0,3 |
+
+- **La campaña «Sagrada Familia» no enseñaba el reel de la Sagrada Família, sino el demo de septiembre** (creativo `1627515338775622`). El
+  mismo vídeo da 26 y 37 % según la campaña: diferencias de diez puntos en los 3 segundos no dicen qué vídeo es mejor.
+- **Contar una historia retiene; enseñar la app, no.** La mitad de quien pasa del arranque del Louvre llega a los 15 segundos.
+- **El rótulo de marca delante es lo que peor ha ido.** El templo se publicó con la portadilla de la serie, un segundo de marca antes del
+  gancho, y va a 4 «me gusta». Es una sospecha, no una prueba: no hay su retención.
+- El dato de la campaña de iPhone (86 % pasa de 3 s) no cuadra con lo demás y se deja fuera.
+- Los «me gusta» sin pagar bajan: de 35 y 27 en otoño a 4-9 en diciembre. El puente en la Cerdanya, con amigos, 18.
+
+**Propuesto:** el Panteón y el reloj, sin portadilla (`salida/panteon-sin-portadilla.mp4`, `salida/reloj-sin-portadilla.mp4`: son los mismos
+vídeos, comprobado con el sonido). Publicarlos con la cuenta personal del dueño como colaboradora. Quitar la portadilla de la serie es
+decisión suya: la pidió él el 24-dic.
