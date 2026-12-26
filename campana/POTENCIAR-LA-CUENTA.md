@@ -1,6 +1,6 @@
 # Cómo hacer crecer @app.nomad sin anuncios ni creadores
 
-Escrito el 26-dic-2026. El dueño: «eso no es una forma de cómo potenciar la cuenta». **Es una propuesta: nada está montado ni decidido.**
+Escrito el 26-dic-2026. El dueño: «eso no es una forma de cómo potenciar la cuenta». **El dueño dijo «dale» ese mismo día.** Lo primero es Ronda.
 
 ## Dónde está
 
@@ -22,7 +22,17 @@ Es «Cosas que no sabías de…», que el dueño eligió el 1-oct (#9) y no se l
 **Por qué ésta.** Cada pieza trae su público, y pide la siguiente. En los 79 vídeos que se midieron (`CARRUSELES.md`), los de escapadas y
 pueblos se enviaban 10 veces por cada 1.000 visitas, y los de curiosidades a secas, 2. Son 8 y 5 vídeos: es una pista, no una prueba.
 
-**Formato.** Carrusel de foto real y rotulador, el que gustó, y el mismo guion en vídeo corto para TikTok y Shorts. Cada dato, con dos fuentes.
+**Formato: «Una parada con Nomad».** Lo pidió el dueño al ver Ronda: «que aporte valor y sirva como una parada de una guía». Quien lo ve tiene
+que poder ir allí y hacerlo. Siempre los mismos cinco pasos:
+
+1. **Un gancho que se pueda comprobar en la foto.** «En esta foto hay dos puentes».
+2. **Dónde te pones**, con el nombre del sitio y la mejor hora.
+3. **Qué miras**, que casi nadie mira.
+4. **La historia de eso**, y no la del sitio entero.
+5. **La siguiente parada**, y «¿qué pueblo te cuento ahora?».
+
+Va en carrusel de foto real y rotulador, y en vídeo de un minuto con la voz de Kore (`piezas/a-mano-video/parada/`). Cada dato, con dos fuentes,
+y una de ellas de archivo o de universidad si la hay: con Ronda, lo que repite todo el mundo no era seguro.
 Las fotos, con su licencia y su crédito.
 
 ## La semana

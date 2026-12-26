@@ -133,36 +133,48 @@ BASES. Sorteo gratuito que organiza [TU NOMBRE], contacto: soporte@travelsnomad.
 
 #sorteo #reyesmagos #viajar #escapadas #regalosdereyes
 
-### Ronda («Cosas que no sabías de…», 1)
+### Ronda («Una parada con Nomad», 1)
 
-Montado el 26-dic: `node piezas/carruseles/ronda.js`. Ocho tarjetas, en `hechos/ronda/`. Es la primera de la serie de `campana/POTENCIAR-LA-CUENTA.md`.
+Rehecho el 26-dic. El dueño, al ver el primero: «que la info que cuenta aporte valor y sirva como una parada de una guía». Cada tarjeta es un paso:
+dónde ponerte, qué mirar, la historia, la celda y la siguiente parada. Diez tarjetas: `node piezas/carruseles/ronda.js`, en `hechos/ronda/`.
+El mismo guion en vídeo, de 57 segundos y con la voz de Kore: `../a-mano-video/parada/`.
 
-> Dentro del Puente Nuevo de Ronda hubo una cárcel. La celda está justo encima del arco, con una ventana al Tajo.
+> En el mirador de Aldehuela todo el mundo le hace la foto al Puente Nuevo de Ronda. Casi nadie mira a la derecha, debajo de las terrazas. Ahí sigue un trozo del puente anterior.
 >
-> Después fue un mesón. Hoy se visita: es el Centro de Interpretación del Puente Nuevo.
+> La parada, en orden:
+> 1. Mirador de Aldehuela, al acabar el puente, en el casco antiguo. Por la mañana le da el sol.
+> 2. La celda: esa ventana de encima del arco era una cárcel. Se entra por el lado del Parador.
+> 3. El Arco del Cristo, para verlo desde abajo. Es gratis, y mejor por la tarde.
 >
-> El puente de antes se cayó en 1741, a los seis años de abrirlo. Murieron unas 50 personas. Con éste tardaron 34 años.
+> El primer puente se hizo en ocho meses, en 1735, y se hundió. Unos papeles de la época dicen que a los pocos días. Otros, que seis años después. Con el de ahora tardaron más de 30.
 >
-> ¿De qué pueblo eres, o cuál te gusta? Escríbelo aquí abajo. Cada semana contamos uno.
->
-> Mándaselo a quien haya cruzado este puente sin saberlo.
+> ¿Qué pueblo te cuento ahora? Escríbelo aquí abajo.
 >
 > Nomad es una app de viajes con audioguía. Se descarga gratis y se paga por viaje, desde 2,99 €.
 >
-> #ronda #malaga #andalucia #pueblosconencanto #queverenronda
+> #ronda #malaga #andalucia #puentenuevo #queverenronda
 
-**Comentario fijado:** «¿Dormirías ahí una noche?»
+**Comentario fijado:** «¿Dormirías una noche en esa celda?»
 
 **Al publicar:** ubicación «Puente Nuevo, Ronda» y etiqueta a @turismoderonda, que es la cuenta que enlaza su web.
 
 | Dato | Fuente |
 |---|---|
-| Cárcel, en la sala de encima del arco central | [Wikipedia](https://en.wikipedia.org/wiki/Puente_Nuevo), [Andalucia.com](https://andalucia.com/ronda/puentenuevo.htm), [Sierra de las Nieves](https://sierradelasnieves.es/en/?p=6520), [Ronda Today](https://rondatoday.com/history-of-the-puente-nuevo), [Escapada Rural](https://www.escapadarural.com/blog/el-puente-nuevo-de-ronda/) |
-| Después, un mesón | Escapada Rural, [Waymarking](https://www.waymarking.com/waymarks/WM173YY_Puente_nuevo_Ronda_Mlaga_Espaa) y Andalucia.com, que dice «bar» |
-| El de antes: 1735, caído en 1741, unas 50 personas | Wikipedia, Ronda Today, Andalucia.com y [Xataka](https://www.xataka.com/magnet/historia-puente-nuevo-ronda-obra-ingenieria-disenada-miedo). Escapada Rural dice cinco años y «casi 50» |
-| 34 años de obras y 98 metros | Wikipedia (de 1759, 34 años) y Ronda Today. Andalucia.com y otras empiezan en 1751 |
-| El arquitecto no se cayó: murió en Málaga en 1802 | Ronda Today y Escapada Rural |
-| Se visita, y al pie se baja por el desfiladero | [Turismo de Ronda](https://www.turismoderonda.es/) y Sierra de las Nieves. **Sin precio ni horario**: el oficial no se pudo leer |
+| Queda un trozo del primer puente, a la derecha del arco de ahora, bajo las terrazas | [Siles, «El puente que antecedió al Puente Nuevo de Ronda»](https://iers.squarespace.com/s/Actas_IIICIHSR_19_Siles-Sanchez-2_pp_395-415.pdf), figura 5. Es el mismo trozo que se ve en la foto que usamos: se compararon de cerca |
+| Un solo arco, hecho en ocho meses, «el mayor… sino en Europa» | Gazeta de Madrid, 24-may-1735, copiada en Siles |
+| Unos 35 metros | De 31,7 a 39 según la fuente (Siles). Por eso, «unos» |
+| El arco central de ahora, 15 metros. Lo demás, macizo hasta el río | Siles y [Xataka](https://www.xataka.com/magnet/historia-puente-nuevo-ronda-obra-ingenieria-disenada-miedo) |
+| Hicieron el arco más pequeño por el que se cayó | [Cadiñanos, Boletín de Arte](https://revistas.uma.es/index.php/boletin-de-arte/article/download/3382/3100/10709): los arquitectos de después redujeron el arco y subieron los pilares desde el fondo |
+| «Cuentan que murieron unas 50 personas» | Lo dice un viajero de 1772 y se repite desde entonces. Una carta de 1780 dice «muchas vidas» |
+| La piedra es del fondo del Tajo | [Escapada Rural](https://www.escapadarural.com/blog/el-puente-nuevo-de-ronda/), [Ronda Today](https://rondatoday.com/puente-nuevo/) y Xataka |
+| 98 metros; de 1759 a 1793 | Ronda Today y Escapada Rural. Se abrió al paso en noviembre de 1787 ([Torres-Blanco y otros](https://riuma.uma.es/bitstreams/a6a69b9e-cfbc-499a-bbf8-71607b5eac48/download)) |
+| La cárcel, y que se entra por el lado del Parador | Ronda Today y [Andalucia.com](https://andalucia.com/ronda/puentenuevo.htm) |
+| Aldehuela por la mañana; Arco del Cristo, gratis y por la tarde | [Conversant Traveller](https://www.conversanttraveller.com/ronda-bridge-viewpoints-and-other-incredible-city-panoramas/) y dos guías más |
 
-**Lo que no se dice:** que allí se torturó o se tiró a presos en la guerra civil (se cuenta como rumor), ni la versión de que el arquitecto
-se quitó la vida. Tampoco que lo cuente la app: el tour de Ronda no se ha generado.
+**Lo que se corrigió.** La primera versión decía «se cayó en 1741, a los seis años». Sale en un libro de 1748 y lo repite casi todo el mundo, pero
+una carta de 1780, un plano de 1785 y un informe de 1787 dicen que se hundió nada más cerrarlo. No se sabe cuál es buena, así que en las
+tarjetas y en el vídeo no hay fecha de la caída, y el texto cuenta las dos.
+
+**Lo que no se dice:** que se tiró a presos por la ventana en la guerra civil (es un rumor), que el arquitecto se mató allí (murió en Málaga en
+1802), ni el precio de la entrada, que en la web oficial no se pudo leer. Tampoco que esta parada sea la de la app: se generó el paseo con el
+motor de la app para comparar, y da por hecho lo de los presos.
