@@ -74,3 +74,9 @@ personas, 208 «me gusta», 12 compartidos y 3 seguidores).
 - **Lo que se le había pedido estaba mal**: fijar su comentario y traer a amigos en el reel del perfil no lo ve nadie de quien llega por el anuncio.
 - Se llega a la copia por el aviso del móvil, o en el ordenador por el Administrador de anuncios: editar el anuncio, «…», más opciones, gestionar
   comentarios de Instagram ([ayuda de Meta](https://www.facebook.com/business/help/1129470964230971)).
+
+**Corregido a las 22:14, con la captura del dueño.** Sí estaba en la copia: ve dos comentarios de las 21:46, «Malaga» y «Ronda», de la misma persona, y el reel del
+perfil sigue en 0. Así que el de la guerra civil y otro que contó Meta han desaparecido del anuncio: los borró quien los escribió o están ocultos. No se
+sabe cuál de las dos.
+
+**Primeros pueblos: Málaga y Ronda, de una persona. Para el corte cuenta como 1 de 8.** Málaga es el primer candidato para la próxima parada.
