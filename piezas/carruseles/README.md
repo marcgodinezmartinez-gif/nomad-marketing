@@ -139,7 +139,12 @@ Rehecho el 26-dic. El dueño, al ver el primero: «que la info que cuenta aporte
 dónde ponerte, qué mirar, la historia, la celda y la siguiente parada. Diez tarjetas: `node piezas/carruseles/ronda.js`, en `hechos/ronda/`.
 El mismo guion en vídeo, de 57 segundos y con la voz de Kore: `../a-mano-video/parada/`.
 
-> En el mirador de Aldehuela todo el mundo le hace la foto al Puente Nuevo de Ronda. Casi nadie mira a la derecha, debajo de las terrazas. Ahí sigue un trozo del puente anterior.
+**Publicado en vídeo por el dueño el 26-dic a las 17:06** ([el reel](https://www.instagram.com/reel/DhavdPcKu16/)), con este texto. Pidió que la
+pregunta fuera lo primero, «para que la gente interaccione». El carrusel se guarda para enero.
+
+> ¿De qué pueblo eres? Escríbelo aquí abajo: el próximo que cuente sale de los comentarios.
+>
+> Hoy, Ronda. En el mirador de Aldehuela todo el mundo le hace la foto al Puente Nuevo. Casi nadie mira a la derecha, debajo de las terrazas. Ahí sigue un trozo del puente anterior.
 >
 > La parada, en orden:
 > 1. Mirador de Aldehuela, al acabar el puente, en el casco antiguo. Por la mañana le da el sol.
@@ -148,13 +153,13 @@ El mismo guion en vídeo, de 57 segundos y con la voz de Kore: `../a-mano-video/
 >
 > El primer puente se hizo en ocho meses, en 1735, y se hundió. Unos papeles de la época dicen que a los pocos días. Otros, que seis años después. Con el de ahora tardaron más de 30.
 >
-> ¿Qué pueblo te cuento ahora? Escríbelo aquí abajo.
+> Guárdalo para cuando vayas.
 >
 > Nomad es una app de viajes con audioguía. Se descarga gratis y se paga por viaje, desde 2,99 €.
 >
 > #ronda #malaga #andalucia #puentenuevo #queverenronda
 
-**Comentario fijado:** «¿Dormirías una noche en esa celda?»
+**Comentario fijado:** «Empiezo yo: soy de ____. ¿Y tú?», con el pueblo o el barrio del dueño.
 
 **Al publicar:** ubicación «Puente Nuevo, Ronda» y etiqueta a @turismoderonda, que es la cuenta que enlaza su web.
 
