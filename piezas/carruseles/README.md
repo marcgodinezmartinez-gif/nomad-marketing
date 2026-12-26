@@ -180,6 +180,8 @@ pregunta fuera lo primero, «para que la gente interaccione». El carrusel se gu
 una carta de 1780, un plano de 1785 y un informe de 1787 dicen que se hundió nada más cerrarlo. No se sabe cuál es buena, así que en las
 tarjetas y en el vídeo no hay fecha de la caída, y el texto cuenta las dos.
 
-**Lo que no se dice:** que se tiró a presos por la ventana en la guerra civil (es un rumor), que el arquitecto se mató allí (murió en Málaga en
+**Lo que no se dice:** que se tiró a presos por la ventana o desde el puente en la guerra civil. Mataron a mucha
+gente en Ronda, y a muchos los fusilaron en el cementerio; lo del barranco «carecía de todo fundamento» (Paul Preston, *El holocausto español*; lo citan
+con el estudio de Corbin de 1995 [aquí](https://creatureandcreator.ca/?p=5584)), que el arquitecto se mató allí (murió en Málaga en
 1802), ni el precio de la entrada, que en la web oficial no se pudo leer. Tampoco que esta parada sea la de la app: se generó el paseo con el
 motor de la app para comparar, y da por hecho lo de los presos.

@@ -53,3 +53,5 @@ Aprobada y saliendo. Sólo 0,92 € gastados y 299 personas: orienta y no decide
 - Reels: 0,75 € y 128 de 250 pasan de 3 s. Feed: 0,17 € y 41 de 107; de ahí salió el comentario.
 - Instagram da 0 comentarios fuera del anuncio: parece que falta el fijado del dueño. Lo que escriben en el anuncio no se puede leer desde la sesión.
 - No se toca. El corte sigue siendo a los 20 €.
+- **El primer comentario no es un pueblo**: dice que desde el puente lanzaron a más de 300 personas en la guerra civil. No cuenta para el corte. Se
+  propuso al dueño una respuesta corta, no esconderlo, y fijar ya el suyo para que sea lo primero que se lea. Si llegan insultos, se ocultan.
