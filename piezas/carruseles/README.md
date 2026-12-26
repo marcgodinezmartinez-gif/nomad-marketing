@@ -132,3 +132,37 @@ Tienes hasta el 5 de enero a las 20:00. El 6 decimos los tres nombres.
 BASES. Sorteo gratuito que organiza [TU NOMBRE], contacto: soporte@travelsnomad.com. Del 27 de diciembre de 2026 al 5 de enero de 2027 a las 20:00, hora peninsular. Para mayores de 18 años que vivan en España. Un comentario por persona. Sacamos tres al azar: el primero gana el viaje de hasta 30 días (6,99 €); el segundo, el de hasta 7 (4,99 €); el tercero, el de hasta 3 (2,99 €). Avisamos el 6 de enero por mensaje privado; si alguien no contesta en 5 días, pasa al siguiente. El ganador crea su viaje en la app antes del 30 de junio de 2027 y le devolvemos lo que pague por él. Sólo usamos tu nombre de usuario, para el sorteo, y lo borramos al terminar. Al participar liberas a Instagram de toda responsabilidad: no patrocina, avala ni administra este sorteo, ni está asociado a él.
 
 #sorteo #reyesmagos #viajar #escapadas #regalosdereyes
+
+### Ronda («Cosas que no sabías de…», 1)
+
+Montado el 26-dic: `node piezas/carruseles/ronda.js`. Ocho tarjetas, en `hechos/ronda/`. Es la primera de la serie de `campana/POTENCIAR-LA-CUENTA.md`.
+
+> Dentro del Puente Nuevo de Ronda hubo una cárcel. La celda está justo encima del arco, con una ventana al Tajo.
+>
+> Después fue un mesón. Hoy se visita: es el Centro de Interpretación del Puente Nuevo.
+>
+> El puente de antes se cayó en 1741, a los seis años de abrirlo. Murieron unas 50 personas. Con éste tardaron 34 años.
+>
+> ¿De qué pueblo eres, o cuál te gusta? Escríbelo aquí abajo. Cada semana contamos uno.
+>
+> Mándaselo a quien haya cruzado este puente sin saberlo.
+>
+> Nomad es una app de viajes con audioguía. Se descarga gratis y se paga por viaje, desde 2,99 €.
+>
+> #ronda #malaga #andalucia #pueblosconencanto #queverenronda
+
+**Comentario fijado:** «¿Dormirías ahí una noche?»
+
+**Al publicar:** ubicación «Puente Nuevo, Ronda» y etiqueta a @turismoderonda, que es la cuenta que enlaza su web.
+
+| Dato | Fuente |
+|---|---|
+| Cárcel, en la sala de encima del arco central | [Wikipedia](https://en.wikipedia.org/wiki/Puente_Nuevo), [Andalucia.com](https://andalucia.com/ronda/puentenuevo.htm), [Sierra de las Nieves](https://sierradelasnieves.es/en/?p=6520), [Ronda Today](https://rondatoday.com/history-of-the-puente-nuevo), [Escapada Rural](https://www.escapadarural.com/blog/el-puente-nuevo-de-ronda/) |
+| Después, un mesón | Escapada Rural, [Waymarking](https://www.waymarking.com/waymarks/WM173YY_Puente_nuevo_Ronda_Mlaga_Espaa) y Andalucia.com, que dice «bar» |
+| El de antes: 1735, caído en 1741, unas 50 personas | Wikipedia, Ronda Today, Andalucia.com y [Xataka](https://www.xataka.com/magnet/historia-puente-nuevo-ronda-obra-ingenieria-disenada-miedo). Escapada Rural dice cinco años y «casi 50» |
+| 34 años de obras y 98 metros | Wikipedia (de 1759, 34 años) y Ronda Today. Andalucia.com y otras empiezan en 1751 |
+| El arquitecto no se cayó: murió en Málaga en 1802 | Ronda Today y Escapada Rural |
+| Se visita, y al pie se baja por el desfiladero | [Turismo de Ronda](https://www.turismoderonda.es/) y Sierra de las Nieves. **Sin precio ni horario**: el oficial no se pudo leer |
+
+**Lo que no se dice:** que allí se torturó o se tiró a presos en la guerra civil (se cuenta como rumor), ni la versión de que el arquitecto
+se quitó la vida. Tampoco que lo cuente la app: el tour de Ronda no se ha generado.
