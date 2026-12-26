@@ -64,7 +64,8 @@ templo no lo sube hoy: no le ve sentido con el Louvre en campaña.
 - 6 seguidores desde el principio: 5,97 € cada uno, 1 de cada 83 visitas. El tope era 1,50 €. **No se cumple ninguna de las dos condiciones.**
 - Desde que cambió la bio (156 seguidores, 9,81 € y 101 visitas): 4 seguidores en 398 visitas, 1 de cada 100. Antes era 1 de cada 50. Son números
   pequeños: no dicen que la bio nueva sea peor, sólo que no lo ha arreglado.
-- Se le recomienda pararla. Sigue activa: la decisión es suya.
+- Se le recomendó pararla. **Parada el 26-dic de madrugada, con su sí («párala»)**, leído después en Meta: PAUSED. En total, 36,27 €, 505 visitas al
+  perfil, 6 seguidores y 0 descargas. No se vuelve a encender sin que lo pida.
 
 ## Con qué se compara
 
