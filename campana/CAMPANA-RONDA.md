@@ -55,3 +55,10 @@ Aprobada y saliendo. Sólo 0,92 € gastados y 299 personas: orienta y no decide
 - No se toca. El corte sigue siendo a los 20 €.
 - **El primer comentario no es un pueblo**: dice que desde el puente lanzaron a más de 300 personas en la guerra civil. No cuenta para el corte. Se
   propuso al dueño una respuesta corta, no esconderlo, y fijar ya el suyo para que sea lo primero que se lea. Si llegan insultos, se ocultan.
+
+## La segunda mirada (26-dic, 21:08, la pidió el dueño)
+
+1,83 € y 664 personas. Pasan de los 3 segundos 374 de 725 (52 %), de ésos llegan a los 15 s el 46 %, y al final 41 de 593 (7 %). 132 «me gusta», **9
+compartidos, 3 seguidores** según Meta y 2 comentarios: uno es el de la guerra civil y el otro no se puede leer desde la sesión. El Louvre, con 36,30 €, 5
+compartidos y 4 seguidores. A partir de 45 años pasan de los 3 s 294 de 453 (65 %); por debajo, 118 de 272 (43 %). El fijado del dueño sigue sin
+verse. No se toca.
