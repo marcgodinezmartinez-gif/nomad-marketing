@@ -279,6 +279,10 @@ código del viaje demo: `banco/metraje/README.md` dice dónde están y qué tapa
   Fuentes: [Engadget](https://www.engadget.com/meta-will-make-advertisers-cover-apples-30-percent-fee-on-boosted-facebook-and-instagram-posts-160823453.html)
   y [9to5Mac](https://9to5mac.com/2024/02/15/meta-app-store-in-app-boosts-apple-response/).
   **Antes de pagar se mira la pantalla de pago**: si aparece «Comisión de Apple», se cancela.
+- **Un anuncio hecho con un reel ya publicado corre sobre una COPIA, y sus comentarios se quedan en ella** (26-dic, campaña de Ronda). En el creativo
+  son dos números: `source_instagram_media_id`, el reel, y `effective_instagram_media_id`, la copia. El comentario que el dueño fija en el reel
+  del perfil no lo ve quien llega por el anuncio, y los del anuncio no salen en el perfil. Los contadores del reel que da la API tampoco los suman.
+  Si una campaña busca comentarios, el primero se escribe en la copia, entrando por el aviso o por el Administrador de anuncios.
 
 ## Al trabajar
 

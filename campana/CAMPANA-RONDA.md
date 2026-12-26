@@ -62,3 +62,15 @@ Aprobada y saliendo. Sólo 0,92 € gastados y 299 personas: orienta y no decide
 compartidos, 3 seguidores** según Meta y 2 comentarios: uno es el de la guerra civil y el otro no se puede leer desde la sesión. El Louvre, con 36,30 €, 5
 compartidos y 4 seguidores. A partir de 45 años pasan de los 3 s 294 de 453 (65 %); por debajo, 118 de 272 (43 %). El fijado del dueño sigue sin
 verse. No se toca.
+
+## Los comentarios del anuncio no están en el reel del perfil (26-dic, 22:13)
+
+El dueño: «han desaparecido los mensajes». La campaña sigue igual: activa, sin cambios en el historial y con 3 comentarios contados por Meta (2,92 €, 1.056
+personas, 208 «me gusta», 12 compartidos y 3 seguidores).
+
+- **El anuncio corre sobre una copia del reel**, con otro número: `18003252843071506`, y no `18134424443298729`. Los comentarios de quien llega por el
+  anuncio se quedan en la copia. En el reel del perfil Instagram cuenta 0.
+- Lo más probable: a las 20:01 el dueño entró desde el aviso, que abre la copia, y después desde el perfil. No está comprobado en su móvil.
+- **Lo que se le había pedido estaba mal**: fijar su comentario y traer a amigos en el reel del perfil no lo ve nadie de quien llega por el anuncio.
+- Se llega a la copia por el aviso del móvil, o en el ordenador por el Administrador de anuncios: editar el anuncio, «…», más opciones, gestionar
+  comentarios de Instagram ([ayuda de Meta](https://www.facebook.com/business/help/1129470964230971)).
