@@ -56,6 +56,9 @@ Se para al llenar las 20 plazas, o con 15 € gastados y menos de 3 personas con
 **Encendida el 27-dic a las 23:15**, con el sí del dueño («activalo ahora mismo»). Leído después en Meta: la campaña en ACTIVE, y el conjunto y el anuncio en revisión (`IN_PROCESS`). Se le propuso empezar el 29,
 porque el 28 es el día de los Inocentes; prefirió ya.
 
+**Meta rechazó el anuncio a las 23:16**, cuatro minutos después de recibirlo (`DISAPPROVED`, actor «Meta»). El motivo no lo da la API: sólo lo ve el dueño en el Administrador. No ha gastado nada.
+Se pide la revisión de ese anuncio; no se crea otro igual hasta saber por qué.
+
 | | número | |
 |---|---|---|
 | campaña | `120249790607580710` | «Instagram · comentarios · Regalamos 20 itinerarios», 35 € en total |
