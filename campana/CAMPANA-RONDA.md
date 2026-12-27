@@ -116,3 +116,10 @@ El dueño preguntó por más zonas. El vídeo de Ronda no sale de la suya: 3.205
   La explicación, las tenazas con las que se subían los sillares, sólo se ha visto en webs de viajes: **hay que confirmarla antes del guion.**
 - Lo segundo que mirar: 36 arcos son apuntados, rehechos en el siglo XV ([Wikipedia](https://es.wikipedia.org/wiki/Acueducto_de_Segovia)). La fecha de la destrucción, también por confirmar.
 - Si sale antes que Osuna, el texto lo dice, porque el de Ronda prometió que el próximo saldría de los comentarios.
+
+## 27-dic, a las 15:00
+
+10,26 €, 3.708 personas, 4.202 impresiones y 2.440 vistas de 3 segundos (58 %). 732 «me gusta», 43 compartidos, 7 guardados, 4 comentarios y 6 seguidores según Meta. **Todo el gasto, en Andalucía**, que es lo que
+dice el dueño: «ahora mismo únicamente estamos ganando público de Sevilla y bueno, de Ronda y alrededores».
+
+La siguiente zona ya está decidida: cerca de Barcelona, y sin parar ésta. Va en `CAMPANA-BESALU.md`. Segovia se guarda.
