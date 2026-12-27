@@ -50,7 +50,7 @@ class Paris:
             m = bpy.data.meshes.new('f'); m.from_pydata([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [], [(0, 1, 2, 3)]); m.materials.append(mat(color, grano=.05)); bpy.context.collection.objects.link(bpy.data.objects.new('f', m))
         franja(6.1, 7.2, 'crema'); franja(9, 60, '#7DBBA6'); 
         for k in range(-7, 8): franja(-8, 6.1, '#DCC9A4', k*1.15-.012, k*1.15+.012)
-        for y in (-2.6, -1.2, .4, 2.2, 4.1): franja(y-.012, y+.012, '#DCC9A4')
+        for y in (-2.6, -1.2, .4, 2.2, 4.1): franja(y-.012, y+.012, '#DCC9A4', z=.0055)
         s.torre = torre(17.0); s.torre.location = (1.55, 40, 0)
         r = random.Random(5)
         for i in range(34): w = r.uniform(1.6, 3.0); x = -26+i*1.62; h = r.uniform(1.8, 3.3); losa([(x-w/2, 0), (x+w/2, 0), (x+w/2, h), (x+w/2-.28, h+.62), (x-w/2+.28, h+.62), (x-w/2, h)], ['#CFE3D6', '#BBD8CC', '#DDE6D3'][i % 3], .1, 'crema', y=56+(i % 3)*.4)
@@ -65,26 +65,27 @@ class Paris:
         s.d = Adulto(piel='pielD', abrigo='coral', pantalon='noche', bota='tinta', pelo='ladrillo', peinado='melena', alto=1.66, sombra='#B94F39', mira=-1)
         s.e = Adulto(piel='pielC', abrigo='noche', pantalon='kraft', bota='tinta', pelo='tinta', peinado='corto', gorra='mostaza', mochila='teja', alto=1.76, largo=.74, sombra='#052523', recto=True)
         area((-7, -6, 8), (0, 1, 1), 900, 2.4, (1, .93, .82)); area((6, -7, 3), (0, 0, 1), 130, 4, (.86, .96, 1)); l = area((-22, 8, 26), (4, 40, 6), 9000, 6, (1, .93, .82)); camara_plana(35, 5.0, .12, 1.30, .115)
+    PARA = .55
     def pose(s, t):
-        u = suave(min(1, t/.95)); x = -1.75+1.25*u                                 # entra andando y se para
-        if t < .95: s.a.anda(u*1.0, 1-.5*u, carga=True)
-        else: v = suave((t-.95)/.5); s.a.pose(((-5, -3), (6, -4)), ((-4, 8), (-24+8*v, 4)), 0, 19*v)
-        s.a.r.location = (x, 0, 0); s.m.sigue(mano(s.a), .10, 1-suave((t-.80)/.35), x-.34)
-        w = suave((t-1.35)/.4); s.b.pose(((-2, 0), (3, -2)), ((44+20*w, 62+22*w), (36+18*w, 74+20*w)), -2, 9); s.b.r.location = (1.18, 3.0, 0); q = mano(s.b); s.camara.location = (q.x-.03, q.y-.05, q.z+.075)
-        s.d.pose(((-4, 0), (5, -3)), ((8, 14), (16+30*suave((t-2.0)/.4), 30+50*suave((t-2.0)/.4))), 0, 8); s.d.r.location = (1.72, 3.5, 0)
-        s.e.anda(t*.55); s.e.r.location = (-1.05+.60*t, 4.7, 0)
+        T, xf, V = s.PARA, -.44, .95                                              # entra andando, da el último paso y mira arriba
+        if t < T: s.a.anda(1-(T-t)*V, True); x = xf-.78*(math.sin(PASO)-math.sin(math.radians(3)))*s.a.e-(T-t)*V*s.a.zancada
+        else: v = suave((t-T-.40)/.45); d = s.a.para((t-T)/.45, True, cabeza=19*v, brazo=(-4, 8)); x = xf-.78*(math.sin(PASO)-math.sin(math.radians(3)))*s.a.e+d
+        s.a.r.location = (x, 0, 0); s.m.sigue(mano(s.a), .10, 1-suave((t-T-.02)/.42), xf-.34)
+        w = suave((t-1.05)/.4); s.b.pose(((-2, 0), (3, -2)), ((64-20*w, 84-22*w), (54-18*w, 94-20*w)), -2, 9-9*w); s.b.r.location = (1.18, 3.0, 0); q = mano(s.b); s.camara.location = (q.x-.03, q.y-.05, q.z+.075)
+        w = suave((t-1.65)/.4); s.d.pose(((-4, 0), (5, -3)), ((8, 14), (12+34*w, 24+64*w)), 0, 6+8*w); s.d.r.location = (1.72, 3.5, 0)
+        s.e.anda(t*.82+.1); s.e.r.location = (-1.0+.82*t*s.e.zancada, 4.7, 0)
 class Movil:
     """2,9-9 s. La mano con el móvil, y la torre detrás desenfocada."""
-    def __init__(s, pantalla='plan-54.png'):
+    def __init__(s, pantalla='crear-paris.png', parte=None):
         p = Paris(); s.p = p
         for o in (p.a.r, p.m.r): o.location.x = -30
-        bpy.context.view_layer.update(); g = s.g = vacio('movil', loc=(.12, -3.9, 1.36)); w, h = .0715*4.6, .1500*4.6; losa(rect(w+.028, h+.028, .062, 0, 0, 10), 'tinta', .034, 'plomo', padre=g, bisel=.003)
+        bpy.context.view_layer.update(); g = s.g = vacio('movil', loc=(.12, -3.9, 1.36)); w, h = .0715*4.6, .1500*4.6; s.wh = (w, h); s.dedo = []; losa(rect(w+.028, h+.028, .062, 0, 0, 10), 'tinta', .034, 'plomo', padre=g, bisel=.003)
         pts = rect(w, h, .050, 0, 0, 12); o = losa(pts, 'papel', .002, padre=g, y=-.0185, bisel=0); m = bpy.data.materials.new('app'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(f'{AQ}/baja/{pantalla}'); t.extension = 'EXTEND'; uvn = nt.nodes.new('ShaderNodeUVMap'); nt.links.new(uvn.outputs[0], t.inputs[0]); nt.links.new(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1; b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = .5; b.inputs['Specular IOR Level'].default_value = 0; o.data.materials[0] = m; uv = o.data.uv_layers.new(name='uv')
         for l in o.data.loops: v = o.data.vertices[l.vertex_index].co; uv.data[l.index].uv = (v.x/w+.5, v.z/h+.5)
         # la mano izquierda: la palma detrás, cuatro dedos que asoman por la derecha y el pulgar por la izquierda
         pz([(-.17, -.10), (-.205, -.24), (-.190, -.38), (-.125, -.50), (-.110, -.66, 1), (.115, -.66, 1), (.125, -.50), (.185, -.36), (.20, -.16), (.05, -.05)], 'pielA', .034, g, .03)
         for i, z in enumerate((-.030, -.098, -.164, -.224)): pz([(.10, z+.029), (.170, z+.033), (.196+.010*(1.5-abs(i-1.2)), z+.004), (.170, z-.028), (.10, z-.029)], 'pielA', .004, g, .026)
-        pz([(-.200, -.385), (-.168, -.365), (-.152, -.315), (-.128, -.262), (-.092, -.212), (-.088, -.178), (-.114, -.162), (-.148, -.186), (-.186, -.236), (-.216, -.300)], 'pielA', -.034, g, .024); pz([(-.094, -.186), (-.104, -.206), (-.122, -.196), (-.120, -.174), (-.106, -.168)], '#F8DEC2', -.0475, g, .003)
+        s.dedo += [pz([(-.200, -.385), (-.168, -.365), (-.152, -.315), (-.128, -.262), (-.092, -.212), (-.088, -.178), (-.114, -.162), (-.148, -.186), (-.186, -.236), (-.216, -.300)], 'pielA', -.034, g, .024), pz([(-.094, -.186), (-.104, -.206), (-.122, -.196), (-.120, -.174), (-.106, -.168)], '#F8DEC2', -.0475, g, .003)]
         pz([(-.155, -.545), (.155, -.545), (.215, -.86, 1), (-.225, -.86, 1)], 'mostaza', .012, g, .04); pz([(-.165, -.535), (.165, -.535), (.168, -.590), (-.168, -.590)], '#D9962A', -.012, g, .012)
         area((-.9, -5.4, 2.4), (.1, -3.9, 1.3), 9, .8, (1, .95, .88)); c = bpy.context.scene.camera; c.data.dof.use_dof = True; c.data.dof.focus_distance = 1.1; c.data.dof.aperture_fstop = 1.0
     def pose(s, t): s.p.pose(t); s.p.a.r.location.x = -30; s.p.m.r.location.x = -30; s.g.rotation_euler = (0, math.radians(-3), math.radians(4))
@@ -118,20 +119,42 @@ class Calle:
             for z, h in ((.55, .7), (1.62, 1.05)): L(rect(.32, h, .02, 1.22+sx*.24, z), '#0F4F49', -.07, .02, 'menta')
             L(disco(.03, 14, cx=1.22+sx*.07, cz=1.08), 'oro', -.10, .03, 'oro')
         L(rect(1.7, 1.75, 0, 3.4, 1.65), 'papel', .02, .06); L(rect(1.45, 1.5, 0, 3.4, 1.65), 'noche', -.02, .03)
-        # mesa y silla del café, con un cliente
         losa(rect(.56, .035, 0, -2.35, .74), 'papel', .5, y=1.55); losa(rect(.035, .72, 0, -2.35, .37), 'noche', .03, y=1.55); losa(rect(.34, .03, 0, -2.35, .015), 'noche', .3, y=1.55); losa(rect(.055, .07, .008, -2.27, .79), 'coral', .05, y=1.4)
+        # la librería, por donde empieza a andar
+        L(rect(2.7, 2.95, 0, -5.55, 1.60), 'coral', .02, .08); L(rect(1.55, 1.75, 0, -5.95, 1.50), 'crema', -.03, .03, 'noche'); L(rect(.72, 2.05, .02, -4.72, 1.10), 'noche', -.03, .03, 'noche'); L(rect(.50, 1.05, .02, -4.72, 1.48), 'mostaza', -.05, .02); L(rect(2.76, .10, 0, -5.55, 2.78), 'noche', -.10, .30); r = random.Random(3)
+        for z in (.70, 1.24, 1.78):
+            L(rect(1.5, .035, 0, -5.95, z), 'noche', -.06, .06); x = -6.62
+            while x < -5.30: w = r.uniform(.045, .085); h = r.uniform(.24, .40); L(rect(w, h, .004, x+w/2, z+.02+h/2), r.choice(['verde', 'teja', 'mostaza', 'menta', 'papel', 'noche']), -.07, .03); x += w+(.012 if r.random() < .86 else .16)
+        for x in (-6.45,): ventana(x, 4.35); balcon(x, 4.25)
+        farola(-3.62, 1.15, 3.3)
+        for x in (.30, 2.16): losa([(x-.15, .34), (x+.15, .34), (x+.11, 0), (x-.11, 0)], 'teja', .22, y=2.2); [losa(curva([(x, .34), (x+d*.5-.035, .62), (x+d, .86+.2*(1-abs(d)*4)), (x+d*.5+.035, .60)], 5), ['verde', '#2C8A7B', '#1B5F57'][i % 3], .012, y=2.16+.02*i) for i, d in enumerate((-.20, -.11, 0, .12, .21))]
         # la marca, colgada de hilos como las nubes
-        s.l = l = vacio('marca', loc=(.12, .85, 3.58)); losa(disco(.60, 64), 'noche', .06, padre=l)
-        for f in marca(.72): losa(f, 'menta', .035, 'papel', padre=l, y=-.055, bisel=.003)
-        for sx in (-.38, .38): losa(rect(.010, 6, 0, sx, 3.45), 'plomo', .01, 'plomo', padre=l, y=.03, bisel=0)
+        s.l = l = vacio('marca', loc=(.12, .85, 3.75)); losa(disco(.42, 64), 'noche', .05, padre=l)
+        for f in marca(.50): losa(f, 'menta', .03, 'papel', padre=l, y=-.045, bisel=.003)
+        for sx in (-.27, .27): losa(rect(.010, 6, 0, sx, 3.3), 'plomo', .01, 'plomo', padre=l, y=.03, bisel=0)
+        # lo que comenta ella, y la carta que le llega
+        s.boca = g = vacio('boca'); losa(curva([(.20, .10), (.62, .085), (.735, .17), (.735, .29), (.62, .375), (.20, .37), (.075, .29), (.07, .18)], 8), 'papel', .012, 'crema', padre=g, y=0, bisel=.002); losa([(.12, .16), (.23, .105), (-.015, .02)], 'papel', .012, 'crema', padre=g, y=.0005, bisel=0); letras('¡A París!', .185, 'tinta', F_SERIF, g, (.405, -.012, .222), .006)
+        s.carta = g = vacio('carta'); losa(rect(.50, .33, .012), 'papel', .012, 'crema', padre=g, bisel=.002); losa([(-.247, .160), (.247, .160), (.02, -.035), (-.02, -.035)], '#EFE4CF', .008, 'papel', padre=g, y=-.011, bisel=.002); losa(disco(.066, 40), 'noche', .008, padre=g, y=-.023, bisel=.002)
+        for f in marca(.082): losa(f, 'menta', .005, 'menta', padre=g, y=-.031, bisel=0)
+        for q in g.children: 
+            if q.name.startswith('losa') and False: pass
+        for sx in (-.17, .17): losa(rect(.006, 5, 0, sx, 2.65), 'plomo', .006, 'plomo', padre=g, y=.01, bisel=0)
         s.a = prota(); s.m = Maleta()
         s.b = Adulto(piel='pielB', abrigo='verde', pantalon='tinta', bota='teja', pelo='gris', peinado='corto', barba='gris', alto=1.80, largo=.72, sombra='#0B5750', recto=True, mira=-1)
         s.d = Adulto(piel='pielD', abrigo='coral', pantalon='noche', bota='tinta', pelo='ladrillo', peinado='melena', alto=1.66, sombra='#B94F39')
         area((-5, -6, 7), (0, 1, 1), 700, 1.8, (1, .93, .82)); area((6, -7, 3), (0, 0, 1), 120, 4, (.86, .96, 1)); s.cam = camara_plana(35, 5.0, .12, 1.30, .115)
+    INI, PARA, COMENTA, CARTA = 6.3, 9.0, 10.05, 11.0
     def pose(s, t):
-        u = t-9; x = -.9+.42*u; s.a.anda(.78*u+.02, carga=True, movil=False); s.a.r.location = (x+.55, 0, 0); s.m.sigue(mano(s.a), .10, 1, x+.2); s.cam.location.x = .12+.30*u
-        s.b.anda(.62*u+.3); s.b.r.location = (2.35-.36*u, 1.35, 0); s.d.pose(((-3, 0), (3, -2)), ((4, 12), (-2, 14)), 0, 6); s.d.r.location = (-.78, 2.0, 0)
-        s.l.location.x = .12+.30*u; s.l.rotation_euler.y = math.radians(1.2*math.sin(1.7*u))
+        T, xf, V = s.PARA, -.10, .93; hu = .78*(math.sin(PASO)-math.sin(math.radians(3)))*s.a.e; c = t-s.COMENTA; k = t-s.CARTA
+        if t < T: s.a.anda(8-(T-t)*V, True); x = xf-hu-(T-t)*V*s.a.zancada
+        else:                                                                     # se para, lo dice con la mano y mira bajar la carta
+            m = suave(c/.30)*(1-suave((c-.80)/.35)); w = suave((k+.05)/.22)*(1-suave((k-.18)/.40)); r = suave((k-.42)/.35); d = s.a.para((t-T)/.45, True, brazo=(-4+44*m+22*r, 8+70*m+48*r), cabeza=20*w-5*r); x = xf-hu+d
+        s.a.r.location = (x, 0, 0); s.m.sigue(mano(s.a), .10, 1-suave((t-T-.02)/.42), xf-.34); s.cam.location.x = .12+x-xf
+        s.b.anda(.88*(t-6.3)+.3); s.b.r.location = (.62-.88*(t-6.3)*s.b.zancada, 1.35, 0)
+        w = suave((t-12.0)/.35); s.d.pose(((-3, 0), (3, -2)), ((4, 12), (-2+40*w, 14+66*w)), 0, 6+5*w); s.d.r.location = (-1.22, 2.0, 0)
+        s.l.location.x = s.cam.location.x; s.l.rotation_euler.y = math.radians(2.4*math.sin(2*math.pi*.62*(t-T))*(1 if t < T else math.exp(-(t-T)*2.2)))
+        e = rebota(c/.34, 2.2) if c > 0 else .001; f = .001 if c <= 0 else e; s.boca.scale = (f, 1, f); s.boca.location = (x+.155, -.08, 1.545); s.boca.rotation_euler.y = math.radians(-3+(1-min(1, max(0, c)/.34))*14)
+        h = 1.17+3.0*(1-min(1, max(0, k)/.46))**2 if k > 0 else 6.; b = max(0, k-.46); s.carta.location = (x+.66, -.05, h-.035*math.exp(-b*6)*math.sin(b*20)); s.carta.rotation_euler.y = math.radians(4+9*math.exp(-max(0, k)*2.6)*math.cos(k*9))
 if __name__ == '__main__':
     n, t, sal = sys.argv[1:4]; H = int((sys.argv[4:] or [960])[0]); e = dict(paris=Paris, movil=Movil, calle=Calle)[n](); sc = bpy.context.scene; r = sc.render; r.resolution_y = H; r.resolution_x = H*9//16; sc.cycles.samples = int((sys.argv[5:] or [10])[0]); sc.cycles.denoising_prefilter = 'ACCURATE' if H > 1000 else 'FAST'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 97
     for q in t.split(','): e.pose(float(q)); r.filepath = os.path.abspath(sal.replace('%', q)); bpy.ops.render.render(write_still=True)

@@ -1,0 +1,57 @@
+# «Regalamos 20 itinerarios» (seguidores y destinos)
+
+Encargo del dueño, 27-dic-2026. **Nada creado en Meta todavía**: el anuncio sale del reel publicado, y publicarlo es suyo. Issue #26.
+
+La idea, con sus palabras: «abrirla y que la gente pues eso nos siga, comente el destino al que va, entonces por privado contactaremos con ellos».
+
+## La publicación
+
+Vídeo: `marketing/video-02/` (14 s, voz de Kore, música hecha por código). Con la etiqueta de contenido hecho con IA de Instagram.
+
+```
+Regalamos 20 itinerarios de viaje.
+
+Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Gratis para los 20 primeros.
+
+1. Sigue a @app.nomad.
+2. Comenta adónde vas.
+3. Te escribimos por privado y te lo activamos.
+
+Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad.
+```
+
+- «Bases en el enlace del perfil» se añade **cuando la página exista**: está escrita en NOMAD, `web/bases.html`, y le falta el nombre del responsable.
+- Comentario fijado: «Dime la ciudad y cuántos días. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
+
+El primer mensaje privado:
+
+```
+Hola. Tienes una de las 20 plazas. ¿Qué días vas?
+
+1. Descarga Nomad: travelsnomad.com/app
+2. Crea tu viaje y, cuando te enseñe el precio, toca «Seguir a mano». No pagues.
+3. Mándame el código del viaje y te lo activo.
+```
+
+La activación (NOMAD#479) está leída en el código y **sin probar**. Hay que probarla con una cuenta de prueba antes de contestar a la primera persona.
+
+## El anuncio
+
+| | |
+|---|---|
+| Objetivo | Interacción con la publicación, como Ronda. **Sin el botón «Enviar mensaje»**: el vídeo pide un comentario, y dos cosas que hacer son menos que una. Cambia lo que decía el primer encargo (Instagram Direct); lo decide el dueño |
+| A quién | España, 18+, público amplio, sólo Instagram y sin historias, donde no se comenta a la vista |
+| Dinero | 5 € al día, 7 días, 35 € como máximo. Empieza el 3-ene como muy tarde para acabar el 10 |
+
+Se para al llenar las 20 plazas, o con 15 € gastados y menos de 3 personas con un viaje real.
+
+## Las tres campañas a la vez: lo que se le propuso (27-dic)
+
+Ronda, a las 17:20: 11,27 € de 40, 4.165 personas, 47 compartidos, 4 comentarios y 6 seguidores según Meta. Al dueño le salían 9 seguidores más con 8,66 €. El Louvre, 4 con 36,30 €.
+
+1. **Ronda no se para.** Es la que mejor va, le quedan 28,73 € y acaba sola el 30-dic. A los 20 € se mira, como estaba escrito.
+2. **La de los 20 itinerarios entra primero**, porque tiene fecha de cierre.
+3. **Montserrat entra cuando acabe Ronda**, con lo mismo: 40 € como máximo en cuatro días. Así nunca hay más de dos encendidas.
+4. **Montserrat no se publica el 28-dic.** Es el día de los Inocentes, y «Montserrat es un montón de piedras de río» suena a broma.
+
+Con 5 € al día cada una, tres a la vez aprenden todas despacio y no se sabe a cuál se debe cada seguidor.

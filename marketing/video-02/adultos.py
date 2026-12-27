@@ -18,9 +18,10 @@ def pz(P, color, y=0, padre=None, g=.012, canto='papel', liso=True): return losa
 def manga(l, a, b): return curva([(-a/2, .03), (0, .055), (a/2, .03), (b/2, -l), (0, -l-.02), (-b/2, -l)])
 def gira(o, g): o.rotation_euler.y = -math.radians(g)          # grados hacia delante
 
+PASO = math.radians(22)
 class Adulto:
     def __init__(s, piel='pielA', abrigo='mostaza', pantalon='noche', bota='coral', pelo='tinta', peinado='mono', bufanda=None, gafas=False, barba=None, gorra=None, largo=.60, mochila=None, alto=1.70, mira=1, sombra='#D9962A', recto=False):
-        e = alto/1.70; s.r = vacio('adulto'); s.r.scale = (e*mira, e, e); c = s.c = vacio('cuerpo', s.r); s.pi = []; s.br = []
+        e = s.e = alto/1.70; s.zancada = 4*.78*math.sin(PASO)*e; s.r = vacio('adulto'); s.r.scale = (e*mira, e, e); c = s.c = vacio('cuerpo', s.r); s.pi = []; s.br = []
         for y in (.055, .012):                                                        # la pierna de detrás y la de delante
             h = vacio('cadera', c, (-.01, y, .88)); pz([(-.085, .06), (.075, .06), (.062, -.40), (-.058, -.40)], pantalon, 0, h); k = vacio('rodilla', h, (0, -.004, -.40)); pz([(-.058, .03), (.062, .03), (.050, -.38), (-.046, -.38)], pantalon, 0, k)
             t = vacio('tobillo', k, (0, -.003, -.38)); pz([(-.05, .07, 1), (.054, .07, 1), (.066, -.01), (.13, -.035), (.185, -.065), (.188, -.10, 1), (-.062, -.10, 1), (-.058, -.02)], bota, 0, t, .014); s.pi.append((h, k, t))
@@ -62,11 +63,16 @@ class Adulto:
         if x is not None: s.r.location.x = x
         if y is not None: s.r.location.y = y
         return s
-    def anda(s, f, amp=1., carga=False, movil=False):
-        """Un paso: f de 0 a 1 es la zancada entera (dos pasos)."""
+    def anda(s, f, carga=False):
+        """Un paso: f de 0 a 1 es la zancada entera (dos pasos). El pie de apoyo no resbala si el cuerpo avanza f*s.zancada."""
         def pierna(u):
-            u %= 1; a = 25*math.cos(2*math.pi*u); b = -(8+48*max(0, math.sin(2*math.pi*(u-.52)))**1.3) if u > .52 else -6*math.sin(math.pi*u/.52); return a*amp, b*amp
-        q = math.cos(2*math.pi*f); return s.pose((pierna(f+.5), pierna(f)), ((22*q*amp, 16) if not movil else (38, 74), (-22*q*amp, 18) if not carga else (-30, 4)), tronco=-2.5, cabeza=2 if not movil else -9)
+            u %= 1
+            if u < .5: return math.degrees(math.asin(math.sin(PASO)*(1-4*u))), -4*math.sin(2*math.pi*u)
+            v = 2*u-1; return math.degrees(PASO)*(2*suave(v)-1), -58*math.sin(math.pi*v**.85)**1.1
+        q = math.cos(2*math.pi*f); return s.pose((pierna(f+.5), pierna(f)), ((20*q, 16), (-20*q, 18) if not carga else (-30, 4)), tronco=-2.5, cabeza=2)
+    def para(s, u, carga=False, brazo=(-4, 8), otro=(-4, 8), cabeza=0):
+        """Del último paso (f entero) a quedarse de pie. Devuelve lo que avanza el cuerpo."""
+        v = 1-(1-corta(u))**2; g = math.degrees(PASO); m = lambda a, b: a+(b-a)*v; s.pose(((m(-g, -4), -42*math.sin(math.pi*corta(u))), (m(g, 3), -2*v)), ((m(20, brazo[0]), m(16, brazo[1])), (m(-30 if carga else -20, otro[0]), m(4 if carga else 18, otro[1]))), m(-2.5, 0), m(2, cabeza)); return .78*(math.sin(PASO)-math.sin(math.radians(m(g, 3))))*s.e
 def mano(p, i=1): bpy.context.view_layer.update(); return p.br[i][2].matrix_world @ Vector((.004, 0, -.055))
 
 class Maleta:

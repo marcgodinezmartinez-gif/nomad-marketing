@@ -1,9 +1,169 @@
-{"fin": 15.0,
- "voz": [{"id": "a", "texto": "Regalamos veinte itinerarios de viaje."}, {"id": "b", "texto": "Tú dices adónde vas. Nómad te lo organiza, día a día."}, {"id": "c", "texto": "Gratis para los veinte primeros. Dinos adónde vas."}],
+{
+ "fin": 14.0,
+ "cortes": [
+  2.5,
+  6.5
+ ],
+ "pantalla": [
+  3.12,
+  3.42,
+  4.12,
+  4.32,
+  5.52
+ ],
+ "voz": [
+  {
+   "id": "a1",
+   "ini": 0.1,
+   "fin": 2.32,
+   "texto": "Regalamos veinte itinerarios de viaje."
+  },
+  {
+   "id": "b1",
+   "ini": 2.72,
+   "fin": 6.2,
+   "texto": "Tú dices adónde vas, y Nómad te lo organiza, día a día."
+  },
+  {
+   "id": "c1",
+   "ini": 6.62,
+   "fin": 8.75,
+   "texto": "Son gratis para los veinte primeros."
+  },
+  {
+   "id": "d1",
+   "ini": 9.0,
+   "fin": 12.28,
+   "texto": "Síguenos, comenta adónde vas, y te escribimos por privado."
+  }
+ ],
  "rotulos": [
-  {"ini": 0.0, "fin": 2.9, "lineas": [{"texto": "Regalamos 20 itinerarios", "y": 300, "tam": 100, "giro": 1.2}, {"texto": "de viaje.", "y": 428, "tam": 100, "x": 560, "giro": -1.0, "color": "menta"}]},
-  {"ini": 2.9, "fin": 5.0, "lineas": [{"texto": "Tú dices adónde vas.", "y": 330, "tam": 108, "giro": 1.0}]},
-  {"ini": 5.0, "fin": 9.0, "lineas": [{"texto": "Nomad te lo organiza", "y": 290, "tam": 104, "giro": 1.0}, {"texto": "día a día.", "y": 420, "tam": 104, "x": 580, "giro": -1.2, "color": "menta"}]},
-  {"ini": 9.0, "fin": 15.0, "lineas": [{"texto": "@app.nomad", "y": 678, "tam": 62, "fuente": "sans", "color": "noche", "giro": 0.4}]},
-  {"ini": 9.0, "fin": 12.0, "lineas": [{"texto": "Gratis para los", "y": 806, "tam": 100, "x": 500, "giro": 1.0}, {"texto": "20 primeros.", "y": 930, "tam": 100, "x": 590, "giro": -1.0, "color": "menta"}]},
-  {"ini": 12.0, "fin": 15.0, "lineas": [{"texto": "Dinos adónde vas.", "y": 850, "tam": 116, "giro": 1.0, "color": "menta"}]}]}
+  {
+   "ini": 0.0,
+   "fin": 2.5,
+   "lineas": [
+    {
+     "texto": "Regalamos 20 itinerarios",
+     "y": 300,
+     "tam": 100,
+     "giro": 1.2
+    },
+    {
+     "texto": "de viaje",
+     "y": 428,
+     "tam": 100,
+     "x": 560,
+     "giro": -1.0,
+     "color": "menta"
+    }
+   ]
+  },
+  {
+   "ini": 2.72,
+   "fin": 4.12,
+   "lineas": [
+    {
+     "texto": "Tú dices adónde vas",
+     "y": 330,
+     "tam": 108,
+     "giro": 1.0
+    }
+   ]
+  },
+  {
+   "ini": 4.12,
+   "fin": 6.32,
+   "lineas": [
+    {
+     "texto": "Nomad te lo organiza",
+     "y": 290,
+     "tam": 104,
+     "giro": 1.0
+    },
+    {
+     "texto": "día a día",
+     "y": 420,
+     "tam": 104,
+     "x": 580,
+     "giro": -1.2,
+     "color": "menta"
+    }
+   ]
+  },
+  {
+   "ini": 6.62,
+   "fin": 14.0,
+   "lineas": [
+    {
+     "texto": "@app.nomad",
+     "y": 592,
+     "tam": 66,
+     "fuente": "sans",
+     "color": "noche",
+     "giro": 0.4
+    }
+   ]
+  },
+  {
+   "ini": 6.72,
+   "fin": 8.95,
+   "lineas": [
+    {
+     "texto": "Gratis para los",
+     "y": 728,
+     "tam": 104,
+     "x": 500,
+     "giro": 1.0
+    },
+    {
+     "texto": "20 primeros",
+     "y": 858,
+     "tam": 104,
+     "x": 590,
+     "giro": -1.0,
+     "color": "menta"
+    }
+   ]
+  },
+  {
+   "ini": 9.0,
+   "fin": 14.0,
+   "lineas": [
+    {
+     "texto": "1. Síguenos",
+     "y": 706,
+     "tam": 84,
+     "x": 430,
+     "giro": -0.8
+    }
+   ]
+  },
+  {
+   "ini": 9.78,
+   "fin": 14.0,
+   "lineas": [
+    {
+     "texto": "2. Comenta adónde vas",
+     "y": 812,
+     "tam": 84,
+     "x": 540,
+     "giro": 0.7,
+     "color": "menta"
+    }
+   ]
+  },
+  {
+   "ini": 10.98,
+   "fin": 14.0,
+   "lineas": [
+    {
+     "texto": "3. Te escribimos por privado",
+     "y": 918,
+     "tam": 84,
+     "x": 560,
+     "giro": -0.6
+    }
+   ]
+  }
+ ]
+}

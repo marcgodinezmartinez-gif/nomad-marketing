@@ -1,3 +1,7 @@
 baja/
 tmp/
 __pycache__/
+# de cada frase se guarda la toma que se usa
+voz/*2.wav
+voz/*3.wav
+voz/*4.wav
