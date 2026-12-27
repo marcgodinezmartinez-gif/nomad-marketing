@@ -87,14 +87,15 @@ def fondo(t):
         P = [(a - .01, .5, .49, .665), (en('g2') + .02, .62, .42, .42), (en('g2', 'mira') - .05, .72, .385, .24), (en('g2', 'son') - .06, .745, .375, .155)]; q = [p for p in P if p[0] <= t]; i = len(q) - 1; p = P[i]; o = P[max(0, i - 1)]; w = sua((t - p[0]) / .28) if i else 1; m = lambda j: o[j] + (p[j] - o[j]) * w
         return foto('29570821-g', (m(1), m(2), m(3) * (1 - .02 * (t - p[0]))))
     Z = {'a2': (1.0, 1.05), 'c': (1.0, 1.0), 'g2': (1.0, 1.04), 'h': (1.0, 1.05)}[k]
-    if k == 'c': w = sua((t - T['suben'] - 1.4) / 1.6) - sua((t - T['lana']) / 1.2); z = 1.07 - .07 * sua((t - a) / 3.6) + .07 * w; return mesa(t, a, b, z, z, .5 + .02 * w, .5 + .03 * w)
+    if k == 'c': w = sua((t - T['suben'] - 1.4) / 1.6) - sua((t - T['lana']) / 1.2); p = 1 - sua((t - a - .5) / (T['mar'] + .2 - a - .5)); z = 1 + .55 * p + .07 * w; return mesa(t, a, b, z, z, .5 - .125 * p + .02 * w, .5 - .155 * p + .03 * w)      # empieza cerca del alfiler y se aleja hasta que entra el mar
+    if k == 'h': p = 1 - sua((t - a - .3) / (T['sitios'] + .5 - a)); z = 1.03 + .42 * p + .03 * u; return mesa(t, a, b, z, z, .5 - .14 * p, .5 - .10 * p)
     return mesa(t, a, b, *Z)
 _g = [cv2.GaussianBlur(np.random.RandomState(i).normal(0, 1, (H, W)).astype(np.float32), (0, 0), .75) for i in range(5)]
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VI = (1 - .16 * np.clip(((xx / W - .5) ** 2 * 1.1 + (yy / H - .5) ** 2) * 2.2 - .12, 0, 1))[..., None]
 def cuadro(n):
     t = n / FPS; o = fondo(t); k = max((q for q in C if q != 'fin' and C[q] <= t + 1e-6), key=lambda q: C[q])
     if k in ('a', 'b', 'e2', 'f', 'g'): o = o * np.array([1.015, 1.0, .955], np.float32); m = o.mean(-1, keepdims=True); o = m + (o - m) * .92          # el mismo tono cálido que la mesa
-    else: o = o / 255; m = o.mean(-1, keepdims=True); o = m + (o - m) * 1.20; o = np.clip(o, 0, 1); o = 255 * (o + .10 * (o - .5) * (4 * o * (1 - o)) + .035 * 4 * o * (1 - o))      # un punto más de color y de contraste
+    else: o = o / 255; m = o.mean(-1, keepdims=True); o = m + (o - m) * 1.30; o = np.clip(o, 0, 1) ** 1.12; o = 255 * (o + .10 * (o - .5) * (4 * o * (1 - o)) + .035 * 4 * o * (1 - o))      # un punto más de color y de contraste
     o = o * VI; g = _g[(n // 2) % 5]; l = o.mean(-1) / 255; o = o + (g * (2.6 + 3.2 * (1 - np.abs(2 * l - 1))))[..., None]; letreros(o, t); return np.clip(o, 0, 255).astype(np.uint8)
 if __name__ == '__main__':
     if sys.argv[1] == 'ver':
