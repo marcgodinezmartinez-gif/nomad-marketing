@@ -26,13 +26,19 @@ Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. M
 Los dos mensajes privados. El primero:
 
 ```
-Hola. Tienes una de las 20 plazas. ¿Con qué correo vas a entrar en Nomad? Lo apunto y tu viaje te sale gratis.
+Hola. Tienes una de las 20 plazas. ¿Con qué correo vas a entrar en Nomad? Si entras con Google, dime el de Google. Lo apunto y tu viaje te sale gratis.
 ```
 
 Y cuando esté apuntado:
 
 ```
-Listo. Descarga Nomad en travelsnomad.com/app, entra con ese correo y crea tu viaje: te sale gratis. Si entras con Apple, no ocultes tu correo.
+Listo. Descarga Nomad en travelsnomad.com/app, entra con ese correo y crea tu viaje: te sale gratis. Si entras con Apple, elige compartir tu correo.
+```
+
+Y sólo si dice que no le sale gratis:
+
+```
+Abre tu perfil en Nomad y dime el correo que sale debajo de tu nombre. Lo apunto, cierras la app, la abres otra vez y ya te sale gratis.
 ```
 
 **Sale gratis sólo a quien se apunta** (el dueño, 27-dic: «si alguien mientras monta un viaje... y no ha comentado, le va a salir gratis igual»). Se
@@ -42,6 +48,8 @@ mandara el código de su viaje («es demasiada faena para el cliente») y encend
 
 - Los correos no se escriben en este repo, que es público.
 - No comprueba que el viaje dure 7 días o menos.
+- **Con Google funciona siempre; con Apple, si comparte su correo.** Probado el 27-dic con las cuentas que hay, deshaciéndolo: apuntadas, sale gratis en 78 de 78 de Google y en
+  13 de 13 de Apple. Pero 10 de las 15 cuentas de Apple ocultan su correo, y Apple le da a la app otro distinto. Ese otro sale en el perfil: para eso es el tercer mensaje.
 - **Falta verlo en un móvil**, con una cuenta que no haya tenido el viaje gratis de noviembre.
 
 ## El anuncio
