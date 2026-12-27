@@ -96,3 +96,11 @@ con los 6 de Meta, 1,44 €. El Louvre, 6 seguidores con 36,30 €.
 Por edad: de 45 para arriba pasan de 3 s el 68 %, y dan 4 de los 6 seguidores. Por debajo de 35, el 42 % y ninguno, con 1,88 € gastados. Es pronto para acotar la edad.
 
 Propuesto al dueño, sin respuesta todavía: a los 20 €, seguir también si cada seguidor sale a 1,50 € o menos, aunque no haya 8 pueblos.
+
+**27-dic: alguien ha pedido Osuna.** Segunda persona con pueblo: 2 de 8. Está a unos 55 km de Ronda en línea recta, dentro de la zona del anuncio.
+
+Osuna pasa a ser la candidata para la próxima parada, por delante de Málaga. El gancho se comprueba desde la calle: en la fachada de la Cilla del Cabildo, en la calle San Pedro,
+hay una Giralda esculpida entre santa Justa y santa Rufina. Es de 1773, era el almacén de los diezmos y no se visita por dentro.
+Fuente: https://osuna.es/en/turismo/que-ver/lugares-de-interes/cilla-del-cabildo-colegial/
+
+**Sin comprobar: si hay fotos que se puedan usar.** Commons y Openverse contestaron 429. Sin foto de esa fachada no hay vídeo. Tampoco se afirma lo de «la calle más bonita según la UNESCO»: sólo lo dicen webs de viajes.
