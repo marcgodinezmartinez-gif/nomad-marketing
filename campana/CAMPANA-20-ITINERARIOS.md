@@ -30,10 +30,16 @@ Hola. Tienes una de las 20 plazas. ¿Qué días vas?
 
 1. Descarga Nomad: travelsnomad.com/app
 2. Crea tu viaje y, cuando te enseñe el precio, toca «Seguir a mano». No pagues.
-3. Mándame el código del viaje y te lo activo.
+3. Dentro del viaje, en «Viajeros», toca el código para copiarlo. Mándamelo y te lo activo.
 ```
 
-La activación (NOMAD#479) está leída en el código y **sin probar**. Hay que probarla con una cuenta de prueba antes de contestar a la primera persona.
+Cuando esté activado:
+
+```
+Ya lo tienes. Cierra Nomad del todo y vuelve a abrirla. Entra en tu viaje y toca «Generar mi itinerario · Gratis».
+```
+
+La activación (NOMAD#479) está **probada en la base el 27-dic**, deshaciéndolo todo: la app recibe el viaje como gratis, el servidor lo abre y no cobra nada. Se hace con `docs/activar-viaje-regalado.sql`, del repo de la app, que comprueba los 7 días y las 20 plazas. **Falta verlo en un móvil**, con una cuenta que no haya tenido el viaje gratis de noviembre. Hay que cerrar la app porque recuerda la respuesta 5 minutos.
 
 ## El anuncio
 
