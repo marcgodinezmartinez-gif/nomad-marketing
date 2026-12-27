@@ -88,3 +88,11 @@ las 22:21: 3,09 €, 1.121 personas, 213 «me gusta», 12 compartidos y 3 coment
 
 **27-dic, 11:20: 169 seguidores, contados por el dueño.** 9 más que al encenderla, en 18 horas. El gasto sigue sin poder leerse: Meta pide volver a entrar.
 A 1,50 € por seguidor cumple mientras lleve menos de 13,50 €.
+
+**27-dic, 11:22, leído en Meta (el dueño volvió a conectar).** 8,66 €, 3.205 personas, 3.510 impresiones. Pasan de 3 s 2.055 (59 %). 637 «me gusta», 38 compartidos,
+5 guardados, 4 comentarios (ninguno hoy) y 6 seguidores según Meta. El dueño cuenta 9 más que al encenderla: 0,96 € cada uno, si todos vienen del anuncio;
+con los 6 de Meta, 1,44 €. El Louvre, 6 seguidores con 36,30 €.
+
+Por edad: de 45 para arriba pasan de 3 s el 68 %, y dan 4 de los 6 seguidores. Por debajo de 35, el 42 % y ninguno, con 1,88 € gastados. Es pronto para acotar la edad.
+
+Propuesto al dueño, sin respuesta todavía: a los 20 €, seguir también si cada seguidor sale a 1,50 € o menos, aunque no haya 8 pueblos.
