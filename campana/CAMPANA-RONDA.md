@@ -85,3 +85,6 @@ sabe cuál de las dos.
 
 Eran 160 al encenderla: **5 más en menos de ocho horas**. El gasto de esa hora no se pudo leer, porque la conexión con Meta pidió volver a entrar. La última lectura es la de
 las 22:21: 3,09 €, 1.121 personas, 213 «me gusta», 12 compartidos y 3 comentarios. El Louvre dio 6 seguidores con 36,30 €.
+
+**27-dic, 11:20: 169 seguidores, contados por el dueño.** 9 más que al encenderla, en 18 horas. El gasto sigue sin poder leerse: Meta pide volver a entrar.
+A 1,50 € por seguidor cumple mientras lleve menos de 13,50 €.
