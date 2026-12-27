@@ -23,23 +23,26 @@ Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. M
 - **Las bases, en la web y sin enlaces en Instagram** (el dueño, 27-dic: «montalas en la página web y ponemos rollo bases en la web de Nomad y ya está, y no hace falta poner ningún link ni historias»). Son `travelsnomad.com/bases`, con un enlace en el pie de la portada, que es a donde lleva la biografía. Quien organiza figura como «Nomad», igual que en los términos.
 - Comentario fijado: «Dime la ciudad y cuántos días. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
 
-El primer mensaje privado:
+Los dos mensajes privados. El primero:
 
 ```
-Hola. Tienes una de las 20 plazas. ¿Qué días vas?
-
-1. Descarga Nomad: travelsnomad.com/app
-2. Crea tu viaje y, cuando te enseñe el precio, toca «Seguir a mano». No pagues.
-3. Dentro del viaje, en «Viajeros», toca el código para copiarlo. Mándamelo y te lo activo.
+Hola. Tienes una de las 20 plazas. ¿Con qué correo vas a entrar en Nomad? Lo apunto y tu viaje te sale gratis.
 ```
 
-Cuando esté activado:
+Y cuando esté apuntado:
 
 ```
-Ya lo tienes. Cierra Nomad del todo y vuelve a abrirla. Entra en tu viaje y toca «Generar mi itinerario · Gratis».
+Listo. Descarga Nomad en travelsnomad.com/app, entra con ese correo y crea tu viaje: te sale gratis. Si entras con Apple, no ocultes tu correo.
 ```
 
-La activación (NOMAD#479) está **probada en la base el 27-dic**, deshaciéndolo todo: la app recibe el viaje como gratis, el servidor lo abre y no cobra nada. Se hace con `docs/activar-viaje-regalado.sql`, del repo de la app, que comprueba los 7 días y las 20 plazas. **Falta verlo en un móvil**, con una cuenta que no haya tenido el viaje gratis de noviembre. Hay que cerrar la app porque recuerda la respuesta 5 minutos.
+**Sale gratis sólo a quien se apunta** (el dueño, 27-dic: «si alguien mientras monta un viaje... y no ha comentado, le va a salir gratis igual»). Se
+apunta el correo con `docs/regalar-viaje-por-correo.sql`, del repo de la app: cuenta las 20 plazas y guarda la huella, no el correo. Hace falta la migración
+`20261227200000_viaje_gratis_por_correo` (NOMAD#479), **escrita y probada en la base deshaciéndolo todo, sin aplicar**. Lo descartado ese día: que la persona
+mandara el código de su viaje («es demasiada faena para el cliente») y encender la promoción de noviembre para todos.
+
+- Los correos no se escriben en este repo, que es público.
+- No comprueba que el viaje dure 7 días o menos.
+- **Falta verlo en un móvil**, con una cuenta que no haya tenido el viaje gratis de noviembre.
 
 ## El anuncio
 
