@@ -11,17 +11,17 @@ Vídeo: `marketing/video-02/` (14 s, voz de Kore, música hecha por código). Co
 ```
 Regalamos 20 itinerarios de viaje.
 
-Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Gratis para los 20 primeros.
+Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Gratis para los 20 primeros, en viajes de hasta 7 días.
 
 1. Sigue a @app.nomad.
-2. Comenta adónde vas.
+2. Comenta adónde vas y cuántos días.
 3. Te enviamos tu código por privado.
 
-Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad. Bases en la web de Nomad.
+Hasta el 10 de enero o hasta completar las 20 plazas. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad. Bases en la web de Nomad.
 ```
 
 - **Las bases, en la web y sin enlaces en Instagram** (el dueño, 27-dic: «montalas en la página web y ponemos rollo bases en la web de Nomad y ya está, y no hace falta poner ningún link ni historias»). Son `travelsnomad.com/bases`, con un enlace en el pie de la portada, que es a donde lleva la biografía. Quien organiza figura como «Nomad», igual que en los términos.
-- Comentario fijado: «Dime la ciudad y cuántos días. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
+- Comentario fijado: «Dime la ciudad y cuántos días, hasta 7. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
 
 El mensaje privado, uno solo, con un código distinto para cada persona:
 
