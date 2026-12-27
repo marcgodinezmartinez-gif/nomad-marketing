@@ -848,5 +848,45 @@
     "url": "https://www.pexels.com/photo/scenic-view-of-besalu-medieval-bridge-in-spain-33212771/",
     "nota": "Autor y licencia leídos en su página. No está en el banco: la baja piezas/a-mano-video/besalu/fotos.sh.",
     "verificada": "2026-12-27"
+  },
+  "montserrat-32403545": {
+    "lic": "Pexels License",
+    "fuente": "pexels",
+    "autor": "Ana Aviles",
+    "titulo": "Scenic Montserrat Funicular Railway Journey (vídeo)",
+    "sitio": "Montserrat, Barcelona",
+    "url": "https://www.pexels.com/video/scenic-montserrat-funicular-railway-journey-32403545/",
+    "nota": "Autor leído en su página. No está en el banco: lo baja piezas/a-mano-video/montserrat/bajar.py.",
+    "verificada": "2026-12-27"
+  },
+  "montserrat-9306312": {
+    "lic": "Pexels License",
+    "fuente": "pexels",
+    "autor": "Robert Harutyunyan",
+    "titulo": "The Monastery is Perched on Top of a Mountain (vídeo)",
+    "sitio": "Montserrat, Barcelona",
+    "url": "https://www.pexels.com/video/the-monastery-is-perched-on-top-of-a-mountain-9306312/",
+    "nota": "Autor leído en su página. No está en el banco: lo baja piezas/a-mano-video/montserrat/bajar.py.",
+    "verificada": "2026-12-27"
+  },
+  "montserrat-29570821": {
+    "lic": "Pexels License",
+    "fuente": "pexels",
+    "autor": "Hameem R",
+    "titulo": "Scenic View of Montserrat Monastery and Mountain",
+    "sitio": "Montserrat, Barcelona",
+    "url": "https://www.pexels.com/photo/scenic-view-of-montserrat-monastery-and-mountain-29570821/",
+    "nota": "Autor leído en su página. No está en el banco: lo baja piezas/a-mano-video/montserrat/bajar.py.",
+    "verificada": "2026-12-27"
+  },
+  "montserrat-17807935": {
+    "lic": "Pexels License",
+    "fuente": "pexels",
+    "autor": "Brian Ramirez",
+    "titulo": "Rocky Peaks of the Montserrat Mountain Range in Spain",
+    "sitio": "Montserrat, Barcelona",
+    "url": "https://www.pexels.com/photo/17807935/",
+    "nota": "Autor leído en su página. No está en el banco: lo baja piezas/a-mano-video/montserrat/bajar.py.",
+    "verificada": "2026-12-27"
   }
 }
