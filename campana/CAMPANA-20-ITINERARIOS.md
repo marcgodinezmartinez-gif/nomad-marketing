@@ -36,7 +36,7 @@ Descarga Nomad en travelsnomad.com/app y crea tu viaje. Al ir a pagar, toca «Te
 - **Android**: se escribe en la app.
 - **iPhone**: se pega en la App Store, porque Apple rechazó en octubre una casilla nuestra (NOMAD#338). Son sus códigos de oferta, y los crea el dueño en App Store Connect.
 
-Está hecho en la rama de la app (NOMAD#479), **sin aplicar y sin publicar**. Lo descartado ese día, en orden: que la persona mandara el código de su viaje («es demasiada faena para
+**Publicado el 27-dic a las 22:03 UTC en los dos móviles (NOMAD#479), con 20 códigos cargados.** El dueño tiene los 20 mensajes con su código en un fichero aparte. Lo descartado ese día, en orden: que la persona mandara el código de su viaje («es demasiada faena para
 el cliente»), encender la promoción de noviembre para todos («le va a salir gratis igual») y apuntar su correo («demasiada historia»).
 
 - Los códigos no se escriben en este repo, que es público.
