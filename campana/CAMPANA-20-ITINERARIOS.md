@@ -17,10 +17,10 @@ Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Grati
 2. Comenta adónde vas.
 3. Te escribimos por privado y te lo activamos.
 
-Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad.
+Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad. Bases en la web de Nomad.
 ```
 
-- «Bases en el enlace del perfil» se añade **cuando la página exista**: está escrita en NOMAD, `web/bases.html`, y le falta el nombre del responsable.
+- **Las bases, en la web y sin enlaces en Instagram** (el dueño, 27-dic: «montalas en la página web y ponemos rollo bases en la web de Nomad y ya está, y no hace falta poner ningún link ni historias»). Son `travelsnomad.com/bases`, con un enlace en el pie de la portada, que es a donde lleva la biografía. Quien organiza figura como «Nomad», igual que en los términos.
 - Comentario fijado: «Dime la ciudad y cuántos días. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
 
 El primer mensaje privado:
