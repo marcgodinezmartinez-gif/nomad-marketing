@@ -1,5 +1,7 @@
 # Campaña «Besalú» (propuesta, sin crear)
 
+**No se creó: la sustituye `CAMPANA-MONTSERRAT.md` (27-dic).**
+
 El dueño, el 27-dic-2026: «teniendo dos campañas a la vez podemos ganar público en varios sitios». Primero sube el reel (`piezas/a-mano-video/besalu/`), y después da el sí a la campaña. **Nada creado en Meta.**
 
 **Cambio, el mismo día:** el dueño pidió otro estilo y otra historia. El reel de Besalú se guarda. El candidato es Montserrat (`piezas/a-mano-video/montserrat/`), que está a unos 45 km de Barcelona: cabe en un solo círculo de 80 km.

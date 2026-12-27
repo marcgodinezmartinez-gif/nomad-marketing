@@ -1,6 +1,6 @@
 # «Regalamos 20 itinerarios» (seguidores y destinos)
 
-Encargo del dueño, 27-dic-2026. **Nada creado en Meta todavía**: el anuncio sale del reel publicado, y publicarlo es suyo. Issue #26.
+Encargo del dueño, 27-dic-2026. Issue #26. Al principio de la tarde no había nada en Meta; ahora, un borrador (abajo).
 
 La idea, con sus palabras: «abrirla y que la gente pues eso nos siga, comente el destino al que va, entonces por privado contactaremos con ellos».
 
@@ -44,6 +44,17 @@ La activación (NOMAD#479) está leída en el código y **sin probar**. Hay que 
 | Dinero | 5 € al día, 7 días, 35 € como máximo. Empieza el 3-ene como muy tarde para acabar el 10 |
 
 Se para al llenar las 20 plazas, o con 15 € gastados y menos de 3 personas con un viaje real.
+
+**En borrador desde el 27-dic**, con el sí del dueño a prepararla («Prepara tanto […] los 20 viajes gratis, que la subo hoy. Y la de Montserrat»). No gasta nada: falta el anuncio, que sale del reel publicado.
+
+| | número | |
+|---|---|---|
+| campaña | `120249790607580710` | «Instagram · comentarios · Regalamos 20 itinerarios», 35 € en total |
+| conjunto | `120249790608710710` | del 28-dic a las 00:00 al 3-ene a las 23:59 |
+
+- El tope va en total y no por día: con 5 € al día Meta puede pasarse algún día, y con 35 € en total no.
+- **Publicar un borrador lo enciende.** Meta no lo deja en pausa: lo publicado sale activo. Se publica con el sí del dueño, y nunca con el botón de publicarlo todo, que se llevaría también Montserrat.
+- Si se enciende después del 28, se mueven las dos fechas. Nunca más allá del 10-ene.
 
 ## Las tres campañas a la vez: lo que se le propuso (27-dic)
 
