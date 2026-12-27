@@ -80,3 +80,8 @@ perfil sigue en 0. Así que el de la guerra civil y otro que contó Meta han des
 sabe cuál de las dos.
 
 **Primeros pueblos: Málaga y Ronda, de una persona. Para el corte cuenta como 1 de 8.** Málaga es el primer candidato para la próxima parada.
+
+## 27-dic, 01:09: 165 seguidores, contados por el dueño
+
+Eran 160 al encenderla: **5 más en menos de ocho horas**. El gasto de esa hora no se pudo leer, porque la conexión con Meta pidió volver a entrar. La última lectura es la de
+las 22:21: 3,09 €, 1.121 personas, 213 «me gusta», 12 compartidos y 3 comentarios. El Louvre dio 6 seguidores con 36,30 €.
