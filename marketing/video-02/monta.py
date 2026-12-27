@@ -11,7 +11,7 @@ def tres(esc, k, alto):
     """Un fotograma 3D. Si sólo se pintó una franja, el resto sale del último entero."""
     d = f'{T}/f-{esc}'+('' if alto == 1920 else f'-{alto}'); ks = sorted(int(os.path.basename(x)[:4]) for x in glob.glob(d+'/*.jpg')) if (esc, alto) not in _f else _f[esc, alto]; _f[esc, alto] = ks; k = max(ks[0], min(ks[-1], k)); im = abre(f'{d}/{k:04d}.jpg')
     if esc == 'paris': base, y0, y1 = (0, .48, .90) if k > 0 else (None, 0, 0)
-    else: par = 300; base, y0, y1 = (par, 0 if 330 <= k < 345 else .48, .94) if k > par else (None, 0, 0)
+    else: base, y0, y1 = (None, 0, 0) if k <= 300 or 330 <= k < 345 else (300, .40, .94) if k < 312 else (330, .48, .94) if k < 330 else (344, .48, .94)      # 330: con el bocadillo y sin la carta; 344: con sus hilos
     if base is not None:
         b = abre(f'{d}/{base:04d}.jpg'); m = Image.new('L', im.size, 0); a, z = round(im.size[1]*y0), round(im.size[1]*y1); g = max(2, im.size[1]//80); ImageDraw.Draw(m).rectangle((0, a+g if a else 0, im.size[0], z-g), fill=255); m = m.filter(ImageFilter.GaussianBlur(g/3)); im = Image.composite(im, b, m)
     return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.5, 50, 2))
@@ -55,7 +55,7 @@ def movil(t):
 def cuadro(k, alto):
     t = k/30; im = None
     if t < C1+.30: im = acerca(tres('paris', k, alto), 1+.035*suave(t/2.8), .45, .60)
-    if t >= C1-.05 and t < C2+.05:
+    if t >= C1-.05 and t < C2+.18:
         f = acerca(FONDO, 1.035+.02*(t-C1)/4, .45, .60); im = f if im is None else Image.blend(im, f, suave((t-C1+.05)/.30)); u = sale((t-C1+.02)/.50); s = 1-corta((t-C2+.32)/.34)**2
         m = movil(t); z = 1+.035*(t-C1)/4; w, h = round(W*z), round(H*z); m = m.resize((w, h), Image.BICUBIC).rotate(-7*(1-u)+.5*math.sin(1.5*t), Image.BICUBIC, center=(w*.55, h)); y = round((1-u)*1500+(1-s)*900+5+4*math.sin(2.1*t)); b = im.convert('RGBA'); c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); c.paste(m, (-(w-W)//2, y-(h-H)//2)); b.alpha_composite(c); im = b.convert('RGB')
     if t >= C2-.20:

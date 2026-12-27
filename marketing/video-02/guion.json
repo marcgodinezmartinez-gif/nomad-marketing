@@ -92,7 +92,7 @@
   },
   {
    "ini": 6.62,
-   "fin": 14.0,
+   "fin": 14.5,
    "lineas": [
     {
      "texto": "@app.nomad",
@@ -127,12 +127,12 @@
   },
   {
    "ini": 9.0,
-   "fin": 14.0,
+   "fin": 14.5,
    "lineas": [
     {
      "texto": "1. Síguenos",
-     "y": 706,
-     "tam": 84,
+     "y": 690,
+     "tam": 74,
      "x": 430,
      "giro": -0.8
     }
@@ -140,12 +140,12 @@
   },
   {
    "ini": 9.78,
-   "fin": 14.0,
+   "fin": 14.5,
    "lineas": [
     {
      "texto": "2. Comenta adónde vas",
-     "y": 812,
-     "tam": 84,
+     "y": 779,
+     "tam": 74,
      "x": 540,
      "giro": 0.7,
      "color": "menta"
@@ -154,12 +154,12 @@
   },
   {
    "ini": 10.98,
-   "fin": 14.0,
+   "fin": 14.5,
    "lineas": [
     {
      "texto": "3. Te escribimos por privado",
-     "y": 918,
-     "tam": 84,
+     "y": 867,
+     "tam": 74,
      "x": 560,
      "giro": -0.6
     }

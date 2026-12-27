@@ -21,7 +21,7 @@ for k in range(round(a*30), round(b*30))[i::n]:
     f = f'{d}/{k:04d}.jpg'
     if os.path.exists(f): continue
     E.pose(k/30); r.filepath = f; r.use_border = e == 'calle' and k > 30*(E.PARA+1.0) or e == 'paris' and k > 0
-    if e == 'calle': r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 0, 1, .06, 1 if E.CARTA <= k/30 < E.CARTA+.5 else .52
+    if e == 'calle': r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 0, 1, .06, 1 if E.CARTA <= k/30 < E.CARTA+.5 else .60 if k < 312 else .52      # el bocadillo, al salir, se pasa de tamaño
     else: r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = 0, 1, .10, .52
     bpy.ops.render.render(write_still=True); c += 1
 print(e, c, 'fotogramas,', round((time.time()-t0)/max(1, c), 1), 's cada uno')
