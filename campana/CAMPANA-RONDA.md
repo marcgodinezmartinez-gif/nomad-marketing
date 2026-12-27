@@ -104,3 +104,15 @@ hay una Giralda esculpida entre santa Justa y santa Rufina. Es de 1773, era el a
 Fuente: https://osuna.es/en/turismo/que-ver/lugares-de-interes/cilla-del-cabildo-colegial/
 
 **Sin comprobar: si hay fotos que se puedan usar.** Commons y Openverse contestaron 429. Sin foto de esa fachada no hay vídeo. Tampoco se afirma lo de «la calle más bonita según la UNESCO»: sólo lo dicen webs de viajes.
+
+## La siguiente zona (27-dic): propuesta, sin decidir
+
+El dueño preguntó por más zonas. El vídeo de Ronda no sale de la suya: 3.205 personas y 1,1 veces cada una, no está agotada. La regla propuesta: **un sitio, un vídeo y un anuncio alrededor.**
+
+- **Descartado por el dueño: Madrid con el reloj de la Puerta del Sol** («no me acaba de gustar»). El templo de Debod está publicado y nunca ha tenido anuncio.
+- **Propuesto: Segovia y 80 km**, que mete dentro Madrid capital (unos 70 km en línea recta). Gente que va a Segovia a pasar el día.
+- **El gancho, en `banco/fotos/post/f-segovia.jpg` (CC0): los agujeros de las piedras del acueducto.** La leyenda dice que son las huellas de las pezuñas del demonio
+  ([folleto de Turismo de Segovia](https://turismodesegovia.com/sites/default/files/Media/Files/2026-01/2025_Acueducto_Pentad%C3%ADptico.pdf)).
+  La explicación, las tenazas con las que se subían los sillares, sólo se ha visto en webs de viajes: **hay que confirmarla antes del guion.**
+- Lo segundo que mirar: 36 arcos son apuntados, rehechos en el siglo XV ([Wikipedia](https://es.wikipedia.org/wiki/Acueducto_de_Segovia)). La fecha de la destrucción, también por confirmar.
+- Si sale antes que Osuna, el texto lo dice, porque el de Ronda prometió que el próximo saldría de los comentarios.
