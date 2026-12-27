@@ -56,8 +56,12 @@ Se para al llenar las 20 plazas, o con 15 € gastados y menos de 3 personas con
 **Encendida el 27-dic a las 23:15**, con el sí del dueño («activalo ahora mismo»). Leído después en Meta: la campaña en ACTIVE, y el conjunto y el anuncio en revisión (`IN_PROCESS`). Se le propuso empezar el 29,
 porque el 28 es el día de los Inocentes; prefirió ya.
 
-**Meta rechazó el anuncio a las 23:16**, cuatro minutos después de recibirlo (`DISAPPROVED`, actor «Meta»). El motivo no lo da la API: sólo lo ve el dueño en el Administrador. No ha gastado nada.
-Se pide la revisión de ese anuncio; no se crea otro igual hasta saber por qué.
+**Meta rechazó el anuncio a las 23:16**, cuatro minutos después de recibirlo (`DISAPPROVED`, actor «Meta»). No ha gastado nada. El motivo, en el correo al dueño: «Parece que tu anuncio ofrece
+compraventa de cosas que no están a la venta, como interacciones […]. Esto infringe nuestras Normas de publicidad sobre spam».
+
+**No es un error del filtro.** La [norma de spam de Meta](https://transparency.meta.com/policies/community-standards/spam/) (leída el 27-dic) prohíbe «offering to provide anything of monetary value in exchange for engagement», y cuenta como
+interacción seguir una cuenta. No hay excepción para sorteos ni regalos, y vale también para la publicación sin anuncio. Pedir que nos sigan y comenten a cambio de un viaje es eso.
+Nadie lo miró antes de montarlo. **Regla desde hoy: un regalo no pide seguir, comentar, dar a me gusta ni compartir.** Ronda y Montserrat piden un comentario y no dan nada a cambio: no les toca.
 
 | | número | |
 |---|---|---|
