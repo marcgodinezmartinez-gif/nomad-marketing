@@ -15,7 +15,7 @@ Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Grati
 
 1. Sigue a @app.nomad.
 2. Comenta adónde vas.
-3. Te escribimos por privado y te lo activamos.
+3. Te enviamos tu código por privado.
 
 Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad. Bases en la web de Nomad.
 ```
