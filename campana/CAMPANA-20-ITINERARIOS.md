@@ -23,34 +23,25 @@ Hasta el 10 de enero o hasta completar las 20 plazas. Viajes de hasta 7 días. M
 - **Las bases, en la web y sin enlaces en Instagram** (el dueño, 27-dic: «montalas en la página web y ponemos rollo bases en la web de Nomad y ya está, y no hace falta poner ningún link ni historias»). Son `travelsnomad.com/bases`, con un enlace en el pie de la portada, que es a donde lleva la biografía. Quien organiza figura como «Nomad», igual que en los términos.
 - Comentario fijado: «Dime la ciudad y cuántos días. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
 
-Los dos mensajes privados. El primero:
+El mensaje privado, uno solo, con un código distinto para cada persona:
 
 ```
-Hola. Tienes una de las 20 plazas. ¿Con qué correo vas a entrar en Nomad? Si entras con Google, dime el de Google. Lo apunto y tu viaje te sale gratis.
+Hola. Tienes una de las 20 plazas. Tu código: XXXX
+Descarga Nomad en travelsnomad.com/app y crea tu viaje. Al ir a pagar, toca «Tengo un código» y úsalo.
 ```
 
-Y cuando esté apuntado:
+**Sale gratis sólo con un código** (el dueño, 27-dic: «monta algo para que al ir a pagar puedan canjear un codigo o algo. sera algo temporal hasta que se gasten las 20»). El botón
+«Tengo un código» sale en la pantalla de pago mientras queden códigos por usar. El mismo código vale en los dos móviles:
 
-```
-Listo. Descarga Nomad en travelsnomad.com/app, entra con ese correo y crea tu viaje: te sale gratis. Si entras con Apple, elige compartir tu correo.
-```
+- **Android**: se escribe en la app.
+- **iPhone**: se pega en la App Store, porque Apple rechazó en octubre una casilla nuestra (NOMAD#338). Son sus códigos de oferta, y los crea el dueño en App Store Connect.
 
-Y sólo si dice que no le sale gratis:
+Está hecho en la rama de la app (NOMAD#479), **sin aplicar y sin publicar**. Lo descartado ese día, en orden: que la persona mandara el código de su viaje («es demasiada faena para
+el cliente»), encender la promoción de noviembre para todos («le va a salir gratis igual») y apuntar su correo («demasiada historia»).
 
-```
-Abre tu perfil en Nomad y dime el correo que sale debajo de tu nombre. Lo apunto, cierras la app, la abres otra vez y ya te sale gratis.
-```
-
-**Sale gratis sólo a quien se apunta** (el dueño, 27-dic: «si alguien mientras monta un viaje... y no ha comentado, le va a salir gratis igual»). Se
-apunta el correo con `docs/regalar-viaje-por-correo.sql`, del repo de la app: cuenta las 20 plazas y guarda la huella, no el correo. Hace falta la migración
-`20261227200000_viaje_gratis_por_correo` (NOMAD#479), **escrita y probada en la base deshaciéndolo todo, sin aplicar**. Lo descartado ese día: que la persona
-mandara el código de su viaje («es demasiada faena para el cliente») y encender la promoción de noviembre para todos.
-
-- Los correos no se escriben en este repo, que es público.
-- No comprueba que el viaje dure 7 días o menos.
-- **Con Google funciona siempre; con Apple, si comparte su correo.** Probado el 27-dic con las cuentas que hay, deshaciéndolo: apuntadas, sale gratis en 78 de 78 de Google y en
-  13 de 13 de Apple. Pero 10 de las 15 cuentas de Apple ocultan su correo, y Apple le da a la app otro distinto. Ese otro sale en el perfil: para eso es el tercer mensaje.
-- **Falta verlo en un móvil**, con una cuenta que no haya tenido el viaje gratis de noviembre.
+- Los códigos no se escriben en este repo, que es público.
+- **El camino de iPhone no se ha probado nunca con un código de verdad.** Lo prueba el dueño antes de mandar el primero.
+- Un iPhone con iOS anterior a 16.3 no puede canjear: a esa persona se le activa a mano, con el código de su viaje.
 
 ## El anuncio
 
