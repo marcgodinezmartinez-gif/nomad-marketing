@@ -31,10 +31,10 @@
    "texto": "Son gratis para los veinte primeros."
   },
   {
-   "id": "d1",
+   "id": "e1",
    "ini": 9.0,
-   "fin": 12.28,
-   "texto": "Síguenos, comenta adónde vas, y te escribimos por privado."
+   "fin": 12.98,
+   "texto": "Dinos adónde vas, en comentarios o por privado, y te enviamos tu código."
   }
  ],
  "rotulos": [
@@ -130,37 +130,37 @@
    "fin": 14.5,
    "lineas": [
     {
-     "texto": "1. Síguenos",
+     "texto": "Dinos adónde vas",
      "y": 690,
-     "tam": 74,
+     "tam": 84,
      "x": 430,
      "giro": -0.8
     }
    ]
   },
   {
-   "ini": 9.78,
+   "ini": 10.0,
    "fin": 14.5,
    "lineas": [
     {
-     "texto": "2. Comenta adónde vas",
+     "texto": "en comentarios o por privado",
      "y": 779,
      "tam": 74,
-     "x": 540,
+     "x": 560,
      "giro": 0.7,
      "color": "menta"
     }
    ]
   },
   {
-   "ini": 10.98,
+   "ini": 11.7,
    "fin": 14.5,
    "lineas": [
     {
-     "texto": "3. Te escribimos por privado",
-     "y": 867,
-     "tam": 74,
-     "x": 560,
+     "texto": "Te enviamos tu código",
+     "y": 872,
+     "tam": 84,
+     "x": 500,
      "giro": -0.6
     }
    ]

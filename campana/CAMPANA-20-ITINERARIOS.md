@@ -6,22 +6,24 @@ La idea, con sus palabras: «abrirla y que la gente pues eso nos siga, comente e
 
 ## La publicación
 
-Vídeo: `marketing/video-02/` (14 s, voz de Kore, música hecha por código). Con la etiqueta de contenido hecho con IA de Instagram.
+**Es la segunda versión.** La primera pedía seguir y comentar a cambio del viaje, y Meta rechazó su anuncio (abajo). En ésta la gente dice adónde va, en comentarios o por privado, y seguir la cuenta es una invitación.
+
+Vídeo: `marketing/out/video-02-20-itinerarios-b.mp4` (14 s, voz de Kore, música hecha por código). Con la etiqueta de contenido hecho con IA de Instagram.
 
 ```
 Regalamos 20 itinerarios de viaje.
 
 Si viajas de aquí a Semana Santa, Nomad te organiza el viaje día a día. Gratis para los 20 primeros, en viajes de hasta 7 días.
 
-1. Sigue a @app.nomad.
-2. Comenta adónde vas y cuántos días.
-3. Te enviamos tu código por privado.
+Dinos adónde vas y cuántos días, en comentarios o por privado, y te enviamos tu código.
+
+Si te gusta viajar así, síguenos. No hace falta para tener plaza.
 
 Hasta el 10 de enero o hasta completar las 20 plazas. Mayores de 18 años. No incluye transporte, alojamiento ni entradas. Instagram no patrocina, avala ni administra esta promoción, no está asociado a ella y queda libre de toda responsabilidad. Bases en la web de Nomad.
 ```
 
 - **Las bases, en la web y sin enlaces en Instagram** (el dueño, 27-dic: «montalas en la página web y ponemos rollo bases en la web de Nomad y ya está, y no hace falta poner ningún link ni historias»). Son `travelsnomad.com/bases`, con un enlace en el pie de la portada, que es a donde lleva la biografía. Quien organiza figura como «Nomad», igual que en los términos.
-- Comentario fijado: «Dime la ciudad y cuántos días, hasta 7. Voy por orden de llegada y te escribo por privado.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
+- Comentario fijado: «Dime la ciudad y cuántos días, hasta 7, aquí o por privado. Voy por orden de llegada.» Va en el reel **y en el anuncio**: son dos sitios (`CAMPANA-RONDA.md`).
 
 El mensaje privado, uno solo, con un código distinto para cada persona:
 
@@ -29,6 +31,8 @@ El mensaje privado, uno solo, con un código distinto para cada persona:
 Hola. Tienes una de las 20 plazas. Tu código: XXXX
 Descarga Nomad en travelsnomad.com/app y crea tu viaje. Al ir a pagar, toca «Tengo un código» y úsalo.
 ```
+
+Cuando la persona ya tiene su viaje, y no antes, se la invita: «Si te gusta, síguenos en @app.nomad».
 
 **Sale gratis sólo con un código** (el dueño, 27-dic: «monta algo para que al ir a pagar puedan canjear un codigo o algo. sera algo temporal hasta que se gasten las 20»). El botón
 «Tengo un código» sale en la pantalla de pago mientras queden códigos por usar. El mismo código vale en los dos móviles:
@@ -61,7 +65,7 @@ compraventa de cosas que no están a la venta, como interacciones […]. Esto in
 
 **No es un error del filtro.** La [norma de spam de Meta](https://transparency.meta.com/policies/community-standards/spam/) (leída el 27-dic) prohíbe «offering to provide anything of monetary value in exchange for engagement», y cuenta como
 interacción seguir una cuenta. No hay excepción para sorteos ni regalos, y vale también para la publicación sin anuncio. Pedir que nos sigan y comenten a cambio de un viaje es eso.
-Nadie lo miró antes de montarlo. **Regla desde hoy: un regalo no pide seguir, comentar, dar a me gusta ni compartir.** Ronda y Montserrat piden un comentario y no dan nada a cambio: no les toca.
+Nadie lo miró antes de montarlo. **Regla desde hoy: un regalo no obliga a seguir, comentar, dar a me gusta ni compartir. Si hay que decirnos algo, se puede por privado y vale lo mismo.** Ronda y Montserrat piden un comentario y no dan nada a cambio: no les toca.
 
 | | número | |
 |---|---|---|

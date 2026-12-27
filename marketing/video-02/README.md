@@ -4,6 +4,8 @@ Encargo del dueño, 27-dic-2026. Visto bueno a la idea y encargo del definitivo 
 
 El estilo es el de `../video-01` (cartulina en 3D, los colores de la app), con personas nuevas: adultas, de perfil y a tamaño real. Una unidad es un metro: ella mide 1,70, la puerta 2,40 y la torre Eiffel guarda sus proporciones.
 
+**Lo que se publica es la versión b** (`montar.sh` la saca a `../out/video-02-20-itinerarios-b.mp4`). Cambia el final, porque Meta no admite dar algo a cambio de seguir o comentar. Y arregla un fallo de la primera: la franja de abajo salía negra desde el segundo 10, porque esos fotogramas sólo se pintaron hasta el 94 % del alto. Se vio al comparar el color de abajo fotograma a fotograma.
+
 | fichero | qué hace |
 |---|---|
 | `adultos.py` | las personas articuladas y la maleta |
@@ -36,6 +38,6 @@ bash montar.sh && $P portada.py
 | 2,5-4,3 | el móvil: escribe «Pa», sale París y toca «Generar ya» | el pulgar | «Tú dices adónde vas,» |
 | 4,3-6,4 | el plan: jueves, y pasa a viernes | el plan se desliza | «y Nomad te lo organiza, día a día.» |
 | 6,4-9 | una calle de París. Ella anda con la maleta | ella y, al rato, un hombre que se cruza | «Son gratis para los 20 primeros.» |
-| 9-14 | se para. Dice «¡A París!» y le baja una carta de Nomad colgada de dos hilos | ella, el bocadillo, la carta y, al final, la mujer del café | «Síguenos, comenta adónde vas, y te escribimos por privado.» |
+| 9-14 | se para. Dice «¡A París!» y le baja una carta de Nomad colgada de dos hilos | ella, el bocadillo, la carta y, al final, la mujer del café | «Síguenos, comenta adónde vas, y te escribimos por privado.» **Versión b (28-dic):** «Dinos adónde vas, en comentarios o por privado, y te enviamos tu código.» |
 
 **Andar sin que resbalen los pies.** El pie de apoyo se queda clavado porque el cuerpo avanza lo que da la pierna (`zancada`, en `adultos.py`). Con la primera versión patinaba: la velocidad se había puesto a ojo.

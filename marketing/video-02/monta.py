@@ -14,6 +14,8 @@ def tres(esc, k, alto):
     else: base, y0, y1 = (None, 0, 0) if k <= 300 or 330 <= k < 345 else (300, .40, .94) if k < 312 else (330, .48, .94) if k < 330 else (344, .48, .94)      # 330: con el bocadillo y sin la carta; 344: con sus hilos
     if base is not None:
         b = abre(f'{d}/{base:04d}.jpg'); m = Image.new('L', im.size, 0); a, z = round(im.size[1]*y0), round(im.size[1]*y1); g = max(2, im.size[1]//80); ImageDraw.Draw(m).rectangle((0, a+g if a else 0, im.size[0], z-g), fill=255); m = m.filter(ImageFilter.GaussianBlur(g/3)); im = Image.composite(im, b, m)
+    if esc == 'calle' and k > 300:      # desde ahí sólo se pintó hasta el 94 % del alto: el borde de abajo, del último entero (salía negro)
+        y = round(im.size[1]*.932); im.paste(abre(f'{d}/0300.jpg').crop((0, y, im.size[0], im.size[1])), (0, y))
     return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.5, 50, 2))
 def acerca(im, z, cx=.5, cy=.55):
     if z <= 1.0005: return im

@@ -32,7 +32,7 @@ pon(efe, aire(.42, .75, 240, 5600, .82), C2-.28, .9, .3, .1); pon(efe, hoja_cae(
 pon(efe, rueda(9.4-C2), C2, .8, -.3)
 for k in range(5): pon(efe, hoja_cae(.34, .6), 9.0-k/(2*.93), .55, .05*(-1)**k)
 pon(efe, hoja_cae(.6, .9), 9.38, .55, -.3, .1)
-for t, n in ((6.72, 72), (6.82, 76), (9.0, 74), (9.78, 78), (10.98, 81)): pon(efe, hoja_cae(.5, .8), t+.06, .5); pon(efe, pop(n, .28), t+.05, .5, 0, .15)
+for t, n in ((6.72, 72), (6.82, 76), (9.0, 74), (10.0, 78), (11.7, 81)): pon(efe, hoja_cae(.5, .8), t+.06, .5); pon(efe, pop(n, .28), t+.05, .5, 0, .15)
 pon(efe, pop(83, .5), 10.07, .7, .2, .25); pon(efe, aire(.48, .5, 400, 7000, .6), 10.98, .7, .3, .2); pon(efe, hoja_cae(.7, 1.0), 11.46, .7, .3, .2); pon(efe, campana(79, 2.0, .10), 11.5, .6, .3, .5)
 # ── mezcla ──
 k = int(1.3*SR); ir = np.stack([bajo(R.standard_normal(k), 5200)*np.exp(-np.arange(k)/SR*5.2) for _ in range(2)], 1); ir /= np.sqrt((ir**2).sum(0)); sala = np.stack([fftconvolve(eco[:, c], ir[:, c])[:len(eco)] for c in range(2)], 1)*.55
