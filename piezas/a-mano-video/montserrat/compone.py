@@ -5,7 +5,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 AQ = os.path.dirname(os.path.abspath(__file__)); RAIZ = AQ + '/../../..'; FU = os.environ.get('FUENTES', '/home/user/NOMAD/mobile/node_modules/@expo-google-fonts')
 G = json.load(open(AQ + '/act/guion.json')); Q = json.load(open(AQ + '/act/cuadros.json')); C, T = Q['C'], Q['T']; W, H, FPS = 1080, 1920, 30; ALTO = 1920
-def en(i, p=None): v = next(q for q in G['voz'] if q['id'] == i); return v['a'] if p is None else next(w for w in v['w'] if w[0].startswith(p))[1]
+def en(i, p=None, n=1): v = next(q for q in G['voz'] if q['id'] == i); return v['a'] if p is None else [w for w in v['w'] if w[0].startswith(p)][n - 1][1]
 sua = lambda u: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, u)))
 cv2.setNumThreads(1)
 def letra(tam, s='serif'):
@@ -34,17 +34,21 @@ def pega(o, tr, cx, cy):
     A, B = zona(0, 0); q = np.clip(m[B], 0, 1)[..., None]; o[A] = o[A] * (1 - q) + p[B] * q
 def D(t0, t1, L, y=380, tam=82, v=()):                                       # un letrero: sus tiras y cuándo entra cada una
     return (t0, t1, L, y, tam, v)
-c_, d_, f_ = 'c', 'd', 'f'
-R = [D(0, C['a2'], [(0, 'Montserrat está hecha'), (en('a', 'con') - .05, 'con otras montañas')], 400, 104),
-     D(C['a2'], C['b'], [(C['a2'], 'Y esas montañas'), (en('a', 'ya'), 'ya no existen')], 380, 92),
-     D(C['b'], C['c'], [(en('b'), 'Una parada con Nomad'), (en('b', 'muy') - .05, 'Montserrat, cerca de Barcelona')], 1240, 86),
-     D(en('c'), en('c', 'el') - .05, [(en('c'), 'Hace unos'), (en('c', 'cuarenta') - .05, '40 millones de años')], 380, 88), D(en('c', 'el') - .05, en('c', 'Aquí') - .08, [(en('c', 'el') - .05, 'el mapa estaba'), (en('c', 'al'), 'al revés')], 380, 88),
-     D(en('c', 'Aquí') - .08, en('c', 'Y') - .03, [(en('c', 'Aquí') - .08, 'Aquí llegaba el mar')], 420, 88), D(en('c', 'Y') - .03, en('c', 'donde') - .06, [(en('c', 'Y') - .03, 'Y las montañas'), (en('c', 'estaban'), 'estaban ahí')], 380, 88), D(en('c', 'donde') - .06, C['c'] + 99, [(en('c', 'donde') - .06, 'donde hoy está'), (en('c', 'Mediterráneo') - .08, 'el Mediterráneo')], 380, 88),
-     D(en('d'), en('d', 'Arrastraban') - .1, [(en('d'), 'Los ríos las fueron'), (en('d', 'deshaciendo') - .05, 'deshaciendo')], 380, 88), D(en('d', 'Arrastraban') - .1, en('d', 'y') - .04, [(en('d', 'Arrastraban') - .1, 'Arrastraban las piedras')], 420, 88), D(en('d', 'y') - .04, en('d', 'Y') - .06, [(en('d', 'y') - .04, 'y las dejaban aquí'), (en('d', 'en') - .04, 'en la orilla')], 380, 88), D(en('d', 'Y') - .06, en('e') - .1, [(en('d', 'Y') - .06, 'Y con el tiempo'), (en('d', 'se') - .04, 'se pegaron')], 380, 88),
-     D(en('e') - .1, C['e2'], [(en('e') - .1, 'Después el mar'), (en('e', 'se') - .04, 'se secó')], 380, 88), D(C['e2'], C['f'], [(C['e2'], 'Y el agua y el hielo'), (en('e', 'fueron') - .05, 'fueron tallando las agujas')], 330, 88),
-     D(C['f'], en('f', 'Sale') - .08, [(C['f'], 'Cuando vayas, busca'), (en('f', 'el') - .05, 'el camino de los Degotalls')], 380, 84, (1,)), D(en('f', 'Sale') - .08, C['g'], [(en('f', 'Sale') - .08, 'Sale del monasterio'), (en('f', 'y') - .05, 'y va pegado a la pared')], 1330, 84),
-     D(C['g'], en('g2', 'son') - .06, [(C['g'], 'Acércate'), (en('g2', 'y') - .05, 'y mira bien la roca')], 380, 88), D(en('g2', 'son') - .06, C['g2'], [(en('g2', 'son') - .06, 'Son cantos rodados')], 420, 96), D(C['g2'], C['h'], [(C['g2'], 'Piedras de río')], 420, 104),
-     D(C['h'], en('h3', '¿Qué') - .06, [(C['h'], 'Guárdatelo'), (en('h3', 'para') - .04, 'para cuando vayas')], 1300, 88), D(en('h3', '¿Qué') - .06, 99, [(en('h3', '¿Qué') - .06, '¿Qué sitio'), (en('h3', 'te') - .04, 'te cuento ahora?')], 1300, 104)]
+R = [D(0, C['b'], [(0, 'Montserrat es un montón'), (0, 'de piedras de río')], 400, 98),
+     D(C['b'], C['c'], [(C['b'], 'Soy la audioguía de Nomad'), (en('n2', 'hoy') - .05, 'Hoy paramos aquí'), (en('n2', 'muy') - .05, 'muy cerca de Barcelona')], 1150, 88),
+     D(C['c'], en('n4') - .1, [(C['c'], 'Hace 40 millones de años'), (en('n3', 'esta') - .05, 'esta montaña no existía')], 380, 88),
+     D(en('n4') - .1, en('n5') - .1, [(en('n4') - .1, 'Había otras, ahí'), (en('n4', 'Donde') - .05, 'Donde hoy está el mar')], 380, 88),
+     D(en('n5') - .1, en('n5', 'Y') - .06, [(en('n5') - .1, 'De esas montañas'), (en('n5', 'bajaba') - .05, 'bajaba un río'), (en('n5', 'que') - .05, 'que arrastraba piedras')], 340, 88),
+     D(en('n5', 'Y') - .06, en('n6') - .1, [(en('n5', 'Y') - .06, 'Y las iba dejando aquí'), (en('n5', 'unas') - .05, 'unas encima de otras')], 380, 88),
+     D(en('n6') - .1, en('n6', 'Hasta') - .06, [(en('n6') - .1, 'Así, durante'), (en('n6', 'millones') - .05, 'millones de años')], 380, 88),
+     D(en('n6', 'Hasta') - .06, en('n7') - .1, [(en('n6', 'Hasta') - .06, 'Hasta que se pegaron'), (en('n6', 'como') - .05, 'como el cemento')], 380, 88),
+     D(en('n7') - .1, C['e2'], [(en('n7') - .1, 'Y ese montón de piedras')], 400, 92), D(C['e2'], C['f'], [(C['e2'], 'es Montserrat')], 400, 120),
+     D(C['f'], en('n8', 'Del') - .08, [(C['f'], 'Cuando vayas'), (en('n8', 'compruébalo') - .05, 'compruébalo')], 380, 92),
+     D(en('n8', 'Del') - .08, C['g'], [(en('n8', 'Del') - .08, 'Del monasterio sale'), (en('n8', 'un') - .05, 'un paseo fácil'), (en('n8', 'pegado') - .05, 'pegado a la pared')], 340, 88),
+     D(C['g'], C['h'], [(C['g'], 'Acércate'), (en('n8', 'y') - .05, 'y verás las piedras')], 380, 96),
+     D(en('n9', 'tú') - .06, en('n9', '¿Qué') - .06, [(en('n9', 'tú') - .06, 'Tú paseas'), (en('n9', 'y') - .05, 'y yo te cuento lo que ves')], 425, 78), D(en('n9', '¿Qué') - .06, 99, [(en('n9', '¿Qué') - .06, '¿Qué sitio'), (en('n9', 'te', 2) - .04, 'te cuento ahora?')], 425, 78)]
+# lo que se queda en su sitio mientras cambian los demás: (desde, hasta, x, y, texto, tamaño, verde, con el icono)
+FIJOS = [(T['suben'] + 1.3, T['cerca'], 575, 1330, 'montañas de antes', 66, True, False), (en('n8', 'un') - .05, C['g'], 540, 1370, 'Camino de los Degotalls', 74, True, False), (C['h'] + .10, 99, 540, 295, 'Así son las guías de Nomad', 88, True, True)]
 for i in range(len(R) - 1): R[i] = (R[i][0], min(R[i][1], R[i + 1][0]), *R[i][2:])      # uno se va cuando entra el siguiente
 def letreros(o, t):
     for a, b, L, y, tam, v in R:
@@ -52,7 +56,9 @@ def letreros(o, t):
         for i, (ti, txt) in enumerate(L):
             q = math.floor((t - ti) * 12 + 1e-6)
             if t < ti: continue
-            ic = txt == 'Una parada con Nomad'; tt = tam if i == 0 or len(txt) < 24 else int(tam * .74); pega(o, tira(txt, tt, i in v, ic), W / 2 + (9 if i % 2 else -9), y + i * tam * 1.42 + (16 if q == 0 and ti > .05 else 0))
+            ic = 'audioguía de Nomad' in txt; tt = tam if i == 0 or len(txt) < 24 else int(tam * .74); pega(o, tira(txt, tt, i in v, ic), W / 2 + (9 if i % 2 else -9), y + i * tam * 1.42 + (16 if q == 0 and ti > .05 else 0))
+    for a, b, x, y, txt, tam, v, ic in FIJOS:
+        if a <= t < b: pega(o, tira(txt, tam, v, ic), x, y + (14 if t - a < .08 else 0))
 _v = {}
 def video(f, t, corte, vel=1.0):
     """Un fotograma del vídeo f en el segundo t: (centro x, centro y, ancho) en tantos por uno del ancho."""
@@ -79,17 +85,16 @@ def mesa(t, a, b, z0, z1, cx=.5, cy=.5):
 def fondo(t):
     k = max((n for n in C if n != 'fin' and C[n] <= t + 1e-6), key=lambda n: C[n]); a = C[k]; O = sorted(C.values()); b = O[O.index(a) + 1]; u = (t - a) / (b - a)
     if k == 'a': return video('mon', .4 + t, (.40 + .03 * u, .5, .305), 1)
-    if k == 'b': return video('funi', 28.6 + (t - a) * 1.7, (.5, .5, 1)) 
+    if k == 'b': return video('funi', 28.6 + (t - a) * 1.7, (.5, .5, 1))
     if k == 'e2': return foto('17807935-g', (.42 + .03 * u, .42, .34 - .035 * u))
-    if k == 'f' and t < en('f', 'Sale') - .08: return video('funi', 46 + (t - a), (.42, .44, .80 - .03 * u))
-    if k == 'f': return foto('29570821-g', (.5, .5, .74 - .03 * (t - en('f', 'Sale'))))
+    if k == 'f' and t < en('n8', 'Del') - .08: return video('funi', 46 + (t - a), (.42, .44, .80 - .03 * u))
+    if k == 'f': return foto('29570821-g', (.5, .5, .74 - .03 * (t - en('n8', 'Del'))))
     if k == 'g':
-        P = [(a - .01, .5, .49, .665), (en('g2') + .02, .62, .42, .42), (en('g2', 'mira') - .05, .72, .385, .24), (en('g2', 'son') - .06, .745, .375, .155)]; q = [p for p in P if p[0] <= t]; i = len(q) - 1; p = P[i]; o = P[max(0, i - 1)]; w = sua((t - p[0]) / .28) if i else 1; m = lambda j: o[j] + (p[j] - o[j]) * w
-        return foto('29570821-g', (m(1), m(2), m(3) * (1 - .02 * (t - p[0]))))
-    Z = {'a2': (1.0, 1.05), 'c': (1.0, 1.0), 'g2': (1.0, 1.04), 'h': (1.0, 1.05)}[k]
-    if k == 'c': w = sua((t - T['suben'] - 1.4) / 1.6) - sua((t - T['lana']) / 1.2); p = 1 - sua((t - a - .5) / (T['mar'] + .2 - a - .5)); z = 1 + .55 * p + .07 * w; return mesa(t, a, b, z, z, .5 - .125 * p + .02 * w, .5 - .155 * p + .03 * w)      # empieza cerca del alfiler y se aleja hasta que entra el mar
-    if k == 'h': p = 1 - sua((t - a - .3) / (T['sitios'] + .5 - a)); z = 1.03 + .42 * p + .03 * u; return mesa(t, a, b, z, z, .5 - .14 * p, .5 - .10 * p)
-    return mesa(t, a, b, *Z)
+        P = [(a - .01, .5, .49, .665), (en('n8', 'Acércate') + .12, .74, .38, .36), (en('n8', 'verás') - .14, .865, .335, .165)]; q = [p for p in P if p[0] <= t]; i = len(q) - 1; p = P[i]; o = P[max(0, i - 1)]; w = sua((t - p[0]) / .30) if i else 1; m = lambda j: o[j] + (p[j] - o[j]) * w
+        z = m(3); f = foto('29570821-g', (m(1), m(2), z * (1 - .03 * (t - p[0])))); c = min(1, max(0, 1 - (z - .165) / .5)); return np.clip(f + .55 * c * (f - cv2.GaussianBlur(f, (0, 0), 14)) + .5 * c * (f - cv2.GaussianBlur(f, (0, 0), 3)), 0, 255)      # más contraste cuanto más cerca: se tienen que ver los cantos
+    if k == 'c': w = sua((t - a - .2) / (T['suben'] + .3 - a)); z = 1.42 - .42 * w; return mesa(t, a, b, z, z, .5 - .10 * (1 - w), .5 - .13 * (1 - w))      # empieza cerca del alfiler y se aleja para que quepan las montañas
+    if k == 'h': w = sua((t - T['suena']) / 1.2); z = 1.0 + .02 * u + .14 * w; return mesa(t, a, b, z, z, .5, .5 + .035 * w)
+    return mesa(t, a, b, 1.0, 1.05)
 _g = [cv2.GaussianBlur(np.random.RandomState(i).normal(0, 1, (H, W)).astype(np.float32), (0, 0), .75) for i in range(5)]
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VI = (1 - .16 * np.clip(((xx / W - .5) ** 2 * 1.1 + (yy / H - .5) ** 2) * 2.2 - .12, 0, 1))[..., None]
 def cuadro(n):

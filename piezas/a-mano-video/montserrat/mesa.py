@@ -147,6 +147,7 @@ def papel_azul(dx=0, dy=0, giro=0, sem=0):
             V.append((x, y, .05 + .085 * q + c))
     F = [(j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k) for j in range(n) for k in range(n)]
     CACHE['papel'] = V; c, s = math.cos(giro), math.sin(giro); W = [(x * c - y * s + dx, x * s + y * c + dy, z) for x, y, z in V]; W = [(x, y, z + alto(x, y) - .02) for x, y, z in W]; o = malla('mar', W, F, m); q = o.modifiers.new('g', 'SOLIDIFY'); q.thickness = .012; return o
+RIO = [(3.0, -4.7), (2.75, -3.6), (1.85, -2.85), (1.5, -1.85), (.75, -1.15), (.12, -.1)]      # el del reel; los de RIOS son de la primera versión
 RIOS = [[(3.6, -4.0), (3.35, -3.1), (2.35, -2.35), (1.75, -1.35), (.95, -.75), (.3, -.1)], [(2.7, -5.2), (1.9, -4.1), (1.2, -3.2), (.95, -2.0), (.35, -1.1), (.1, -.15)], [(5.0, -3.9), (4.7, -2.7), (3.6, -1.75), (2.7, -.75), (1.5, -.3), (.35, .05)]]
 def spline(P, n=240):
     Q = [2 * Vector(P[0]) - Vector(P[1])] + [Vector(p) for p in P] + [2 * Vector(P[-1]) - Vector(P[-2])]; R = []
@@ -211,6 +212,15 @@ def camara(ojo, mira, lente=46, f=.0, foco=None, rueda=0):
 def rinde(sal, alto_px, spp):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = spp; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .03; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.render.use_persistent_data = True; s.cycles.max_bounces = 5; s.cycles.diffuse_bounces = 3; s.cycles.caustics_reflective = False; s.cycles.caustics_refractive = False
     s.render.resolution_y = alto_px; s.render.resolution_x = round(alto_px * 9 / 16); s.render.resolution_percentage = 100; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = float(os.environ.get('EXPO', 0)); s.render.filepath = sal; s.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True)
+def movil(x, y, giro, pantalla, alza=0):
+    # un móvil encima del mapa, con la guía que escribe la app (baja/movil-*.png)
+    def redondo(w, h, r, n=14): return [(sx * (w / 2 - r) + r * math.cos(a0 + i / n * math.pi / 2), sy * (h / 2 - r) + r * math.sin(a0 + i / n * math.pi / 2)) for sx, sy, a0 in ((1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi), (1, -1, 1.5 * math.pi)) for i in range(n + 1)]
+    W, H, G = 1.80, 3.80, .20; z = alto(x, y) + .05 + alza; P = redondo(W, H, .29); n = len(P)
+    m, t, b = nodos('cuerpo', Metallic=.9, Roughness=.32); b.inputs['Base Color'].default_value = (.045, .045, .05, 1); o = malla('cuerpo', [(a, c, 0) for a, c in P] + [(a, c, G) for a, c in P], [list(range(n))[::-1], list(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m, False); q = o.modifiers.new('b', 'BEVEL'); q.width = .035; q.segments = 3; q.limit_method = 'ANGLE'
+    m, t, b = nodos('pantalla', Roughness=.10); b.inputs['Base Color'].default_value = (0, 0, 0, 1); i = imagen(t, B + pantalla); t.links.new(i.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = float(os.environ.get('LUCE', 1.35)); w, h = W - .11, (W - .11) * 852 / 393; S = redondo(w, h, .235)
+    s = malla('pantalla', [(a, c, G + .003) for a, c in S], [list(range(len(S)))], m, False); uv = s.data.uv_layers.new(name='uv')
+    for l in s.data.loops: a, c = S[l.vertex_index]; uv.data[l.index].uv = (a / w + .5, c / h + .5)
+    for k in (o, s): k.location = (x, y, z); k.rotation_euler = (0, 0, giro)
 def pegado(nivel):
     # la arena y el barro que pegan las piedras: sube entre ellas y las deja a medio enterrar
     CACHE.setdefault('x', 1); m, t, b = nodos('barro', Roughness=.95); c = t.nodes.new('ShaderNodeTexCoord'); r = t.nodes.new('ShaderNodeTexNoise'); r.inputs['Scale'].default_value = 9; r.inputs['Detail'].default_value = 9; r.inputs['Roughness'].default_value = .75; q = t.nodes.new('ShaderNodeValToRGB'); q.color_ramp.elements[0].position = .3; q.color_ramp.elements[0].color = (.20, .125, .08, 1); q.color_ramp.elements[1].position = .72; q.color_ramp.elements[1].color = (.52, .37, .26, 1)
@@ -224,6 +234,7 @@ def pegado(nivel):
     V = [(x, y, a - .06 + max(0, h * .97 * nivel + (.05 * q * nivel if h > .03 else 0))) for x, y, h, a, q in CACHE['barro']]
     F = [(j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k) for j in range(n) for k in range(n)]; malla('barro', V, F, m)
 VISTAS = {'ancha': dict(yaw=26, pitch=56, d=17.5, mira=(2.05, -2.55, 0), lente=46, f=.26), 'mar': dict(yaw=34, pitch=44, d=10.5, mira=(4.0, -4.95, .45), lente=46, f=.24),
+          'movil': dict(yaw=30, pitch=58, d=8.3, mira=(1.46, -2.92, .25), lente=50, f=.36),
           'cerca': dict(yaw=30, pitch=42, d=8.2, mira=(.15, -.1, .45), lente=50, f=.30), 'macro': dict(yaw=36, pitch=40, d=4.6, mira=(.25, -.15, .62), lente=50, f=.34), 'final': dict(yaw=14, pitch=62, d=18, mira=(1.08, -.55, 0), lente=46, f=.26)}
 def entre(a, b, u): a, b = VISTAS[a], VISTAS[b]; return {k: [p + (q - p) * u for p, q in zip(a[k], b[k])] if k == 'mira' else a[k] + (b[k] - a[k]) * u for k in a}
 def ojo(v): y, p, d = math.radians(v['yaw']), math.radians(v['pitch']), v['d']; m = Vector(v['mira']); return m + Vector((math.sin(y) * math.cos(p), -math.cos(y) * math.cos(p), math.sin(p))) * d
@@ -244,6 +255,8 @@ def monta(e):
     if e.get('barro'): pegado(e['barro'])
     for k, h in enumerate(e.get('rios', [])):
         if h > 0: lana(RIOS[k], h, k)
+    if e.get('rio'): lana(RIO, e['rio'], 0, .062)
+    if e.get('movil'): movil(*e['movil'])
     for a in e.get('etiquetas', []): etiqueta(*a[:3], giro=a[3], tam=a[4] if len(a) > 4 else .3, alza=.05)
     for a in e.get('alfileres', []): alfiler(*a)
     lapiz(6.9, -1.0, 1.25) if e.get('lapiz') else None

@@ -3,14 +3,15 @@ Lo mismo que ../besalu/guion.py. Las tomas (Kore, piezas/ia/voz.py) están en ba
 import sys, os, json, subprocess
 AQ = os.path.dirname(os.path.abspath(__file__)); RITMO = 1.13
 # (toma, lo que se lee, silencio antes)
-F = [('a', 'Montserrat está hecha con otras montañas. Y esas montañas ya no existen.', .10),
-     ('b', 'Es una parada con Nomad, muy cerca de Barcelona.', .30),
-     ('c', 'Hace unos cuarenta millones de años, el mapa estaba al revés. Aquí llegaba el mar. Y las montañas estaban ahí, donde hoy está el Mediterráneo.', .34),
-     ('d', 'Los ríos las fueron deshaciendo. Arrastraban las piedras y las dejaban aquí, en la orilla. Y con el tiempo, se pegaron.', .34),
-     ('e', 'Después el mar se secó. Y el agua y el hielo fueron tallando las agujas.', .34),
-     ('f', 'Cuando vayas, busca el camino de los Degotalls. Sale del monasterio y va pegado a la pared.', .36),
-     ('g2', 'Acércate y mira bien la roca: son cantos rodados. Piedras de río.', .28),
-     ('h3', 'Guárdatelo para cuando vayas. ¿Qué sitio te cuento ahora?', .36)]
+F = [('n1', 'Montserrat es un montón de piedras de río.', .10),
+     ('n2', 'Soy la audioguía de Nomad. Y hoy paramos aquí, muy cerca de Barcelona.', .30),
+     ('n3', 'Hace cuarenta millones de años, esta montaña no existía.', .34),
+     ('n4', 'Había otras, ahí. Donde hoy está el mar.', .26),
+     ('n5', 'De esas montañas bajaba un río que arrastraba piedras. Y las iba dejando aquí, unas encima de otras.', .30),
+     ('n6', 'Así, durante millones de años. Hasta que se pegaron, como el cemento.', .30),
+     ('n7', 'Y ese montón de piedras es Montserrat.', .30),
+     ('n8', 'Cuando vayas, compruébalo. Del monasterio sale un paseo fácil, pegado a la pared. Acércate, y verás las piedras.', .34),
+     ('n9', 'Así son las guías de Nomad: tú paseas, y yo te cuento lo que ves. ¿Qué sitio te cuento ahora?', .95)]
 if __name__ == '__main__':
     import importlib.util as iu; e = iu.spec_from_file_location('alineador', AQ + '/../3d/guion.py'); g = iu.module_from_spec(e); e.loader.exec_module(g); palabras, alinea = g.palabras, g.alinea; os.makedirs(AQ + '/act', exist_ok=True)
     from faster_whisper import WhisperModel
