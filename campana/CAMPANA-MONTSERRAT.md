@@ -4,15 +4,15 @@ Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El ree
 
 **El vídeo definitivo y la portada, entregados al dueño el 28-dic, sin «un montón de piedras»** (el porqué, en su README). El texto y el comentario fijado están en el README del reel.
 
-**Encendida el 28-dic-2026, con el sí del dueño** («enciendela» y «ya», a «¿enciendo la campaña de Montserrat en Meta, con 40 € como máximo y del 31 de diciembre al 3 de enero?»). Leído después en Meta: la campaña en ACTIVE y programada, y el anuncio en revisión (`IN_PROCESS`). No gasta hasta el 31.
+**Encendida el 28-dic-2026, con el sí del dueño** («enciendela» y «ya», a «¿enciendo la campaña de Montserrat en Meta, con 40 € como máximo y del 31 de diciembre al 3 de enero?»). Leído después en Meta: la campaña en ACTIVE y el anuncio en revisión (`IN_PROCESS`). **Se adelantó ese mismo día**: «que este activa ya». Empieza el 28-dic a las 10:40 en vez del 31, con el mismo tope y el mismo final.
 
 | | número | |
 |---|---|---|
 | campaña | `120249790607920710` | «Instagram · comentarios · Montserrat, piedras de río»: interacción, **40 € en total como máximo**, como Ronda |
-| conjunto | `120249790609380710` | Montserrat y 80 km (Barcelona está a unos 45), 18 años o más, sólo Instagram y sin historias. Del 31-dic a las 00:00 al 3-ene a las 23:59 |
+| conjunto | `120249790609380710` | Montserrat y 80 km (Barcelona está a unos 45), 18 años o más, sólo Instagram y sin historias. Del 28-dic a las 10:40 al 3-ene a las 23:59 |
 | anuncio | `120249799777570710` | El [reel publicado](https://www.instagram.com/reel/DhfKyqUqMBz/) el 28-dic a las 10:23 (creativo `1931576764706112`), sin botón y con la etiqueta de IA. Es la versión nueva, comprobada en el vídeo que sirve Instagram |
 
-- **Empieza cuando acaba Ronda** (30-dic, 23:59). Así se sabe cuál trae los seguidores.
+- **Coincide con Ronda hasta el 30-dic.** Esos días el número de seguidores de la cuenta no dice cuál los trae: se mira lo que Meta le apunta a cada una (`instagram_profile_follow_v2`). La cuenta tenía 173 al empezar.
 - **A los 20 € se mira.** Sigue si cada seguidor sale a 1,50 € o menos, la misma vara que Ronda.
 - Lo que puede fallar: casi todo irá a la ciudad de Barcelona, con más anuncios que Ronda. No hay medida nuestra de allí.
 - El primer comentario se escribe también en la copia del anuncio (`CAMPANA-RONDA.md`).
