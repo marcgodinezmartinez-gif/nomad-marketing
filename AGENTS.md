@@ -179,6 +179,9 @@ cuatro anuncios), `invitacion` (/join), `recomendacion` (/r), y lo que lleve UTM
   los seguidores lo son, y ninguno se ha apuntado); francés e inglés no tienen ni una señal
   y no se doblan. La regla superficie por superficie está en `piezas/destacadas/README.md`.
 - **No se compran seguidores. Nunca.**
+- **Un regalo o un sorteo no puede pedir a cambio que sigan, comenten, den a me gusta o compartan** (28-dic, #26). La [norma de spam de Meta](https://transparency.meta.com/policies/community-standards/spam/)
+  lo prohíbe con anuncio y sin él, y rechazó el de los 20 itinerarios a los cuatro minutos. Pedir un comentario o un seguidor **sin dar nada** sí vale: es lo que hace Ronda. La norma se lee antes
+  de fabricar la pieza, no después.
 
 ## Las piezas y cómo se fabrican
 

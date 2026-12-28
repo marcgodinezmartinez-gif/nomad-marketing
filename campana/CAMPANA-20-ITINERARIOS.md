@@ -1,6 +1,9 @@
 # «Regalamos 20 itinerarios» (seguidores y destinos)
 
-Encargo del dueño, 27-dic-2026. Issue #26. La campaña está encendida desde esa noche (abajo).
+**Cancelada el 28-dic-2026, antes de dar ningún viaje.** Meta rechazó el anuncio (abajo, por qué) y el dueño la quería así o nada: «yo queria que fuese que me sigan y comenten». Con su «si, apágalo todo» se pausó la
+campaña, se quitaron las bases de la web y se borraron los 20 códigos. El vídeo b y los textos de abajo cumplen la norma y no se han publicado.
+
+Encargo del dueño, 27-dic-2026. Issue #26.
 
 La idea, con sus palabras: «abrirla y que la gente pues eso nos siga, comente el destino al que va, entonces por privado contactaremos con ellos».
 
