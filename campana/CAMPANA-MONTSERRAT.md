@@ -1,6 +1,6 @@
 # Campaña «Montserrat» (comentarios, cerca de Barcelona)
 
-Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El reel es `piezas/a-mano-video/montserrat/`. El dueño lo sube **el martes 29-dic**, no el 28, que es el día de los Inocentes.
+Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El reel es `piezas/a-mano-video/montserrat/`. El dueño lo sube **el lunes 28-dic**; se le había propuesto el 29, por los Inocentes.
 
 **El vídeo definitivo y la portada, entregados al dueño el 27-dic.** El texto y el comentario fijado están en el README del reel.
 

@@ -8,7 +8,7 @@ Montados el 22-dic-2026 a partir de los guiones de `campana/CARRUSELES.md`. **Lo
 | `quien` | 8 | Los muñecos de papel del vídeo 01 | Cuando sea |
 | `londres` | 7 | **A mano**: fotos reales, círculos y letra manuscrita, el mapa de la app y las horas en su estilo | El 23-dic, lo sube el dueño: el pie avisa de que cierran del 24 al 26 |
 | `espana-o-no` | 8 | **A mano**: siete fotos, dos botones con el estilo de la app y las soluciones al final | El 24-dic por la mañana, antes de la cena |
-| `sorteo-reyes` | 4 | **A mano**: tres viajes de Nomad, uno de cada precio | El 27-dic. **Antes, el nombre de quien organiza en las bases** (#25) |
+| `sorteo-reyes` | 4 | **A mano**: tres viajes de Nomad, uno de cada precio | **Descartado el 28-dic (#25): no se publica.** Pide seguir y comentar a cambio de un premio, y Meta no lo admite |
 
 La marca sale sólo en la última tarjeta. En la segunda de `reyes` se nombra Nomad porque es el paso que se explica.
 
@@ -118,6 +118,8 @@ Siete fotos y una pregunta: ¿es España, sí o no? Las soluciones, en la últim
 #adivinaellugar #viajarporespaña #rinconesdeespaña #humorviajero #nochebuena
 
 ### Sorteo de Reyes
+
+**Descartado el 28-dic, no se publica** (#25).
 
 Ya vienen los Reyes, y este año traen tres viajes en Nomad: uno de hasta 3 días, otro de hasta 7 y otro de hasta 30.
 

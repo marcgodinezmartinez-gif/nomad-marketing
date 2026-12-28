@@ -49,7 +49,7 @@ Las fotos, con su licencia y su crédito.
 - Archivar las 11 caducadas. Se pueden recuperar.
 - Tres fijadas: «Dinos tu pueblo», el Louvre y un plan útil.
 - La primera petición sale de la cuenta personal del dueño, que es de donde vienen hoy las visitas.
-- Si se hace el sorteo (#25), que para participar haya que escribir el pueblo.
+- ~~Si se hace el sorteo (#25), que para participar haya que escribir el pueblo.~~ Descartado el 28-dic: Meta no admite dar algo a cambio de comentar.
 
 ## Cuándo se para
 

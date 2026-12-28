@@ -21,7 +21,7 @@ PY=<python con opencv, Pillow y soundfile> bash montar.sh
 
 ## El texto
 
-> ¿Qué sitio te cuento ahora? Escríbelo aquí abajo. Osuna ya está apuntado.
+> ¿Qué sitio te cuento ahora? Escríbelo aquí abajo y síguenos para verlo. Osuna ya está apuntado.
 >
 > Hoy, Montserrat, muy cerca de Barcelona. Es un montón de piedras de río. Hace unos 40 millones de años había otras montañas donde hoy está el mar, y un río fue trayendo sus piedras hasta aquí. Con el tiempo se pegaron.
 >
@@ -37,9 +37,9 @@ PY=<python con opencv, Pillow y soundfile> bash montar.sh
 >
 > #montserrat #barcelona #catalunya #escapadas #geologia
 
-**Comentario fijado:** «¿Cómo subiste tú a Montserrat: andando, en el cremallera o en el aeri?» **Ubicación:** Montserrat. **Etiqueta de IA:** marcada (la voz es sintética y la mesa es 3D).
+**Comentario fijado:** «Y no, no es una inocentada. ¿Cómo subiste tú a Montserrat: andando, en el cremallera o en el aeri?» **Ubicación:** Montserrat. **Etiqueta de IA:** marcada (la voz es sintética y la mesa es 3D).
 
-**Que no salga el 28 de diciembre**, el día de los Inocentes.
+Se le propuso no publicarlo el 28 de diciembre, el día de los Inocentes. El dueño lo sube ese día «igualmente», y por eso el comentario fijado empieza así. En la copia del anuncio, que sale el 31, va sin esa frase.
 
 ## Las fuentes
 
