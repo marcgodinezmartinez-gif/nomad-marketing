@@ -123,3 +123,5 @@ El dueño preguntó por más zonas. El vídeo de Ronda no sale de la suya: 3.205
 dice el dueño: «ahora mismo únicamente estamos ganando público de Sevilla y bueno, de Ronda y alrededores».
 
 La siguiente zona ya está decidida: cerca de Barcelona, y sin parar ésta. Va en `CAMPANA-BESALU.md`. Segovia se guarda.
+
+**28-dic, 10:10, por las capturas del dueño:** 3 comentarios en Facebook y 8 en Instagram contando sus respuestas. Se le propusieron cuatro respuestas, cada una con una pregunta sobre Ronda.

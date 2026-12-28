@@ -3,13 +3,13 @@ Lo mismo que ../besalu/guion.py. Las tomas (Kore, piezas/ia/voz.py) están en ba
 import sys, os, json, subprocess
 AQ = os.path.dirname(os.path.abspath(__file__)); RITMO = 1.13
 # (toma, lo que se lee, silencio antes)
-F = [('n1', 'Montserrat es un montón de piedras de río.', .10),
+F = [('n1', 'Montserrat está hecha de piedras de río.', .10),
      ('n2', 'Soy la audioguía de Nomad. Y hoy paramos aquí, muy cerca de Barcelona.', .30),
      ('n3', 'Hace cuarenta millones de años, esta montaña no existía.', .34),
      ('n4', 'Había otras, ahí. Donde hoy está el mar.', .26),
      ('n5', 'De esas montañas bajaba un río que arrastraba piedras. Y las iba dejando aquí, unas encima de otras.', .30),
      ('n6', 'Así, durante millones de años. Hasta que se pegaron, como el cemento.', .30),
-     ('n7', 'Y ese montón de piedras es Montserrat.', .30),
+     ('n7', 'Y todas esas piedras son Montserrat.', .30),
      ('n8', 'Cuando vayas, compruébalo. Del monasterio sale un paseo fácil, pegado a la pared. Acércate, y verás las piedras.', .34),
      ('n9', 'Así son las guías de Nomad: tú paseas, y yo te cuento lo que ves. ¿Qué sitio te cuento ahora?', .95)]
 if __name__ == '__main__':

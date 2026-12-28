@@ -34,7 +34,7 @@ def pega(o, tr, cx, cy):
     A, B = zona(0, 0); q = np.clip(m[B], 0, 1)[..., None]; o[A] = o[A] * (1 - q) + p[B] * q
 def D(t0, t1, L, y=380, tam=82, v=()):                                       # un letrero: sus tiras y cuándo entra cada una
     return (t0, t1, L, y, tam, v)
-R = [D(0, C['b'], [(0, 'Montserrat es un montón'), (0, 'de piedras de río')], 400, 98),
+R = [D(0, C['b'], [(0, 'Montserrat está hecha'), (0, 'de piedras de río')], 400, 98),
      D(C['b'], C['c'], [(C['b'], 'Soy la audioguía de Nomad'), (en('n2', 'hoy') - .05, 'Hoy paramos aquí'), (en('n2', 'muy') - .05, 'muy cerca de Barcelona')], 1150, 88),
      D(C['c'], en('n4') - .1, [(C['c'], 'Hace 40 millones de años'), (en('n3', 'esta') - .05, 'esta montaña no existía')], 380, 88),
      D(en('n4') - .1, en('n5') - .1, [(en('n4') - .1, 'Había otras, ahí'), (en('n4', 'Donde') - .05, 'Donde hoy está el mar')], 380, 88),
@@ -42,7 +42,7 @@ R = [D(0, C['b'], [(0, 'Montserrat es un montón'), (0, 'de piedras de río')], 
      D(en('n5', 'Y') - .06, en('n6') - .1, [(en('n5', 'Y') - .06, 'Y las iba dejando aquí'), (en('n5', 'unas') - .05, 'unas encima de otras')], 380, 88),
      D(en('n6') - .1, en('n6', 'Hasta') - .06, [(en('n6') - .1, 'Así, durante'), (en('n6', 'millones') - .05, 'millones de años')], 380, 88),
      D(en('n6', 'Hasta') - .06, en('n7') - .1, [(en('n6', 'Hasta') - .06, 'Hasta que se pegaron'), (en('n6', 'como') - .05, 'como el cemento')], 380, 88),
-     D(en('n7') - .1, C['e2'], [(en('n7') - .1, 'Y ese montón de piedras')], 400, 92), D(C['e2'], C['f'], [(C['e2'], 'es Montserrat')], 400, 120),
+     D(en('n7') - .1, C['e2'], [(en('n7') - .1, 'Y todas esas piedras')], 400, 98), D(C['e2'], C['f'], [(C['e2'], 'son Montserrat')], 400, 120),
      D(C['f'], en('n8', 'Del') - .08, [(C['f'], 'Cuando vayas'), (en('n8', 'compruébalo') - .05, 'compruébalo')], 380, 92),
      D(en('n8', 'Del') - .08, C['g'], [(en('n8', 'Del') - .08, 'Del monasterio sale'), (en('n8', 'un') - .05, 'un paseo fácil'), (en('n8', 'pegado') - .05, 'pegado a la pared')], 340, 88),
      D(C['g'], C['h'], [(C['g'], 'Acércate'), (en('n8', 'y') - .05, 'y verás las piedras')], 380, 96),

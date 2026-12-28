@@ -2,7 +2,7 @@
 
 Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El reel es `piezas/a-mano-video/montserrat/`. El dueño lo sube **el lunes 28-dic**; se le había propuesto el 29, por los Inocentes.
 
-**El vídeo definitivo y la portada, entregados al dueño el 27-dic.** El texto y el comentario fijado están en el README del reel.
+**El vídeo definitivo y la portada, entregados al dueño el 28-dic, sin «un montón de piedras»** (el porqué, en su README). El texto y el comentario fijado están en el README del reel.
 
 **En borrador desde el 27-dic**, con su sí a prepararla. No gasta nada: falta el anuncio, que sale del reel publicado.
 

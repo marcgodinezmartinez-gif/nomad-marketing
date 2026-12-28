@@ -1,13 +1,13 @@
-# Montserrat: un montón de piedras de río («Una parada con Nomad», 3)
+# Montserrat: hecha de piedras de río («Una parada con Nomad», 3)
 
 Montado el 27-dic-2026. El dueño, al ver Besalú: «dale otro estilo al video y cuenta otra cosa no crees?». Al ver la muestra de cartón: «montalo pero que se ves mejor, que no parezca IA». Y al ver el primer borrador: «el gancho final deberia hacer que la gente sepa que estas historias son de las guias de nomad» y «la explicacion es un poco mierda. no se entiende mucho». Lo publica el dueño.
 
 - **El estilo:** vídeo y fotos reales de Montserrat, y una mesa con un mapa de carreteras, piedras de río y lana, movidos a mano a 10 fotos por segundo. Lo que se dice va en tiras de papel con la letra de la app.
 - **La mesa está hecha en 3D** (Blender), con lo de encima sacado de cosas reales: el mapa del IGN, piedras y madera escaneadas y la luz medida en una habitación. Las piedras caen con física. La primera muestra, una maqueta de cartón con banderitas, se quitó: se notaba el ordenador.
-- **La historia, con una sola idea:** Montserrat es un montón de piedras de río. Había otras montañas donde hoy está el mar; un río trajo sus piedras hasta aquí y se pegaron. Se comprueba allí.
+- **La historia, con una sola idea:** Montserrat está hecha de piedras de río. Había otras montañas donde hoy está el mar; un río trajo sus piedras hasta aquí y se pegaron. Se comprueba allí.
 - **Nomad, al principio y al final:** la voz se presenta como la audioguía, y acaba con un móvil encima del mapa: la guía de Montserrat, con las piedras de río en su texto.
 
-43 segundos, con la voz de Kore y sonidos, sin música. Sale en `salida/parada-montserrat.mp4` y la portada en `salida/parada-montserrat-portada.jpg`.
+43 segundos, con la voz de Kore y sonidos, sin música. Sale en `salida/parada-montserrat-2.mp4` (`parada-montserrat.mp4` es el de antes, sin publicar) y la portada en `salida/parada-montserrat-portada.jpg`.
 
 ```bash
 B=/opt/v01/.venv/bin/python                       # el de Blender (bpy)
@@ -19,11 +19,13 @@ PY=<python con opencv, Pillow y soundfile> bash montar.sh
 
 `uno.py` saca una foto suelta y `ver.py` una hoja con las que hay. `anima.py rinde <i> <de> 480` hace un borrador en diez minutos.
 
+**El 28-dic se quitó «un montón de piedras».** El dueño: «a lo mejor crea controversia empezar diciendo 'montserrat es un monton de piedras de rio'». Para mucha gente de allí la montaña es un símbolo, y el anuncio sale a 80 km. La voz, los rótulos, la portada y el texto dicen ahora «está hecha de piedras de río», y al final, «y todas esas piedras son Montserrat». Sólo cambian dos tomas y 160 fotogramas: `arranque.py`. De paso, el rótulo «es Montserrat» salía un segundo antes que la voz, y ya no.
+
 ## El texto
 
 > ¿Qué sitio te cuento ahora? Escríbelo aquí abajo y síguenos para verlo. Osuna ya está apuntado.
 >
-> Hoy, Montserrat, muy cerca de Barcelona. Es un montón de piedras de río. Hace unos 40 millones de años había otras montañas donde hoy está el mar, y un río fue trayendo sus piedras hasta aquí. Con el tiempo se pegaron.
+> Hoy, Montserrat, muy cerca de Barcelona. Está hecha de piedras de río. Hace unos 40 millones de años había otras montañas donde hoy está el mar, y un río fue trayendo sus piedras hasta aquí. Con el tiempo se pegaron.
 >
 > Para verlo:
 > 1. En el monasterio, busca el camino de los Degotalls. Es fácil: 1,6 km, unos 25 minutos. Al final se da la vuelta.
