@@ -53,6 +53,8 @@ Se le propuso no publicarlo el 28 de diciembre, el día de los Inocentes. El due
 | Las agujas las tallaron el agua y el hielo | [El medi natural del Bages](https://elmedinaturaldelbages.cat/?iec_path=/geologia/egeologia1.htm): «the erosion by water and ice which is responsible for sculpting and rounding the columnar structures». El primer guion decía «la lluvia», y ninguna fuente lo dice |
 | El camino de los Degotalls sale del monasterio y va pegado a la pared; 1,6 km, 25 minutos, dificultad baja | [Parc de Montserrat](https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/cami_degotalls/): «discorre a tocar de les parets que es desplomen des del Pla de la Trinitat» |
 
+**La fuente para enseñar, si alguien lo discute** (28-dic, llamaron «mentirosa» a la audioguía en el anuncio): el [Patronat de la Muntanya de Montserrat](https://muntanyamontserrat.gencat.cat/ca/el_parc/historia-i-origens/). Dice «còdols, sorres i un duríssim ciment calcari», traídos por «impetuosos rius procedents dels vessants d'un massís catalano-balear desaparegut». Dos diferencias con el vídeo: pone unos 50 millones de años donde decimos 40, y cuenta que los ríos daban a un mar que había ahí, que el vídeo se salta.
+
 **Inventado:** la forma y el sitio exacto de las montañas viejas, y por dónde bajaba el río. El montón de piedras y la lana lo explican, no lo miden.
 **Deducido:** que en la pared de los Degotalls se ven los cantos. Toda la montaña es de esa roca, y en la foto del monasterio se ven. Nadie de aquí ha ido a mirar.
 
