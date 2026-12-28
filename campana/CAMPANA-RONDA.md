@@ -127,3 +127,14 @@ La siguiente zona ya está decidida: cerca de Barcelona, y sin parar ésta. Va e
 **28-dic, 10:10, por las capturas del dueño:** 3 comentarios en Facebook y 8 en Instagram contando sus respuestas. Se le propusieron cuatro respuestas, cada una con una pregunta sobre Ronda.
 
 **Cómo se contesta a un comentario** (el dueño, 28-dic, a «Y desde abajo, todavía más. ¿Te quedaste arriba o bajaste al fondo del Tajo?»: «es flojisimo»). Una respuesta que vale para cualquier sitio no se manda. Tiene que llevar gracia o algo que sólo valga para ese sitio y esa persona, y salir de lo que ha escrito.
+
+**28-dic, a media mañana: 16,95 € y 6.171 personas.** 1.199 «me gusta», 72 compartidos, 10 guardados y 5 comentarios contados por Meta. La cuenta ha pasado de 160 a 173 seguidores: 1,30 € cada uno si fueran todos del anuncio. Meta se apunta 9 (1,88 €). El Louvre, que buscaba visitas al perfil, trajo 6 con 36 €.
+
+| | gastado | seguidores | comentarios |
+|---|---|---|---|
+| Reels | 9,36 € | 7 | 1 |
+| Feed | 7,59 € | 2 | 4 |
+| Menores de 35 | 3,42 € | 0 | 1 |
+| De 35 en adelante | 13,53 € | 9 | 4 |
+
+Son muy pocos para cambiar nada. Si en Montserrat se repite, el siguiente sale sólo en Reels.

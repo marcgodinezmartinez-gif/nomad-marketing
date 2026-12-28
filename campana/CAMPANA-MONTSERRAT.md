@@ -4,14 +4,21 @@ Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El ree
 
 **El vídeo definitivo y la portada, entregados al dueño el 28-dic, sin «un montón de piedras»** (el porqué, en su README). El texto y el comentario fijado están en el README del reel.
 
-**En borrador desde el 27-dic**, con su sí a prepararla. No gasta nada: falta el anuncio, que sale del reel publicado.
+**En borrador**, con su sí a prepararla, y el anuncio desde el 28-dic. No gasta nada hasta que el dueño diga que se encienda.
 
 | | número | |
 |---|---|---|
 | campaña | `120249790607920710` | «Instagram · comentarios · Montserrat, piedras de río»: interacción, **40 € en total como máximo**, como Ronda |
 | conjunto | `120249790609380710` | Montserrat y 80 km (Barcelona está a unos 45), 18 años o más, sólo Instagram y sin historias. Del 31-dic a las 00:00 al 3-ene a las 23:59 |
+| anuncio | `120249799777570710` | El [reel publicado](https://www.instagram.com/reel/DhfKyqUqMBz/) el 28-dic a las 10:23 (creativo `1864390611560878`), sin botón y con la etiqueta de IA. Es la versión nueva, comprobada en el vídeo que sirve Instagram |
 
-- **Empieza cuando acaba Ronda** (30-dic, 23:59). Así nunca hay más de dos encendidas: ésta y la de los 20 itinerarios.
+- **Empieza cuando acaba Ronda** (30-dic, 23:59). Así se sabe cuál trae los seguidores.
 - **A los 20 € se mira.** Sigue si cada seguidor sale a 1,50 € o menos, la misma vara que Ronda.
 - Lo que puede fallar: casi todo irá a la ciudad de Barcelona, con más anuncios que Ronda. No hay medida nuestra de allí.
 - El primer comentario se escribe también en la copia del anuncio (`CAMPANA-RONDA.md`).
+
+## Igual que Ronda, y se juzga por seguidores (28-dic)
+
+El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos ya 173 seguidores en instagram». Propuesto: igual, y a los 20 € sigue si hay 13 seguidores nuevos o más (1,50 € cada uno). El porqué, en los números de ese día en `CAMPANA-RONDA.md`.
+
+**Antes de encenderla:** al publicar se quitó del texto la línea de los mapas, y su licencia (CC BY 4.0) obliga a ponerla. El anuncio lleva una copia del texto: cuando el dueño la añada, se rehacen el creativo y el anuncio. Y falta el comentario fijado.
