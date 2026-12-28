@@ -22,3 +22,5 @@ Sustituye a la de Besalú (`CAMPANA-BESALU.md`), que no llegó a crearse. El ree
 El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos ya 173 seguidores en instagram». Propuesto: igual, y a los 20 € sigue si hay 13 seguidores nuevos o más (1,50 € cada uno). El porqué, en los números de ese día en `CAMPANA-RONDA.md`.
 
 **El crédito de los mapas.** Al publicar se quitó del texto, y su licencia (CC BY 4.0) obliga a ponerlo. El dueño lo añadió antes de encenderla y el anuncio se rehízo, porque lleva una copia del texto.
+
+**Primera mirada (28-dic, 12:02):** 0,34 € y 146 personas. 35 «me gusta», 1 compartido, 0 comentarios y 0 seguidores. No dice nada todavía. Mil personas salen a 2,33 €, y en Ronda a 2,70 €: de momento Barcelona no sale más cara.

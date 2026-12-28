@@ -138,3 +138,12 @@ La siguiente zona ya está decidida: cerca de Barcelona, y sin parar ésta. Va e
 | De 35 en adelante | 13,53 € | 9 | 4 |
 
 Son muy pocos para cambiar nada. Si en Montserrat se repite, el siguiente sale sólo en Reels.
+
+**28-dic, 12:02: 17,89 € y 6.622 personas.** Se está apagando, según lo que Meta le apunta:
+
+| | gastado | seguidores | comentarios |
+|---|---|---|---|
+| El primer día (26-dic) | 4,36 € | 4 | 4 |
+| Desde entonces | 13,53 € | 5 | 1 |
+
+Cada seguidor ha pasado de 1,09 € a 2,71 €. Propuesto al dueño: bajar el tope de 40 a 20 €, para que se pare sola.
