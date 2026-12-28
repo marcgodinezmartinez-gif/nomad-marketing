@@ -125,3 +125,5 @@ dice el dueño: «ahora mismo únicamente estamos ganando público de Sevilla y 
 La siguiente zona ya está decidida: cerca de Barcelona, y sin parar ésta. Va en `CAMPANA-BESALU.md`. Segovia se guarda.
 
 **28-dic, 10:10, por las capturas del dueño:** 3 comentarios en Facebook y 8 en Instagram contando sus respuestas. Se le propusieron cuatro respuestas, cada una con una pregunta sobre Ronda.
+
+**Cómo se contesta a un comentario** (el dueño, 28-dic, a «Y desde abajo, todavía más. ¿Te quedaste arriba o bajaste al fondo del Tajo?»: «es flojisimo»). Una respuesta que vale para cualquier sitio no se manda. Tiene que llevar gracia o algo que sólo valga para ese sitio y esa persona, y salir de lo que ha escrito.
