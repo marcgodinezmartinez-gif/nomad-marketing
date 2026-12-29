@@ -32,7 +32,7 @@ _c = {}
 def piezas():
     if not _c: f = limpia(); _c['f'] = f; _c['f2'] = cv2.resize(f, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); _c['d'] = fondo_de(); l = letras_de(f); _c['l'] = l; _c['l2'] = cv2.resize(l, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); h = cv2.resize(l, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); _c['h'] = np.clip(cv2.GaussianBlur(h, (0, 0), 7) * 2.6, 0, 1.4)
     return _c
-P0, PROF, TAM = C.P0, C.PROF, C.TAM; HOND = .46                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano
+P0, PROF, TAM = C.P0, C.PROF, C.TAM; HOND = .13                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano: con .46, al inclinar el móvil la bóveda y las letras se derretían
 #        cuándo (en el vídeo) · centro x y · ancho que se ve, en tantos por uno de la foto
 t0 = M0 + C.DENTRO + .35
 DENT = [(t0, None), (en('v4', 'cerraban'), .415, .665, .375), (en('v4', 'mercaderes'), .455, .668, .36), (en('v4', 'avisaba'), .915, .698, .185), (en('v4', 'se') - .05, .922, .696, .163), (en('v4', 'tendrá') + .25, .56, .60, .55), (en('v5') - .1, .52, .60, .59), (en('v5', 'ahí') + .10, .428, .70, .375), (C.VUELVE + M0, *C.LETRAS)]
