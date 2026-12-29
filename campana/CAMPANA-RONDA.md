@@ -117,6 +117,17 @@ El dueño preguntó por más zonas. El vídeo de Ronda no sale de la suya: 3.205
 - Lo segundo que mirar: 36 arcos son apuntados, rehechos en el siglo XV ([Wikipedia](https://es.wikipedia.org/wiki/Acueducto_de_Segovia)). La fecha de la destrucción, también por confirmar.
 - Si sale antes que Osuna, el texto lo dice, porque el de Ronda prometió que el próximo saldría de los comentarios.
 
+### 29-dic: el dueño ve Osuna floja y pregunta por el sur, Valencia o Bilbao
+
+- **Propuesta: Valencia, con el Miguelete.** Mide de contorno casi lo mismo que de alto hasta la terraza, 50,85 m. Un estudio sobre la torre lo dice dos veces: «a un robusto octógono de 50'85 m. de alto, viniendo a ser equivalente el perímetro» ([campaners.com](https://campaners.com/pdf/pdf3043.pdf)). También [valenciabonita](https://www.valenciabonita.es/2016/11/29/torre-del-micalet/).
+  - **Ninguna fuente da el contorno medido.** En OpenStreetMap (vía 625039852), cada lado sale a unos 6 m con sus esquinas, o sea unos 48: aproximado. En el guion se dice «casi lo mismo» y «hasta la terraza». Con la espadaña es más alta, y ahí las fuentes no coinciden (63 o 70 m).
+  - La torre está pegada a la catedral: no se le puede dar la vuelta con una cuerda. Se comprueba midiendo un lado y multiplicando por ocho.
+- **Reserva: Bilbao, con el Puente Bizkaia.** Se cruza en una barquilla que cuelga, para no cortar el paso a los barcos. De 1893, Patrimonio Mundial desde 2006.
+- **Sevilla, la Giralda sin escaleras:** muy conocida, y las fuentes no coinciden en si son 34 o 35 rampas.
+- **Málaga, la torre que falta:** el porqué se discute (la placa dice una cosa y los papeles de la parroquia otra).
+- **Descartado en Valencia: el cauce del Turia.** Es la historia de una riada, y allí sigue muy reciente la de 2024.
+- Osuna sigue «apuntado» en los comentarios fijados: se cumple más adelante, sin anuncio.
+
 ## 27-dic, a las 15:00
 
 10,26 €, 3.708 personas, 4.202 impresiones y 2.440 vistas de 3 segundos (58 %). 732 «me gusta», 43 compartidos, 7 guardados, 4 comentarios y 6 seguidores según Meta. **Todo el gasto, en Andalucía**, que es lo que
