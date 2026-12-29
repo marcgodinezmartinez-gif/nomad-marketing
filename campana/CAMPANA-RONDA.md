@@ -128,6 +128,16 @@ El dueño preguntó por más zonas. El vídeo de Ronda no sale de la suya: 3.205
 - **Descartado en Valencia: el cauce del Turia.** Es la historia de una riada, y allí sigue muy reciente la de 2024.
 - Osuna sigue «apuntado» en los comentarios fijados: se cumple más adelante, sin anuncio.
 
+**Más de Valencia (29-dic, las pidió el dueño).** Quiere el estilo de Montserrat, con un grupo que va de ruta, se para en el sitio y se mete en el móvil a oír la historia.
+
+- **La primera: la Lonja de la Seda, la pared que promete la vida eterna.** Una franja de letras doradas da la vuelta a la sala donde se cerraban los tratos. Dice que el mercader que no engaña rebosará de riquezas y gozará de la vida eterna ([traducción](https://www.barcelo.com/guia-turismo/es/espana/valencia/que-ver/lonja-de-la-seda/); [latín](https://en.wikipedia.org/wiki/Llotja_de_la_Seda)). De 1498 y a 11,20 m de altura, según la [ficha del Ayuntamiento](https://www.valencia.es/documents/20142/629631/1.16+LONJA+DE+LA+SEDA_firmado.pdf/8a127338-e710-2663-85e2-5cd38dee4e72).
+  - **Leído en la pared, no en Wikipedia:** en la [foto 18115964 de Pexels](https://www.pexels.com/photo/ceiling-of-the-lonja-de-la-seda-valencia-spain-18115964/) pone «PROXIMO ET NON DECIPIT», «y no engaña». Wikipedia copia «non deficit», «y no falta».
+  - La ficha habla de letras góticas y las de la foto son capitales romanas: en el guion no se dice cómo son.
+  - **La pregunta no puede ser «¿a quién se la leerías?»**: en Valencia acaba en política y en la riada de 2024. Mejor «si eres de Valencia, ¿lo habías leído?».
+- **El Tribunal de las Aguas:** cada jueves a las 12, en la calle, en la puerta de la catedral, y sin escribir nada ([Visit Valencia](https://www.visitvalencia.com/que-hacer-valencia/cultura-valenciana/monumentos-en-valencia/tribunal-aguas-valencia)). Sin mirar si hay imágenes.
+- **La casa de los gatos:** una casita a ras de suelo en la calle del Museo, de 2003. El azulejo habla de los cuatro gatos que quedaron en 1094, y eso es leyenda.
+- **La Estrecha:** 107 cm de fachada. Muy vista, y el récord se discute.
+
 ## 27-dic, a las 15:00
 
 10,26 €, 3.708 personas, 4.202 impresiones y 2.440 vistas de 3 segundos (58 %). 732 «me gusta», 43 compartidos, 7 guardados, 4 comentarios y 6 seguidores según Meta. **Todo el gasto, en Andalucía**, que es lo que
