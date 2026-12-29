@@ -147,3 +147,16 @@ Son muy pocos para cambiar nada. Si en Montserrat se repite, el siguiente sale s
 | Desde entonces | 13,53 € | 5 | 1 |
 
 Cada seguidor ha pasado de 1,09 € a 2,71 €. Propuesto al dueño: bajar el tope de 40 a 20 €, para que se pare sola.
+
+**29-dic, 10:25: 25,58 € y 9.411 personas.** Meta le apunta 13 seguidores (1,97 € cada uno), 5 comentarios, 1.728 «me gusta», 117 compartidos y 19 guardados. Por días:
+
+| día | gasto | seguidores | cada uno |
+|---|---|---|---|
+| 26-dic | 4,36 € | 4 | 1,09 € |
+| 27-dic | 10,12 € | 4 | 2,53 € |
+| 28-dic | 9,19 € | 4 | 2,30 € |
+| 29-dic, hasta las 10:25 | 1,91 € | 1 | 1,91 € |
+
+Montserrat, el mismo rato, a 1,04 €. Se le propone al dueño parar Ronda: quedan 14,42 € hasta su tope.
+
+**Si Meta contesta «Tool definitions have changed since your session started»**, volver a conectar el conector no basta: la sesión abierta sigue con la herramienta de antes. Una sesión nueva sí la lee (`create_session`, sólo lectura, medio minuto).

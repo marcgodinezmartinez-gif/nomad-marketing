@@ -24,3 +24,5 @@ El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos
 **El crédito de los mapas.** Al publicar se quitó del texto, y su licencia (CC BY 4.0) obliga a ponerlo. El dueño lo añadió antes de encenderla y el anuncio se rehízo, porque lleva una copia del texto.
 
 **Primera mirada (28-dic, 12:02):** 0,34 € y 146 personas. 35 «me gusta», 1 compartido, 0 comentarios y 0 seguidores. No dice nada todavía. Mil personas salen a 2,33 €, y en Ronda a 2,70 €: de momento Barcelona no sale más cara.
+
+**29-dic, 10:25: 10,41 € y 4.936 personas.** Meta le apunta 10 seguidores: 1,04 € cada uno, por debajo del límite de 1,50 €. 1.098 «me gusta», 29 compartidos, 6 guardados y 6 comentarios. Mil personas salen a 2,11 €. El vídeo entero lo ven 230 de 4.980 reproducciones. Se deja como está hasta los 20 €.
