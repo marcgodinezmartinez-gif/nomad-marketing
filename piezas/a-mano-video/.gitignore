@@ -3,3 +3,4 @@ f/
 *.mp4
 mezcla.wav
 __pycache__/
+*.log
