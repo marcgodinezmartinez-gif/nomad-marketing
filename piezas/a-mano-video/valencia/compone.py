@@ -5,8 +5,8 @@ import numpy as np, cv2
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [AQ, AQ + '/../montserrat']
 import camara as C
 import importlib.util as iu; _e = iu.spec_from_file_location('papeles', AQ + '/../montserrat/compone.py'); K = iu.module_from_spec(_e); _e.loader.exec_module(K)      # las tiras de papel y el grano, de Montserrat
-W, H, FPS = 1080, 1920, 30; ALTO = int(os.environ.get('ALTO', 1280)); en, sua, lin, suave = C.en, C.sua, C.lin, C.suave; cv2.setNumThreads(1)
-FIN = round(C.G['voz'][-1]['w'][-1][2] + 1.9, 2); M0 = C.MESA
+(W, H), FPS = (2160, 3840) if os.environ.get('GRANDE') else (1080, 1920), 30; ALTO = int(os.environ.get('ALTO', 1280)); en, sua, lin, suave = C.en, C.sua, C.lin, C.suave; cv2.setNumThreads(1)
+FIN = C.FIN; M0 = C.MESA; VV = C.vuelta()
 # ---------------------------------------------------------------- la sala: una foto con fondo. Lo cercano se mueve más
 F = cv2.imread(AQ + '/baja/real/lonja.jpg')[..., ::-1]; FH, FW = F.shape[:2]
 def suaviza(q):
@@ -32,14 +32,14 @@ _c = {}
 def piezas():
     if not _c: f = limpia(); _c['f'] = f; _c['f2'] = cv2.resize(f, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); _c['d'] = fondo_de(); l = letras_de(f); _c['l'] = l; _c['l2'] = cv2.resize(l, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); h = cv2.resize(l, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); _c['h'] = np.clip(cv2.GaussianBlur(h, (0, 0), 7) * 2.6, 0, 1.4)
     return _c
-P0 = (.47, .60); PROF = 4.6; TAM = 7.0; HOND = .46                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano
+P0, PROF, TAM = C.P0, C.PROF, C.TAM; HOND = .46                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano
 #        cuándo (en el vídeo) · centro x y · ancho que se ve, en tantos por uno de la foto
 t0 = M0 + C.DENTRO + .35
-DENT = [(t0, None), (en('v4', 'cerraban'), .415, .665, .375), (en('v4', 'mercaderes'), .455, .668, .36), (en('v4', 'avisaba'), .915, .698, .185), (en('v4', 'se') - .05, .922, .696, .163), (en('v4', 'tendrá') + .25, .56, .60, .55), (FIN + .2, .50, .58, .66)]
+DENT = [(t0, None), (en('v4', 'cerraban'), .415, .665, .375), (en('v4', 'mercaderes'), .455, .668, .36), (en('v4', 'avisaba'), .915, .698, .185), (en('v4', 'se') - .05, .922, .696, .163), (en('v4', 'tendrá') + .25, .56, .60, .55), (en('v5') - .1, .52, .60, .59), (en('v5', 'ahí') + .10, .428, .70, .375), (C.VUELVE + M0, *C.LETRAS)]
 def ojo(t):
     """Dónde está la cámara, en la mesa y dentro. Devuelve ojo, ejes, y la foto: su altura, su ancho y su centro."""
     q = t - M0; ab = sua(lin(q, C.ENCIENDE + .25, C.DENTRO - .1)); z = .27 - PROF * ab; tam = 3.9 + (TAM - 3.9) * ab
-    if t < t0: o, m = C.fuera(q); return o, C.base(o, m), z, tam
+    if t < t0 or q >= C.VUELVE - 1e-6: o, m = C.fuera(q); return o, C.base(o, m), z, tam
     k = tam / (2 * C.TG * W / H); o, m = C.fuera(C.DENTRO + .35); ini = (t0, *a_foto(o, tam), (o[2] - z) / k); u, v, w = suave([ini] + DENT[1:], t); x, y = (u - P0[0]) * tam, -(v - P0[1]) * tam * FH / FW; c, s = math.cos(C.GIRO), math.sin(C.GIRO); o = (x * c - y * s, x * s + y * c, z + w * k); return o, C.base(o, (o[0] - .0001 * -s, o[1] + .0001 * c, z)), z, tam
 def a_foto(o, tam): c, s = math.cos(C.GIRO), math.sin(C.GIRO); x, y = o[0] * c + o[1] * s, -o[0] * s + o[1] * c; return P0[0] + x / tam, P0[1] - y / (tam * FH / FW)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); RX, RY = (xx + .5 - W / 2) / (H / 2) * C.TG, -(yy + .5 - H / 2) / (H / 2) * C.TG
@@ -55,10 +55,18 @@ def brillo(t, u):
     k = np.zeros_like(u)
     if t < M0: return .30 + .85 * np.clip((lin(t, 0, 1.1) * .36 - (u - .30)) / .05, 0, 1)
     a = en('v3', '¿Veis'); k = 1.35 * np.clip((sua(lin(t, a - .1, a + .75)) * 1.3 - u) / .15, 0, 1) * (1 - .45 * sua(lin(t, en('v4', 'mercaderes'), en('v4', 'mercaderes') + .8)))
-    a = en('v4', 'no') - .1; w = sua(lin(t, a, a + .5)) * (1 - sua(lin(t, en('v4', 'tendrá'), en('v4', 'tendrá') + .7))); k = np.maximum(k * (1 - .5 * w), w * 1.25 * np.clip((u - .926) / .008, 0, 1)); a = en('v4', 'tendrá') + .1; return np.maximum(k, sua(lin(t, a, a + 1.1)) * 1.45)
+    a = en('v4', 'no') - .1; w = sua(lin(t, a, a + .5)) * (1 - sua(lin(t, en('v4', 'tendrá'), en('v4', 'tendrá') + .7))); k = np.maximum(k * (1 - .5 * w), w * 1.25 * np.clip((u - .926) / .008, 0, 1)); a = en('v4', 'tendrá') + .1; k = np.maximum(k, sua(lin(t, a, a + 1.1)) * 1.45 * (1 - .75 * sua(lin(t, a + 1.7, a + 2.6)))); a = en('v5', 'ahí') - .1; return np.maximum(k, 1.5 * np.clip((sua(lin(t, a, a + .8)) * .45 - (u - .22)) / .06, 0, 1))
+_g = []
+def guia(t):
+    """La pantalla de la app, tumbada en el cristal del móvil."""
+    if not _g:
+        i = cv2.imread(AQ + '/baja/movil.png')[..., ::-1]
+        while i.shape[1] > 90: _g.append(i); i = cv2.pyrDown(i)
+    q = t - M0; T = max((v for v in VV if v <= q + .002), default=VV[0]); o, m = C.fuera(T); r, u, f = C.base(o, m); d = [RX * r[i] + RY * u[i] + f[i] for i in range(3)]; s = (.27 - o[2]) / np.minimum(d[2], -.05); X, Y = o[0] + d[0] * s, o[1] + d[1] * s; c, n = math.cos(C.GIRO), math.sin(C.GIRO); U, V = (X * c + Y * n) / C.PW + .5, .5 - (-X * n + Y * c) / C.PH
+    an = 1179 * float(abs(U[H // 2, W // 2 + 40] - U[H // 2, W // 2 - 40])) / 80; k = min(len(_g) - 1, max(0, int(math.log2(max(1, an)) + .35))); i = _g[k]; h, w = i.shape[:2]; return cv2.remap(i, U * w - .5, V * h - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) * np.array([.955, .945, .92], np.float32)
 _m = {}
 def mesa(q):
-    T = q if q > 4.4 else math.floor(q * 15 + 1e-6) / 15; n = f'{round(round(T, 4) * 1000):05d}'
+    T = max((v for v in VV if v <= q + .002), default=VV[0]) if q > 9 else q if q > 4.4 else math.floor(q * 15 + 1e-6) / 15; n = f'{round(round(T, 4) * 1000):05d}'
     if n not in _m:
         _m.clear(); d = f'{AQ}/baja/t{ALTO}/{n}'; L = [cv2.imread(d + s) for s in ('.png', '-m.png')]; assert L[0] is not None, d; _m[n] = (cv2.resize(L[0][..., ::-1], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32), None if L[1] is None else np.clip(cv2.resize(L[1][..., 1], (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 250, 0, 1))
     return _m[n]
@@ -67,10 +75,10 @@ def fondo(t):
     if t < M0:                                                             # el principio: las letras, de cerca
         P = piezas(); u, v, w = hook(t); U, V = u + (xx / W - .5) * w, v + (yy / H - .5) * w * H / W * FW / FH; im = cv2.remap(P['f'], U * FW, V * FH, cv2.INTER_LINEAR).astype(np.float32); L, B = cv2.remap(P['l'], U * FW, V * FH, cv2.INTER_LINEAR), cv2.remap(P['h'], U * FW / 4, V * FH / 4, cv2.INTER_LINEAR); b = brillo(t, U); im = im * (1 - .28 * (1 - np.clip(L + B, 0, 1)))[..., None]; return im + (L * b)[..., None] * np.array([150, 112, 40], np.float32) + (B * b)[..., None] * np.array([58, 34, 6], np.float32), 'sala'
     q = t - M0
-    if q >= C.DENTRO + 1e-6:
+    if C.DENTRO + 1e-6 <= q < VV[0] - .002:
         g = rapido(t); v = [sala(t + k * .6 / FPS / g) for k in range(g)]; return sum(v) / len(v), 'sala'
     a, m = mesa(q); o = grada(a)
-    if m is not None: e = sua(lin(q, C.ENCIENDE, C.ENCIENDE + .35)); o = o + (cala(sala(t)) - o) * (m * e)[..., None]
+    if m is not None: e = sua(lin(q, C.ENCIENDE, C.ENCIENDE + .35)); g = sua(lin(q, C.GUIA, C.GUIA + .4)); s = cala(sala(t)) if g < 1 else 0; s = s * (1 - g) + guia(t) * g if g else s; o = o + (s - o) * (m * e)[..., None]
     return o, 'mesa'
 def rapido(t):
     """Cuántas fotos hay que sumar para que la estela no se vea a saltos."""
@@ -81,8 +89,10 @@ D = K.D; R = [D(0, M0, [(0, 'En Valencia'), (en('v1', 'hay') - .05, 'hay una par
      D(M0, en('v2', 'Hoy') - .06, [(M0, 'Soy la audioguía de Nomad')], 330, 88), D(en('v2', 'Hoy') - .06, en('v3') - .06, [(en('v2', 'Hoy') - .06, 'Hoy paramos aquí'), (en('v2', 'en') - .05, 'en la Lonja de la Seda')], 330, 92),
      D(en('v3') - .06, en('v3', '¿Veis') - .06, [(en('v3') - .06, 'Mirad arriba')], 625, 104), D(en('v3', '¿Veis') - .06, en('v4') - .1, [(en('v3', '¿Veis') - .06, '¿Veis esas letras?')], 330, 104),
      D(en('v4') - .1, en('v4', 'Y') - .06, [(en('v4') - .1, 'Aquí cerraban sus tratos'), (en('v4', 'los') - .05, 'los mercaderes')], 330, 88), D(en('v4', 'Y') - .06, en('v4', 'el') - .08, [(en('v4', 'Y') - .06, 'Y la pared'), (en('v4', 'les') - .05, 'les avisaba')], 330, 100),
-     D(en('v4', 'el') - .08, en('v4', 'y') - .06, [(en('v4', 'el') - .08, 'El que no engañe'), (en('v4', 'se') - .05, 'se hará rico')], 330, 100), D(en('v4', 'y') - .06, 99, [(en('v4', 'y') - .06, 'y tendrá'), (en('v4', 'la', 2) - .05, 'la vida eterna')], 330, 112)]
-K.R = R; K.FIJOS = [(en('v4', 'no') - .05, en('v4', 'se') + .22, 600, 1345, '«non decipit»: no engaña', 70, True, False)]
+     D(en('v4', 'el') - .08, en('v4', 'y') - .06, [(en('v4', 'el') - .08, 'El que no engañe'), (en('v4', 'se') - .05, 'se hará rico')], 330, 100), D(en('v4', 'y') - .06, en('v5') - .08, [(en('v4', 'y') - .06, 'y tendrá'), (en('v4', 'la', 2) - .05, 'la vida eterna')], 330, 112),
+     D(en('v5') - .08, en('v5', 'Por') - .08, [(en('v5') - .08, 'Más de 500 años después'), (en('v5', 'ahí') - .06, 'ahí sigue')], 330, 92), D(en('v5', 'Por') - .08, en('v6') - .08, [(en('v5', 'Por') - .08, 'Por si acaso')], 330, 120),
+     D(en('v6', 'vais') - .06, en('v6', '¿Dónde') - .08, [(en('v6', 'vais') - .06, 'Vais juntos'), (en('v6', 'os') - .05, 'os paráis'), (en('v6', 'y') - .05, 'y yo os lo cuento')], 440, 78), D(en('v6', '¿Dónde') - .08, 99, [(en('v6', '¿Dónde') - .08, '¿Dónde paramos ahora?')], 440, 92)]
+K.R = R; K.FIJOS = [(en('v4', 'no') - .05, en('v4', 'se') + .22, 600, 1345, '«non decipit»: no engaña', 70, True, False), (en('v6') - .08, 99, 540, 300, 'Así son las guías de Nomad', 88, True, True)]
 def cuadro(n):
     t = n / FPS; o, k = fondo(t); o = cala(o) if k == 'sala' else o; o = o * K.VI; g = K._g[(n // 2) % 5]; l = o.mean(-1) / 255; o = o + (g * (2.4 + 3.0 * (1 - np.abs(2 * l - 1))))[..., None]; K.letreros(o, t); return np.clip(o, 0, 255).astype(np.uint8)
 if __name__ == '__main__':

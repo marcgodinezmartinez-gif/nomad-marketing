@@ -6,7 +6,9 @@ AQ = os.path.dirname(os.path.abspath(__file__)); RITMO = 1.13
 F = [('v1', 'En Valencia hay una pared que promete la vida eterna.', .15),
      ('v2', 'Soy la audioguía de Nomad. Hoy paramos aquí, en la Lonja de la Seda.', .35),
      ('v3', 'Mirad arriba. ¿Veis esas letras?', .45),
-     ('v4', 'Aquí cerraban sus tratos los mercaderes. Y la pared les avisaba: el que no engañe se hará rico... y tendrá la vida eterna.', .40)]      # la muestra
+     ('v4', 'Aquí cerraban sus tratos los mercaderes. Y la pared les avisaba: el que no engañe se hará rico... y tendrá la vida eterna.', .40),
+     ('v5', 'Más de quinientos años después, ahí sigue. Por si acaso.', .80),
+     ('v6', 'Así son las guías de Nomad: vais juntos, os paráis, y yo os lo cuento. ¿Dónde paramos ahora?', .55)]
 if __name__ == '__main__':
     import importlib.util as iu; e = iu.spec_from_file_location('alineador', AQ + '/../3d/guion.py'); g = iu.module_from_spec(e); e.loader.exec_module(g); palabras, alinea = g.palabras, g.alinea; os.makedirs(AQ + '/act', exist_ok=True)
     from faster_whisper import WhisperModel

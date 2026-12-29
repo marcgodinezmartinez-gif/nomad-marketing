@@ -51,8 +51,18 @@ sua, lin = C.sua, C.lin
 SITIO = [(-.62, -2.30), (.56, -2.22), (-1.34, -1.30), (1.40, -1.18), (-.02, -2.62)]
 SALE = [(-.55, -7.2), (.55, -7.0), (-1.05, -6.3), (1.10, -6.2), (.05, -8.0)]
 RIT = [(0, 3.55), (.12, 3.45), (.05, 3.5), (.22, 3.55), (.28, 3.6)]
+CAMINO = [((-1.35, -1.6), (-1.55, 1.2), (-1.25, 3.3)), ((1.75, -1.9), (2.05, 1.2), (1.50, 3.9)), ((-1.42, -.2), (-1.75, 2.6), (.05, 4.9)), ((1.95, -.3), (2.25, 2.0), (2.45, 4.6)), ((1.35, -2.75), (1.75, -.9), (1.85, 1.35))]      # se van rodeando el móvil, unos por cada lado
+RIT2 = [(.10, 3.5), (.24, 3.6), (0, 3.6), (.06, 3.5), (.42, 3.4)]
+def sigue(k, t):
+    """La parada ha terminado: se enderezan, se giran y siguen la ruta."""
+    t = math.floor(t * 7.5 + 1e-6) / 7.5 - C.SIGUE; a, d = RIT2[k]; u = max(0, (t - a) / d); L = [Vector(SITIO[k])] + [Vector(p) for p in CAMINO[k]]; e = min(1, u); q = L
+    w = (1 - e) ** 3 * q[0] + 3 * e * (1 - e) ** 2 * q[1] + 3 * e * e * (1 - e) * q[2] + e ** 3 * q[3]; v = 3 * (1 - e) ** 2 * (q[1] - q[0]) + 6 * e * (1 - e) * (q[2] - q[1]) + 3 * e * e * (q[3] - q[2]); w = w + v * (u - e)
+    mira = math.atan2(SITIO[k][0], -SITIO[k][1]); al = math.atan2(-v.x, v.y); g = mira + (al - mira) * sua(lin(t, a - .15, a + .30)); anda = t > a; n = int(round((t - a) * 7.5)) + k; x = noise.noise(Vector((n * .7, k, 5))) * .02 if anda else 0
+    lad = (1 if (n // 2) % 2 else -1) * math.radians(8.5) if anda else 0; alza = .055 if anda and n % 2 else 0; asoma = (1 - sua(lin(t, a - .25, a + .05))) * math.radians(9)
+    return (w.x + x, w.y, M.alto(w.x, w.y) + alza), Quaternion((0, 0, 1), g) @ Quaternion((0, 1, 0), lad) @ Quaternion((1, 0, 0), -asoma + (math.radians(-3) if anda else 0))
 def pose(k, t):
     """A 7,5 fotos por segundo, la mitad que la cámara: un pasito cada dos, ladeándose a un lado y a otro."""
+    if t > 9: return sigue(k, t)
     t = math.floor(t * 7.5 + 1e-6) / 7.5; a, d = RIT[k]; u = lin(t, a, a + d); R = random.Random(k); p, q = Vector(SALE[k]), Vector(SITIO[k]); c = (p + q) / 2 + Vector((.35 * math.sin(k * 2.1), 0)); w = p.lerp(c, u).lerp(c.lerp(q, u), u); v = (c - p).lerp(q - c, u); n = int(round((t - a) * 7.5)) + k
     anda = 0 < u < 1; al = math.atan2(-v.x, v.y); mira = math.atan2(w.x, -w.y); g = al + (mira - al) * sua((u - .82) / .18); x = noise.noise(Vector((n * .7, k, 0))) * .02 if anda else 0
     lad = (1 if (n // 2) % 2 else -1) * math.radians(8.5) if anda else 0; alza = .055 if anda and n % 2 else 0
@@ -65,11 +75,11 @@ def monta(t):
     for k, o in enumerate(FIJO['g']): o.location, o.rotation_quaternion = pose(k, t)
     c = FIJO.get('c')
     if not c: d = bpy.data.cameras.new('c'); d.sensor_fit = 'VERTICAL'; d.sensor_height = 36; d.lens = C.LENTE; d.dof.aperture_blades = 7; c = FIJO['c'] = M.pon(bpy.data.objects.new('c', d)); bpy.context.scene.camera = c
-    ojo, mira = C.fuera(t); r, u, f = C.base(ojo, mira); c.matrix_world = Matrix.Translation(ojo) @ Matrix((r, u, [-x for x in f])).transposed().to_4x4(); foco = Vector((0, -5.0, .5)).lerp(Vector((0, -2.2, .5)), sua(lin(t, 0, 3.2))) if t < 4.4 else Vector((0, 0, .27))
-    c.data.dof.use_dof = True; c.data.dof.focus_distance = max(.5, (foco - Vector(ojo)).dot(Vector(f))); c.data.dof.aperture_fstop = .50 + 1.6 * sua(lin(t, 4.4, 5.4))
+    ojo, mira = C.fuera(t); r, u, f = C.base(ojo, mira); c.matrix_world = Matrix.Translation(ojo) @ Matrix((r, u, [-x for x in f])).transposed().to_4x4(); foco = Vector((0, -5.0, .5)).lerp(Vector((0, -2.2, .5)), sua(lin(t, 0, 3.2))) if t < 4.4 else Vector((0, 0, .27)).lerp(Vector((.3, 1.6, .5)), sua(lin(t, C.SIGUE + .3, C.SIGUE + 2.2)))
+    c.data.dof.use_dof = True; c.data.dof.focus_distance = max(.5, (foco - Vector(ojo)).dot(Vector(f))); c.data.dof.aperture_fstop = .50 + 1.6 * sua(lin(t, 4.4, 5.4)) if t < 9 else .85 + 1.25 * (1 - sua(lin(t, C.VUELVE + 2.0, C.SIGUE)))
     b = bpy.data.materials['pantalla'].node_tree.nodes['Principled BSDF']                # encendida, alumbra a los que se asoman; lo que se ve dentro lo pone compone.py
     for l in list(b.inputs['Emission Color'].links): bpy.data.materials['pantalla'].node_tree.links.remove(l)
-    b.inputs['Emission Color'].default_value = (1, .60, .27, 1); b.inputs['Emission Strength'].default_value = 1.9 * C.lin(t, C.ENCIENDE, C.ENCIENDE + .3)
+    g = sua(lin(t, C.GUIA, C.GUIA + .4)); b.inputs['Emission Color'].default_value = (1, .60 + .33 * g, .27 + .53 * g, 1); b.inputs['Emission Strength'].default_value = (1.9 - .6 * g) * C.lin(t, C.ENCIENDE, C.ENCIENDE + .3)
 def mascara(sal, alto):
     """La misma foto a oscuras y con la pantalla en blanco: dice qué trozo de pantalla se ve por detrás de las cabezas."""
     s = bpy.context.scene; b = bpy.data.materials['pantalla'].node_tree.nodes['Principled BSDF']; w = s.world.node_tree.nodes['Background'].inputs[1]; L = [o for o in bpy.data.objects if o.type == 'LIGHT']; g = w.default_value, b.inputs['Emission Strength'].default_value
@@ -80,7 +90,7 @@ def mascara(sal, alto):
     for o in L: o.hide_render = False
 def tiempos():
     """15 fotos por segundo mientras andan, y 30 cuando la cámara sube y entra."""
-    return [round(i / 15, 4) for i in range(int(4.4 * 15) + 1)] + [round(i / 30, 4) for i in range(int(4.4 * 30) + 1, int(C.DENTRO * 30) + 2)]
+    return [round(i / 15, 4) for i in range(int(4.4 * 15) + 1)] + [round(i / 30, 4) for i in range(int(4.4 * 30) + 1, int(C.DENTRO * 30) + 2)] + C.vuelta()
 if __name__ == '__main__':
     a = sys.argv
     if a[1] == 'rinde':                                                        # $PY escena.py rinde <i> <de> [alto]   -> baja/t/<milésimas>.png

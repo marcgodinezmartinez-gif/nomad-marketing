@@ -21,4 +21,24 @@ def base(o, m):
     """Los ejes de la cámara: derecha, arriba y hacia dónde mira."""
     f = [b - a for a, b in zip(o, m)]; n = math.sqrt(sum(x * x for x in f)); f = [x / n for x in f]; h = (-math.sin(GIRO) * .35, math.cos(GIRO) * .35, 1)
     x = lambda p, q: [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; r = x(f, h); n = math.sqrt(sum(v * v for v in r)); r = [v / n for v in r]; return r, x(r, f), f
-def fuera(t): v = suave(FUERA, t); return v[:3], v[3:]
+# ---------------- la vuelta: de las letras hacia arriba, fuera del móvil, y detrás del grupo, que sigue andando
+P0 = (.47, .60); PROF = 4.6; TAM = 7.0; ALTA = 1.5                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo alta que es la foto
+VUELVE = round((en('v5', 'acaso') + .42) * 30) / 30 - MESA; LETRAS = (.42, .705, .34)      # cuándo empieza a subir, y qué trozo de la foto se veía
+GUIA = en('v6', 'guías') - .22 - MESA; SIGUE = en('v6', '¿Dónde') - .16 - MESA             # aparece la guía de la app en la pantalla · el grupo echa a andar
+FIN = round(G['voz'][-1]['w'][-1][2] + 1.9, 2)
+def dentro(u, v, w, z=.27 - PROF, tam=TAM): x, y = (u - P0[0]) * tam, -(v - P0[1]) * tam * ALTA; c, s = math.cos(GIRO), math.sin(GIRO); return x * c - y * s, x * s + y * c, z + w * tam / (2 * TG * 9 / 16)
+_o = dentro(*LETRAS)
+VUELTA = [(VUELVE, *_o, _o[0], _o[1] + .0001, -4.33), (VUELVE + .42, -.10, -.55, 2.0, -.09, -.47, .25), (VUELVE + .85, .0, -.25, 4.75, 0, -.03, .25), (VUELVE + 1.45, .06, -1.05, 5.9, 0, -.16, .25), (en('v6', 'juntos') - MESA, .16, -2.2, 6.0, .0, -.40, .25),
+          (en('v6', 'y') - MESA, .72, -6.5, 4.75, .0, -.80, .3), (SIGUE + .5, .76, -6.8, 4.5, .08, -.40, .35), (FIN - MESA + .2, .70, -6.3, 4.6, .44, .95, .3)]
+def fuera(t): v = suave(FUERA if t < 9 else VUELTA, t); return v[:3], v[3:]
+def asoma(t):
+    """¿Se ve algo que no sea la pantalla? Si no, no hace falta la foto de la mesa."""
+    o, m = fuera(t); r, u, f = base(o, m); c, s = math.cos(GIRO), math.sin(GIRO)
+    for i in range(-8, 9):
+        for x, y in ((i / 8, 1), (i / 8, -1), (1, i / 8), (-1, i / 8)):
+            d = [r[k] * x * TG * 9 / 16 + u[k] * y * TG + f[k] for k in range(3)]; q = (.27 - o[2]) / d[2]; X, Y = o[0] + d[0] * q, o[1] + d[1] * q; X, Y = abs(X * c + Y * s), abs(-X * s + Y * c); a, b = max(0, X - PW / 2 + PR), max(0, Y - PH / 2 + PR)
+            if math.hypot(a, b) > PR - .02: return True
+    return False
+RAPIDO = en('v6', 'cuento') - .1 - MESA                                    # hasta aquí, 30 fotos por segundo; después, 15
+def vuelta():
+    a = next(i for i in range(int(VUELVE * 30), 9999) if asoma(i / 30)); b = int(RAPIDO * 15) * 2; return [round(i / 30, 4) for i in range(a, b)] + [round(i / 15, 4) for i in range(b // 2, int((FIN - MESA) * 15) + 1)]
