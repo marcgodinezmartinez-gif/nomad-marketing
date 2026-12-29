@@ -32,10 +32,10 @@ _c = {}
 def piezas():
     if not _c: f = limpia(); _c['f'] = f; _c['f2'] = cv2.resize(f, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); _c['d'] = fondo_de(); l = letras_de(f); _c['l'] = l; _c['l2'] = cv2.resize(l, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); h = cv2.resize(l, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); _c['h'] = np.clip(cv2.GaussianBlur(h, (0, 0), 7) * 2.6, 0, 1.4)
     return _c
-P0 = (.47, .60); PROF = 4.6; TAM = 7.0; HOND = .72                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano
+P0 = (.47, .60); PROF = 4.6; TAM = 7.0; HOND = .46                       # el punto de la foto que cae en el centro del móvil · lo honda que está la sala · su ancho · lo que sobresale lo más cercano
 #        cuándo (en el vídeo) · centro x y · ancho que se ve, en tantos por uno de la foto
 t0 = M0 + C.DENTRO + .35
-DENT = [(t0, None), (en('v4', 'tratos'), .49, .47, .46), (en('v4', 'mercaderes'), .52, .50, .47), (en('v4', 'avisaba'), .915, .698, .185), (en('v4', 'se') - .05, .922, .696, .163), (en('v4', 'tendrá') + .25, .56, .60, .55), (FIN + .2, .50, .58, .66)]
+DENT = [(t0, None), (en('v4', 'cerraban'), .415, .665, .375), (en('v4', 'mercaderes'), .455, .668, .36), (en('v4', 'avisaba'), .915, .698, .185), (en('v4', 'se') - .05, .922, .696, .163), (en('v4', 'tendrá') + .25, .56, .60, .55), (FIN + .2, .50, .58, .66)]
 def ojo(t):
     """Dónde está la cámara, en la mesa y dentro. Devuelve ojo, ejes, y la foto: su altura, su ancho y su centro."""
     q = t - M0; ab = sua(lin(q, C.ENCIENDE + .25, C.DENTRO - .1)); z = .27 - PROF * ab; tam = 3.9 + (TAM - 3.9) * ab
@@ -48,14 +48,14 @@ def sala(t):
     U, V = P0[0] + (X * c + Y * n) / tam, P0[1] - (-X * n + Y * c) / (tam * a); cu, cv = a_foto(o, tam); Z = o[2] - z; hd = HOND * tam / TAM * min(1, Z / 2.2); dh, dw = P['d'].shape; u1, v1 = U, V
     for _ in range(5): D = cv2.remap(P['d'], u1 * dw - .5, v1 * dh - .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); q = (Z - D * hd) / Z; u1, v1 = cu + (U - cu) * q, cv + (V - cv) * q
     an = float(abs(u1[H // 2, -1] - u1[H // 2, 0])) * FW / W; f, l, e = (P['f'], P['l'], 1) if an < 1.7 else (P['f2'], P['l2'], .5); R = lambda im, e, i=cv2.INTER_LINEAR: cv2.remap(im, u1 * FW * e - .5, v1 * FH * e - .5, i, borderMode=cv2.BORDER_REFLECT)
-    o = R(f, e, cv2.INTER_CUBIC if an < 1.05 else cv2.INTER_LINEAR).astype(np.float32); L, B = R(l, e), R(P['h'], .25); b = brillo(t, u1); o = o * (1 - .15 * float(b.max()) * (1 - np.clip(L + B, 0, 1))[..., None])
+    o = R(f, e, cv2.INTER_CUBIC if an < 1.05 else cv2.INTER_LINEAR).astype(np.float32); L, B = R(l, e), R(P['h'], .25); b = brillo(t, u1); o = o * (1 - (.15 + .14 * sua(lin(t, en('v4', 'tendrá'), en('v4', 'tendrá') + 1.2))) * min(1.2, float(b.max())) * (1 - np.clip(L + B, 0, 1))[..., None])
     return o + (np.clip(L, 0, 1) * b)[..., None] * np.array([150, 112, 40], np.float32) + (B * b)[..., None] * np.array([58, 34, 6], np.float32)
 def brillo(t, u):
     """Cuánto lucen las letras: al nombrarlas, de izquierda a derecha; y con «no engañe», las de «non decipit»."""
     k = np.zeros_like(u)
-    if t < M0: return np.clip((lin(t, .1, 1.5) * 1.3 - (u - .20)) / .12, 0, 1) * .9
-    a = en('v3', '¿Veis'); k = np.clip((sua(lin(t, a, a + 1.1)) * 1.3 - u) / .15, 0, 1) * (1 - .55 * sua(lin(t, a + 1.6, a + 2.6)))
-    a = en('v4', 'no') - .1; w = sua(lin(t, a, a + .5)) * (1 - sua(lin(t, en('v4', 'tendrá'), en('v4', 'tendrá') + .7))); k = np.maximum(k * (1 - .5 * w), w * 1.25 * np.clip((u - .926) / .008, 0, 1)); a = en('v4', 'tendrá') + .1; return np.maximum(k, sua(lin(t, a, a + 1.3)) * 1.0)
+    if t < M0: return .30 + .85 * np.clip((lin(t, 0, 1.1) * .36 - (u - .30)) / .05, 0, 1)
+    a = en('v3', '¿Veis'); k = 1.35 * np.clip((sua(lin(t, a - .1, a + .75)) * 1.3 - u) / .15, 0, 1) * (1 - .45 * sua(lin(t, en('v4', 'mercaderes'), en('v4', 'mercaderes') + .8)))
+    a = en('v4', 'no') - .1; w = sua(lin(t, a, a + .5)) * (1 - sua(lin(t, en('v4', 'tendrá'), en('v4', 'tendrá') + .7))); k = np.maximum(k * (1 - .5 * w), w * 1.25 * np.clip((u - .926) / .008, 0, 1)); a = en('v4', 'tendrá') + .1; return np.maximum(k, sua(lin(t, a, a + 1.1)) * 1.45)
 _m = {}
 def mesa(q):
     T = q if q > 4.4 else math.floor(q * 15 + 1e-6) / 15; n = f'{round(round(T, 4) * 1000):05d}'
@@ -79,10 +79,10 @@ def grada(o): o = o / 255; m = o.mean(-1, keepdims=True); o = np.clip(m + (o - m
 def cala(o): return np.clip(o, 0, 300) * np.array([1.03, 1.0, .93], np.float32)
 D = K.D; R = [D(0, M0, [(0, 'En Valencia'), (en('v1', 'hay') - .05, 'hay una pared'), (en('v1', 'que') - .05, 'que promete'), (en('v1', 'la') - .05, 'la vida eterna')], 330, 104),
      D(M0, en('v2', 'Hoy') - .06, [(M0, 'Soy la audioguía de Nomad')], 330, 88), D(en('v2', 'Hoy') - .06, en('v3') - .06, [(en('v2', 'Hoy') - .06, 'Hoy paramos aquí'), (en('v2', 'en') - .05, 'en la Lonja de la Seda')], 330, 92),
-     D(en('v3') - .06, en('v3', '¿Veis') - .06, [(en('v3') - .06, 'Mirad arriba')], 330, 104), D(en('v3', '¿Veis') - .06, en('v4') - .1, [(en('v3', '¿Veis') - .06, '¿Veis esas letras?')], 330, 104),
+     D(en('v3') - .06, en('v3', '¿Veis') - .06, [(en('v3') - .06, 'Mirad arriba')], 625, 104), D(en('v3', '¿Veis') - .06, en('v4') - .1, [(en('v3', '¿Veis') - .06, '¿Veis esas letras?')], 330, 104),
      D(en('v4') - .1, en('v4', 'Y') - .06, [(en('v4') - .1, 'Aquí cerraban sus tratos'), (en('v4', 'los') - .05, 'los mercaderes')], 330, 88), D(en('v4', 'Y') - .06, en('v4', 'el') - .08, [(en('v4', 'Y') - .06, 'Y la pared'), (en('v4', 'les') - .05, 'les avisaba')], 330, 100),
      D(en('v4', 'el') - .08, en('v4', 'y') - .06, [(en('v4', 'el') - .08, 'El que no engañe'), (en('v4', 'se') - .05, 'se hará rico')], 330, 100), D(en('v4', 'y') - .06, 99, [(en('v4', 'y') - .06, 'y tendrá'), (en('v4', 'la', 2) - .05, 'la vida eterna')], 330, 112)]
-K.R = R; K.FIJOS = [(en('v4', 'no') - .05, en('v4', 'tendrá') - .02, 600, 1345, '«non decipit»: no engaña', 70, True, False)]
+K.R = R; K.FIJOS = [(en('v4', 'no') - .05, en('v4', 'se') + .22, 600, 1345, '«non decipit»: no engaña', 70, True, False)]
 def cuadro(n):
     t = n / FPS; o, k = fondo(t); o = cala(o) if k == 'sala' else o; o = o * K.VI; g = K._g[(n // 2) % 5]; l = o.mean(-1) / 255; o = o + (g * (2.4 + 3.0 * (1 - np.abs(2 * l - 1))))[..., None]; K.letreros(o, t); return np.clip(o, 0, 255).astype(np.uint8)
 if __name__ == '__main__':
