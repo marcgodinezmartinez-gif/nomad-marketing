@@ -26,3 +26,5 @@ El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos
 **Primera mirada (28-dic, 12:02):** 0,34 € y 146 personas. 35 «me gusta», 1 compartido, 0 comentarios y 0 seguidores. No dice nada todavía. Mil personas salen a 2,33 €, y en Ronda a 2,70 €: de momento Barcelona no sale más cara.
 
 **29-dic, 10:25: 10,41 € y 4.936 personas.** Meta le apunta 10 seguidores: 1,04 € cada uno, por debajo del límite de 1,50 €. 1.098 «me gusta», 29 compartidos, 6 guardados y 6 comentarios. Mil personas salen a 2,11 €. El vídeo entero lo ven 230 de 4.980 reproducciones. Se deja como está hasta los 20 €.
+
+**29-dic, a mediodía: 186 seguidores, contados por el dueño.** Eran 173 el 28-dic a las 12:02. Son 13 más con unos 18 € entre Montserrat y Ronda: 1,38 € cada uno.
