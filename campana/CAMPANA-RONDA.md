@@ -157,6 +157,6 @@ Cada seguidor ha pasado de 1,09 € a 2,71 €. Propuesto al dueño: bajar el to
 | 28-dic | 9,19 € | 4 | 2,30 € |
 | 29-dic, hasta las 10:25 | 1,91 € | 1 | 1,91 € |
 
-Montserrat, el mismo rato, a 1,04 €. Se le propone al dueño parar Ronda: quedan 14,42 € hasta su tope.
+Montserrat, el mismo rato, a 1,04 €. **Parada el 29-dic a las 10:31, con el sí del dueño** («si», a «¿Paro la campaña de Ronda en Meta?»). Leída después en Meta: PAUSED, con 25,64 € gastados de 40 y 13 seguidores (1,97 € cada uno). Montserrat sigue encendida.
 
 **Si Meta contesta «Tool definitions have changed since your session started»**, volver a conectar el conector no basta: la sesión abierta sigue con la herramienta de antes. Una sesión nueva sí la lee (`create_session`, sólo lectura, medio minuto).
