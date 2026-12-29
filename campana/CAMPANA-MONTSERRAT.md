@@ -28,3 +28,5 @@ El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos
 **29-dic, 10:25: 10,41 € y 4.936 personas.** Meta le apunta 10 seguidores: 1,04 € cada uno, por debajo del límite de 1,50 €. 1.098 «me gusta», 29 compartidos, 6 guardados y 6 comentarios. Mil personas salen a 2,11 €. El vídeo entero lo ven 230 de 4.980 reproducciones. Se deja como está hasta los 20 €.
 
 **29-dic, a mediodía: 186 seguidores, contados por el dueño.** Eran 173 el 28-dic a las 12:02. Son 13 más con unos 18 € entre Montserrat y Ronda: 1,38 € cada uno.
+
+**29-dic, 18:54 UTC: 13,73 € y 6.359 personas.** Meta le apunta 11 seguidores: 1,25 € cada uno. Sólo de hoy, 6,40 € y 4 seguidores: 1,60 €. 1.420 «me gusta», 40 compartidos, 11 guardados y 6 comentarios. Desde la lectura de la mañana, 3,32 € han traído un seguidor y ningún comentario. No se toca nada: se decide a los 20 €, con el mismo límite (13 seguidores). Ronda sigue en pausa, con 25,70 € en total.
