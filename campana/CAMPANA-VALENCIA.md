@@ -6,7 +6,7 @@
 |---|---|---|
 | campaña | `120249834136340710` | tráfico, **20 € en total como máximo** |
 | conjunto | `120249834136570710` | Valencia y 15 km, gente que vive allí o que ha estado hace poco, 18 años o más, sólo Instagram y sin historias. Acaba el 3-ene a las 21:00 |
-| anuncio | falta | el reel publicado, con un botón a `travelsnomad.com/app?utm_source=meta&utm_medium=paid&utm_campaign=valencia-lonja` |
+| anuncio | `120249834248190710` | el reel publicado (creativo `2589991361523278`), con la etiqueta de IA y el botón «Descargar» a `travelsnomad.com/app?utm_source=meta&utm_medium=paid&utm_campaign=valencia-lonja` |
 
 ## Por qué a la app, y por qué ahora
 
@@ -23,8 +23,8 @@
 
 ## Antes de encenderla
 
-1. ~~El dueño sube el reel.~~ [Publicado el 30-dic a las 15:32](https://www.instagram.com/reel/Dhk35JkKhaw/) (`17970640101213644`), con el vídeo bueno, comparado fotograma a fotograma. **Con el texto de antes y sin el crédito de los mapas**, que su licencia obliga a poner: hay que editarlo antes de montar el anuncio, porque el anuncio copia el texto.
+1. ~~El dueño sube el reel.~~ [Publicado el 30-dic a las 15:32](https://www.instagram.com/reel/Dhk35JkKhaw/) (`17970640101213644`), con el vídeo bueno, comparado fotograma a fotograma. **Con el texto de antes y sin el crédito de los mapas**, que su licencia obliga a poner: hay que editarlo antes de encender, porque el anuncio copia el texto. El dueño lo editó a los pocos minutos: está lo de «Guías» y **sigue faltando la línea de los mapas**. Al añadirla hay que rehacer el creativo.
 2. Abre en Nomad «Guías», Valencia, la Lonja, y le da a escuchar. Se comprueba que cuenta algo parecido al reel, y la guía queda escrita para los siguientes: el 30-dic no la había pedido nadie.
-3. Se monta el anuncio y se le enseña. Se enciende con su sí.
+3. ~~Se monta el anuncio y se le enseña.~~ Hecho el 30-dic, en borrador y sin errores en Meta. Se enciende con su sí.
 
 **Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono.
