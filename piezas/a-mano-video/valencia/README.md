@@ -35,15 +35,15 @@ $B portada.py foto && GRANDE=1 $PY portada.py                  # salida/parada-v
 > Para verlo:
 > 1. Entra en la sala de las columnas y mira arriba, a la franja oscura con letras doradas.
 > 2. Busca «NON DECIPIT»: no engaña.
-> 3. La entrada cuesta 2 €. Los domingos es gratis.
+> 3. La entrada cuesta 2 €. Los domingos es gratis, y el 1 de enero cierra.
 >
-> Guárdalo para cuando vayas.
->
-> Así son las guías de Nomad: vais juntos, os paráis y os lo cuentan. La app se descarga gratis y se paga por viaje, desde 2,99 €.
+> ¿Estás en Valencia? Nomad se descarga gratis: entra en «Guías», escribe Valencia y desliza hasta la Lonja. El paseo empieza gratis y, si quieres seguir, cuesta 0,99 €.
 >
 > Mapas: © Instituto Geográfico Nacional, CC BY 4.0.
 >
 > #valencia #lonjadelaseda #ciutatvella #escapadas #historia
+
+El último párrafo se cambió el 30-dic, antes de subirlo: ese día salió «Guías» en las dos tiendas, y la Lonja es la segunda de Valencia (leído en `city_musts`). Un paseo de más de tres paradas empieza con dos gratis.
 
 **Comentario fijado:** «Si eres de Valencia: ¿habías leído la pared? Contesta sin engañar, que ya sabes lo que hay en juego.» **Ubicación:** Lonja de la Seda. **Etiqueta de IA:** marcada (la voz es sintética y la mesa es 3D).
 

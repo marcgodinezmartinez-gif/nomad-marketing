@@ -1,0 +1,30 @@
+# Campaña «Valencia, la pared de la Lonja» (a la app)
+
+**En borrador desde el 30-dic-2026. Ni sale ni gasta.** La pidió el dueño: «subo el de valencia y montamos la campaña». El reel es `piezas/a-mano-video/valencia/`.
+
+| | número | |
+|---|---|---|
+| campaña | `120249834136340710` | tráfico, **20 € en total como máximo** |
+| conjunto | `120249834136570710` | Valencia y 15 km, gente que vive allí o que ha estado hace poco, 18 años o más, sólo Instagram y sin historias. Acaba el 3-ene a las 21:00 |
+| anuncio | falta | el reel publicado, con un botón a `travelsnomad.com/app?utm_source=meta&utm_medium=paid&utm_campaign=valencia-lonja` |
+
+## Por qué a la app, y por qué ahora
+
+- Ronda y Montserrat: 47,58 €, 27 seguidores y ninguna instalación que se les pueda apuntar. El dueño: «todos estos dias solo se he ganado 1 usuario en la app».
+- Su idea: «si les llega estando de viaje, la bajaran». Desde el 30-dic hay algo que hacer con ella allí mismo: «Guías», en iPhone y en Android. Al escribir Valencia, la Lonja es la segunda.
+- **Sin historias**, porque ahí no se lee el texto, y el texto dice cómo llegar a la guía.
+- Meta no deja separar a quien está de viaje de quien vive allí: van los dos.
+
+## Lo que se espera y cuándo se para
+
+- En noviembre, 118 € a la tienda dieron unos 1.030 clics y 13 instalaciones. Con 20 €, lo mismo serían **dos o tres**.
+- **Si con 20 € no llegan 5 instalaciones, no se pagan más anuncios a la app.** El corte lo puso la sesión, a ojo, el 29-dic.
+- Se cuenta en la base (`first_session` y cuentas nuevas por día, sin probadores) y, si pasan de cinco, en App Store Connect con `valencia-lonja`.
+
+## Antes de encenderla
+
+1. El dueño sube el reel, con el texto nuevo del README.
+2. Abre en Nomad «Guías», Valencia, la Lonja, y le da a escuchar. Se comprueba que cuenta algo parecido al reel, y la guía queda escrita para los siguientes: el 30-dic no la había pedido nadie.
+3. Se monta el anuncio y se le enseña. Se enciende con su sí.
+
+**Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono.

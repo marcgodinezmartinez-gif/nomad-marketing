@@ -30,3 +30,7 @@ El dueño: «la campaña como crees que debe ser? igual que la de ronda? tenemos
 **29-dic, a mediodía: 186 seguidores, contados por el dueño.** Eran 173 el 28-dic a las 12:02. Son 13 más con unos 18 € entre Montserrat y Ronda: 1,38 € cada uno.
 
 **29-dic, 18:54 UTC: 13,73 € y 6.359 personas.** Meta le apunta 11 seguidores: 1,25 € cada uno. Sólo de hoy, 6,40 € y 4 seguidores: 1,60 €. 1.420 «me gusta», 40 compartidos, 11 guardados y 6 comentarios. Desde la lectura de la mañana, 3,32 € han traído un seguidor y ningún comentario. No se toca nada: se decide a los 20 €, con el mismo límite (13 seguidores). Ronda sigue en pausa, con 25,70 € en total.
+
+**Parada el 30-dic a las 15:30, hora española, con el sí del dueño** («si», a «¿Pauso ya la campaña de Montserrat?»). Leída después en Meta: PAUSED, con 21,88 € gastados de 40 y 14 seguidores (1,56 € cada uno), 10 comentarios, 73 compartidos y 19 guardados. Por días, el seguidor salió a 1,05 €, 1,91 € y, el 30 hasta el mediodía, 4,24 €. Desde que empezó, una instalación nueva de la app, sin saber de dónde.
+
+Con Ronda van 47,58 € y 27 seguidores: 1,76 € cada uno. **El vídeo gusta y la app no lo nota**: la siguiente (`CAMPANA-VALENCIA.md`) no se juzga por seguidores.
