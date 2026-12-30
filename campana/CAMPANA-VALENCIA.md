@@ -23,7 +23,7 @@
 
 ## Antes de encenderla
 
-1. El dueño sube el reel, con el texto nuevo del README.
+1. ~~El dueño sube el reel.~~ [Publicado el 30-dic a las 15:32](https://www.instagram.com/reel/Dhk35JkKhaw/) (`17970640101213644`), con el vídeo bueno, comparado fotograma a fotograma. **Con el texto de antes y sin el crédito de los mapas**, que su licencia obliga a poner: hay que editarlo antes de montar el anuncio, porque el anuncio copia el texto.
 2. Abre en Nomad «Guías», Valencia, la Lonja, y le da a escuchar. Se comprueba que cuenta algo parecido al reel, y la guía queda escrita para los siguientes: el 30-dic no la había pedido nadie.
 3. Se monta el anuncio y se le enseña. Se enciende con su sí.
 

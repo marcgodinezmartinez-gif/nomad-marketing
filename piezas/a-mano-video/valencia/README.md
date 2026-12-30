@@ -1,6 +1,6 @@
 # Valencia: la pared que promete la vida eterna («Una parada con Nomad», 4)
 
-Montado el 29-dic-2026. Al ver la muestra de 18 segundos, el dueño: «mola mucho». **Sin publicar.** Lo que pidió: «hacemos el video estilo montserrat, seria guay que simulase un grupo yendo de tour y parandose en el lugar que contanos y sea inmersivo al movil y cuente la historia».
+Montado el 29-dic-2026. Al ver la muestra de 18 segundos, el dueño: «mola mucho». **Publicado el 30-dic.** Lo que pidió: «hacemos el video estilo montserrat, seria guay que simulase un grupo yendo de tour y parandose en el lugar que contanos y sea inmersivo al movil y cuente la historia».
 
 - **El grupo:** cinco figuritas de madera con cascos que andan por el callejero y se paran alrededor de un móvil tumbado encima de la Lonja. Son figuritas y no gente: con personas de un banco de imágenes parecerían clientes nuestros.
 - **La cámara, de una sola toma** (`camara.py`): va detrás del grupo, sube por encima de las cabezas, cae dentro del móvil y sigue hasta las letras.
