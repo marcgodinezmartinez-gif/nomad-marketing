@@ -1,11 +1,11 @@
 # Campaña «Valencia, la pared de la Lonja» (a la app)
 
-**En borrador desde el 30-dic-2026. Ni sale ni gasta.** La pidió el dueño: «subo el de valencia y montamos la campaña». El reel es `piezas/a-mano-video/valencia/`.
+**Encendida el 30-dic-2026 a las 15:50, hora española**, con su orden: «activa ya la campaña. 10€ al dia». Meta la aprobó en menos de una hora. El reel es `piezas/a-mano-video/valencia/`.
 
 | | número | |
 |---|---|---|
 | campaña | `120249834136340710` | tráfico, **20 € en total como máximo** |
-| conjunto | `120249834136570710` | Valencia y 15 km, gente que vive allí o que ha estado hace poco, 18 años o más, sólo Instagram y sin historias. Acaba el 3-ene a las 21:00 |
+| conjunto | `120249834136570710` | Valencia y 15 km, gente que vive allí o que ha estado hace poco, 18 años o más, sólo Instagram y sin historias. Acaba el **1-ene a las 18:00**: 20 € en dos días son los 10 € al día que pidió |
 | anuncio | `120249834248190710` | el reel publicado (creativo `2589991361523278`), con la etiqueta de IA y el botón «Descargar» a `travelsnomad.com/app?utm_source=meta&utm_medium=paid&utm_campaign=valencia-lonja` |
 
 ## Por qué a la app, y por qué ahora
@@ -23,8 +23,8 @@
 
 ## Antes de encenderla
 
-1. ~~El dueño sube el reel.~~ [Publicado el 30-dic a las 15:32](https://www.instagram.com/reel/Dhk35JkKhaw/) (`17970640101213644`), con el vídeo bueno, comparado fotograma a fotograma. **Con el texto de antes y sin el crédito de los mapas**, que su licencia obliga a poner: hay que editarlo antes de encender, porque el anuncio copia el texto. El dueño lo editó a los pocos minutos: está lo de «Guías» y **sigue faltando la línea de los mapas**. Al añadirla hay que rehacer el creativo.
+1. ~~El dueño sube el reel.~~ [Publicado el 30-dic a las 15:32](https://www.instagram.com/reel/Dhk35JkKhaw/) (`17970640101213644`), con el vídeo bueno, comparado fotograma a fotograma. **Con el texto de antes y sin el crédito de los mapas**, que su licencia obliga a poner: hay que editarlo antes de encender, porque el anuncio copia el texto. El dueño lo editó a los pocos minutos: está lo de «Guías» y **sigue faltando la línea de los mapas**. El dueño mandó encender así: en el reel se arregla editando el texto; en el anuncio, sólo rehaciéndolo.
 2. Abre en Nomad «Guías», Valencia, la Lonja, y le da a escuchar. Se comprueba que cuenta algo parecido al reel, y la guía queda escrita para los siguientes: el 30-dic no la había pedido nadie.
-3. ~~Se monta el anuncio y se le enseña.~~ Hecho el 30-dic, en borrador y sin errores en Meta. Se enciende con su sí.
+3. ~~Se monta el anuncio y se le enseña.~~ Hecho el 30-dic, en borrador y sin errores en Meta. Encendido esa misma tarde.
 
-**Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono.
+**Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono. Arreglado en la app esa tarde (suena la que cada uno eligió), pendiente de publicar.
