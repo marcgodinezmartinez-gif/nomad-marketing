@@ -49,7 +49,7 @@ def tinta(f, r, negro, blanco, gama=1.0, borde=90, sem=1, abajo=False):
     return _f[k]
 def color(f, r, borde, sem):
     k = ('t', f)
-    if k not in _f: q = lee(f'{AQ}/../../../banco/fotos/historia/{f}.jpg').astype(np.float32); h, w = q.shape[:2]; q = q[int(r[1] * h):int(r[3] * h), int(r[0] * w):int(r[2] * w)]; h, w = q.shape[:2]; n = cv2.GaussianBlur(np.random.RandomState(sem).normal(0, 1, (h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), 3.0); n = cv2.resize(n, (w, h)); n = n / np.abs(n).max() * borde * .7; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); m = np.clip((np.minimum(np.minimum(X, w - 1 - X), Y) + n - borde * .35) / borde, 0, 1)[..., None]; m = m * m * (3 - 2 * m); _f[k] = 255 - (255 - np.clip(q * 1.12 + 6, 0, 255)) * m
+    if k not in _f: q = lee(f'{AQ}/../../../banco/fotos/historia/{f}.jpg').astype(np.float32); h, w = q.shape[:2]; q = q[int(r[1] * h):int(r[3] * h), int(r[0] * w):int(r[2] * w)]; h, w = q.shape[:2]; n = cv2.GaussianBlur(np.random.RandomState(sem).normal(0, 1, (h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), 3.0); n = cv2.resize(n, (w, h)); n = n / np.abs(n).max() * borde * .7; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); m = np.clip((np.minimum(np.minimum(X, w - 1 - X), Y) + n - borde * .35) / borde, 0, 1)[..., None]; m = m * m * (3 - 2 * m); l = cv2.GaussianBlur(q.mean(-1), (0, 0), 4); d = ((l < 118) & (Y < h * .30) & (X < w * .56) & (Y < h * (.34 - .30 * X / w))).astype(np.float32); d = np.clip(cv2.GaussianBlur(cv2.dilate(d, np.ones((25, 25))), (0, 0), 11) * 1.3, 0, 1)[..., None]; _f[k] = 255 - (255 - np.clip(q * 1.12 + 6, 0, 255)) * m * (1 - d)      # fuera las ramas de arriba: parecían humo
     return _f[k]
 A85, A26, A19, HOY = en('v5') - .10, en('v6') - .10, en('v3') - .10, en('v8') - .10
 exec(open(AQ + '/obras.py').read())                                         # las fotos, con su sitio y su momento
@@ -98,7 +98,7 @@ def teatro(t):
 # ---------------------------------------------------------------- lo mismo, visto a través del cristal del móvil
 RX, RY = (xx + .5 - W / 2) / (H / 2) * C.TG, -(yy + .5 - H / 2) / (H / 2) * C.TG; CUBRE = C.PH * 9 / 16 * 1.01
 def cristal(t, T=None):
-    q = (t if T is None else T) - M0; o, m = C.fuera(q); r, u, f = C.base(o, m); ab = sua(lin(q, C.ENCIENDE + .15, C.ENTRA - .1)) if q < 9 else 1 - sua(lin(q, C.VUELVE, C.VUELVE + 1.05)); z = .27 + (C.Z_ - .27) * ab; an = CUBRE + (C.ANCHO - CUBRE) * ab
+    q = (t if T is None else T) - M0; o, m = C.fuera(q); r, u, f = C.base(o, m); ab = sua(lin(q, C.ENCIENDE + .15, C.ENTRA - .1)) if q < 9 else 1 - sua(lin(q, C.VUELVE, C.VUELVE + 1.05)); z = .27 + (C.Z_ - .27) * ab; an = max(CUBRE + (C.ANCHO - CUBRE) * ab, min(CUBRE / (o[2] - .27), C.ANCHO / (2.0 - C.Z_)) * (o[2] - z))      # lo de dentro llena siempre el cristal
     d = [RX * r[i] + RY * u[i] + f[i] for i in range(3)]; s = (z - o[2]) / np.minimum(d[2], -.05); X, Y = o[0] + d[0] * s, o[1] + d[1] * s; c, n = math.cos(C.GIRO), math.sin(C.GIRO); e = C.ENTRA if q < 9 else C.VUELVE; oe, me = C.fuera(e); s = (C.Z_ - oe[2]) / (me[2] - oe[2]); cx, cy = (oe[0] + (me[0] - oe[0]) * s) * ab, (oe[1] + (me[1] - oe[1]) * s) * ab; X, Y = X - cx, Y - cy
     U, V = (X * c + Y * n) / an + .5, .5 - (-X * n + Y * c) / (an * H / W); i = teatro(t); es = float(abs(U[H // 2, W // 2 + 40] - U[H // 2, W // 2 - 40])) * W / 80
     if es > 1.3: i = cv2.GaussianBlur(i, (0, 0), .42 * es)
@@ -125,13 +125,13 @@ def fondo(t):
 cv = lambda i, p=None, n=1: en(i, p, n) - .05
 # (desde, hasta, [(cuándo, texto)], y, tamaño)
 LEE = [(cv('v1', 'Look'), cv('v1', 'This'), [(cv('v1', 'Look'), 'Look up')], 440, 128), (cv('v1', 'This'), C.INICIO, [(cv('v1', 'This'), 'This church had'), (cv('v1', 'no'), 'no building permit')], 440, 108),
-       (C.INICIO, M0 + C.ENTRA - .1, [(C.INICIO, 'for 137 years')], 330, 122),
+       (C.INICIO, cv('v4'), [(C.INICIO, 'for 137 years')], 330, 122),
        (cv('v4', 'they'), A85, [(cv('v4', 'they'), 'They lay'), (cv('v4', 'the'), 'the first stone')], 462, 92), (cv('v5', 'they'), cv('v5', "There's"), [(cv('v5', 'they'), 'They ask the town hall'), (cv('v5', 'for'), 'for a permit')], 462, 88),
        (cv('v5', "There's"), A26, [(cv('v5', "There's"), "There's no record"), (cv('v5', 'of'), 'of an answer')], 462, 92), (cv('v6', 'Gaudí'), cv('v6', 'Still'), [(cv('v6', 'Gaudí'), 'Gaudí dies')], 462, 104), (cv('v6', 'Still'), A19, [(cv('v6', 'Still'), 'Still no permit')], 462, 104),
        (cv('v3', 'the'), cv('v7'), [(cv('v3', 'the'), 'The city'), (cv('v3', 'finally'), 'finally signs')], 462, 96), (cv('v7', 'The') , HOY, [(cv('v7', 'The'), 'The bill?'), (cv('v7', '4.6'), '4.6 million euros')], 462, 100),
        (cv('v8', "it's"), T_OUT + .1, [(cv('v8', "it's"), 'The tallest church'), (cv('v8', 'in'), 'in the world')], 462, 96),
        (cv('v9', 'Walk'), cv('v9', 'The'), [(cv('v9', 'Walk'), 'Walk around it'), (cv('v9', 'with'), 'with Nomad in your ear')], 330, 92)]
-FIJO = [(0, C.INICIO, 540, 290, 'Nomad here', 72, True, True), (cv('v4'), A85, 540, 318, '1882', 118, True, False), (A85 + .05, A26, 540, 318, None, 118, True, False), (A26 + .05, A19, 540, 318, '1926', 118, True, False), (A19 + .05, HOY, 540, 318, '2019', 118, True, False), (HOY + .05, T_OUT + .1, 540, 318, 'Today', 118, True, False), (cv('v9', 'The'), 99, 540, 330, 'The first stops are free', 94, True, True)]
+FIJO = [(0, C.INICIO, 540, 290, 'Nomad here', 72, True, True), (cv('v4'), A85, 540, 318, '1882', 118, True, False), (A85, A26, 540, 318, None, 118, True, False), (A26, A19, 540, 318, '1926', 118, True, False), (A19, HOY, 540, 318, '2019', 118, True, False), (HOY, T_OUT + .1, 540, 318, 'Today', 118, True, False), (cv('v9', 'The'), 99, 540, 262, 'The first stops are free', 94, True, True)]
 def letreros(o, t):
     for a, b, L, y, tam in LEE:
         if not a <= t < b: continue
