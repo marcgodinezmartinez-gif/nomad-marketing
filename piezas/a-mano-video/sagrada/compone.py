@@ -5,7 +5,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import camara as C
 import importlib.util as iu; _e = iu.spec_from_file_location('papeles', AQ + '/../montserrat/compone.py'); K = iu.module_from_spec(_e); _e.loader.exec_module(K)      # las tiras de papel y el grano, de Montserrat
-W, H, FPS = 1080, 1920, 30; ALTO = int(os.environ.get('ALTO', 1280)); en, sua, lin = C.en, C.sua, C.lin; cv2.setNumThreads(1); FIN = C.FIN; M0 = C.MESA; VV = C.vuelta(); T_IN = M0 + C.ENTRA; T_OUT = M0 + C.VUELVE
+W, H, FPS = 1080, 1920, 30; ALTO = int(os.environ.get('ALTO', 1280)); en, sua, lin = C.en, C.sua, C.lin; cv2.setNumThreads(1); FIN = C.FIN; M0 = C.MESA; VV = C.vuelta(); EE = [v for v in C.tiempos() if v < 9]; T_IN = M0 + C.ENTRA; T_OUT = M0 + C.VUELVE
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 sale = lambda u: 1 - (1 - min(1, max(0, u))) ** 3
 salto = lambda t, n=12: math.floor(t * n + 1e-6) / n                      # lo de papel se mueve a saltos, como en los otros
@@ -85,8 +85,8 @@ def pon_ficha(o, t, dy=0):
 # ---------------------------------------------------------------- el teatro entero en un momento
 def teatro(t):
     o = np.zeros((H, W, 3), np.float32)
-    if t < M0 + C.ENCIENDE - .2:                                            # el principio: cerca del grupo, y la cámara sube
-        u = sua(lin(t, .75, 2.1)); v = lin(t, 0, 3.6); z = 1.30 - .27 * u + .03 * v; hoy(o, 40 + 130 * u + 130 * (1 - u) * -1.55, z); return suelo(o, t, -30 * (1 - u) + 46 * u, 1.12 - .10 * u)
+    if t < C.INICIO + .5:                                            # el principio: cerca del grupo, y la cámara sube
+        u = sua(lin(t, .15, 1.6)); v = lin(t, 0, 3.2); z = 1.30 - .27 * u + .03 * v; hoy(o, 40 + 130 * u + 130 * (1 - u) * -1.55, z); return suelo(o, t, -30 * (1 - u) + 46 * u, 1.12 - .10 * u)
     if t < HOY:
         a = OBRA[0][0]; z = 1 + .012 * math.sin(t * .8); obras(o, t); suelo(o, t, 0, 1.0 + .006 * math.sin(t * .9 + 1))
         for b in (SELLA,):
@@ -98,18 +98,44 @@ def teatro(t):
 # ---------------------------------------------------------------- lo mismo, visto a través del cristal del móvil
 RX, RY = (xx + .5 - W / 2) / (H / 2) * C.TG, -(yy + .5 - H / 2) / (H / 2) * C.TG; CUBRE = C.PH * 9 / 16 * 1.01
 def cristal(t, T=None):
-    q = (t if T is None else T) - M0; o, m = C.fuera(q); r, u, f = C.base(o, m); ab = sua(lin(q, C.ENCIENDE + .15, C.ENTRA - .1)) if q < 9 else 1 - sua(lin(q, C.VUELVE, C.VUELVE + 1.05)); z = .27 + (C.Z_ - .27) * ab; an = max(CUBRE + (C.ANCHO - CUBRE) * ab, min(CUBRE / (o[2] - .27), C.ANCHO / (2.0 - C.Z_)) * (o[2] - z))      # lo de dentro llena siempre el cristal
+    q = (t if T is None else T) - M0; o, m = C.fuera(q); r, u, f = C.base(o, m); ab = sua(lin(q, C.PULSA - .1, C.ENTRA - .1)) if q < 9 else 1 - sua(lin(q, C.VUELVE, C.VUELVE + 1.05)); z = .27 + (C.Z_ - .27) * ab; an = max(CUBRE + (C.ANCHO - CUBRE) * ab, min(CUBRE / (o[2] - .27), C.ANCHO / (2.0 - C.Z_)) * (o[2] - z))      # lo de dentro llena siempre el cristal
     d = [RX * r[i] + RY * u[i] + f[i] for i in range(3)]; s = (z - o[2]) / np.minimum(d[2], -.05); X, Y = o[0] + d[0] * s, o[1] + d[1] * s; c, n = math.cos(C.GIRO), math.sin(C.GIRO); e = C.ENTRA if q < 9 else C.VUELVE; oe, me = C.fuera(e); s = (C.Z_ - oe[2]) / (me[2] - oe[2]); cx, cy = (oe[0] + (me[0] - oe[0]) * s) * ab, (oe[1] + (me[1] - oe[1]) * s) * ab; X, Y = X - cx, Y - cy
     U, V = (X * c + Y * n) / an + .5, .5 - (-X * n + Y * c) / (an * H / W); i = teatro(t); es = float(abs(U[H // 2, W // 2 + 40] - U[H // 2, W // 2 - 40])) * W / 80
     if es > 1.3: i = cv2.GaussianBlur(i, (0, 0), .42 * es)
     return cv2.remap(i, U * W - .5, V * H - .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+# ---------------------------------------------------------------- la app en la pantalla: «Guías» y, al darle a escuchar, la primera parada
+_g = {}
+BOTON = (.0508, .8125, .4861, .8685)                                       # «Listen for free», en tantos por uno de la pantalla
+def pantallas(n, pulsa=0):
+    """La captura, y con el dedo encima del botón: se hunde y se apaga un poco."""
+    k = (n, round(pulsa, 1))
+    if k not in _g:
+        i = cv2.imread(f'{AQ}/baja/app-{n}.png')[..., ::-1].copy(); h, w = i.shape[:2]
+        if pulsa:
+            x0, y0, x1, y1 = int(BOTON[0] * w), int(BOTON[1] * h), int(BOTON[2] * w), int(BOTON[3] * h); z = 1 - .07 * k[1]; q = i[y0:y1, x0:x1]; m = np.zeros(q.shape[:2], np.uint8); R = (y1 - y0) // 2; cv2.rectangle(m, (R, 0), (x1 - x0 - R, y1 - y0), 255, -1); [cv2.circle(m, (c, R), R, 255, -1, cv2.LINE_AA) for c in (R, x1 - x0 - R - 1)]; fo = i[y0 - 3, x0 + 40].astype(np.float32); u = np.float32([[z, 0, (x1 - x0) * (1 - z) / 2], [0, z, (y1 - y0) * (1 - z) / 2]]); q = cv2.warpAffine(q, u, (x1 - x0, y1 - y0), flags=cv2.INTER_AREA).astype(np.float32) * (1 - .22 * k[1]); m = cv2.warpAffine(m, u, (x1 - x0, y1 - y0)).astype(np.float32)[..., None] / 255; i[y0:y1, x0:x1] = q * m + fo * (1 - m)
+            c = (int((x0 + x1) / 2 + w * .06), int((y0 + y1) / 2 + 6)); d = i.astype(np.float32); a = np.zeros(i.shape[:2], np.float32); cv2.circle(a, c, int(w * .062), 1, -1, cv2.LINE_AA); a = cv2.GaussianBlur(a, (0, 0), 3)[..., None] * .55 * k[1]; i = np.clip(d * (1 - a) + np.array([16, 118, 108], np.float32) * a, 0, 255).astype(np.uint8)      # la huella del dedo, con el verde de la app
+        L = [i]
+        while L[-1].shape[1] > 90: L.append(cv2.pyrDown(L[-1]))
+        _g[k] = L
+    return _g[k]
+def plano(t, n, pulsa=0, T=None):
+    """Una pantalla de la app, tumbada en el cristal."""
+    L = pantallas(n, pulsa); o, m = C.fuera((t if T is None else T) - M0); r, u, f = C.base(o, m); d = [RX * r[i] + RY * u[i] + f[i] for i in range(3)]; s = (.27 - o[2]) / np.minimum(d[2], -.05); X, Y = o[0] + d[0] * s, o[1] + d[1] * s; c, k = math.cos(C.GIRO), math.sin(C.GIRO); U, V = (X * c + Y * k) / C.PW + .5, .5 - (-X * k + Y * c) / C.PH
+    an = 1179 * float(abs(U[H // 2, W // 2 + 40] - U[H // 2, W // 2 - 40])) / 80; j = min(len(L) - 1, max(0, int(math.log2(max(1, an)) + .35))); i = L[j]; h, w = i.shape[:2]; return cv2.remap(i, U * w - .5, V * h - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+T_PULSA, T_TOCA = M0 + C.PULSA, M0 + C.TOCA; dedo = lambda t, a: sua(lin(t, a - .16, a)) * (1 - sua(lin(t, a + .10, a + .26)))
+def movil(t, T=None):
+    """Lo que hay en el cristal: «Guías», la historia, otra vez «Guías» y la parada que suena."""
+    if t < M0 + C.ENTRA: w = sua(lin(t, T_PULSA + .10, T_PULSA + .42)); a = plano(t, 'guias', dedo(t, T_PULSA), T) if w < 1 else 0; b = cristal(t, T) if w > 0 else 0; return a * (1 - w) + b * w
+    w = sua(lin(t, T_OUT + .42, T_OUT + .80)); v = sua(lin(t, T_TOCA + .12, T_TOCA + .40)); o = cristal(t, T) * (1 - w) if w < 1 else 0
+    if w > 0: a = plano(t, 'guias', dedo(t, T_TOCA), T) if v < 1 else 0; b = plano(t, 'parada', 0, T) if v > 0 else 0; o = o + (a * (1 - v) + b * v) * w
+    return o
 _m = {}
 def mesa(q):
-    T = max((v for v in VV if v <= q + .002), default=VV[0]) if q > 9 else q if q > 4.4 else max(C.Q0, math.floor(q * 15 + 1e-6) / 15); n = f'{round(round(T, 4) * 1000):05d}'
+    T = max((v for v in VV if v <= q + .002), default=VV[0]) if q > 9 else (max((v for v in EE if v <= q + .002), default=EE[0])); n = f'{round(round(T, 4) * 1000):05d}'
     if n not in _m:
         _m.clear(); d = f'{AQ}/baja/t{ALTO}/{n}'; L = [cv2.imread(d + s) for s in ('.png', '-m.png')]
         if L[0] is None and os.environ.get('FALTA'): L = [np.full((64, 36, 3), 120, np.uint8), None]
-        assert L[0] is not None, d; _m[n] = (cv2.resize(L[0][..., ::-1], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32), None if L[1] is None else np.clip(cv2.resize(L[1][..., 1], (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 250, 0, 1), T)
+        assert L[0] is not None, d; _m[n] = (cv2.resize(L[0][..., ::-1], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32), None if L[1] is None else np.clip(cv2.resize(cv2.dilate(L[1][..., 1], np.ones((3, 3), np.uint8)), (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 235, 0, 1), T)
     return _m[n]
 def grada(o): o = o / 255; m = o.mean(-1, keepdims=True); o = np.clip(m + (o - m) * 1.12, 0, 1) ** 1.06; return 255 * (o + .10 * (o - .5) * (4 * o * (1 - o)))
 def fondo(t):
@@ -117,21 +143,24 @@ def fondo(t):
     if t < C.INICIO: return teatro(t)
     if q <= C.DENTRO + 1e-3 or q >= VV[0] - .002:
         a, m, T = mesa(q); o = grada(a)
-        if m is not None: e = sua(lin(q, C.ENCIENDE, C.ENCIENDE + .3)); o = o + (cristal(t, T + M0) * np.array([.97, .96, .93], np.float32) - o) * (m * e)[..., None]
+        if m is not None: o = o + (movil(t, T + M0) * np.array([.97, .96, .93], np.float32) - o) * m[..., None]
+        if q > C.PARA: z = 1 + .03 * sua(lin(q, C.PARA, C.ARRANCA + .6)); o = cv2.warpAffine(o, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H * .55 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR)      # con la cámara quieta, se acerca un poco
         return o
-    if t < T_IN or t >= T_OUT: return cristal(t)
+    if t < T_IN or t >= T_OUT: return movil(t)
     return teatro(t)
 # ---------------------------------------------------------------- lo que se lee
 cv = lambda i, p=None, n=1: en(i, p, n) - .05
 # (desde, hasta, [(cuándo, texto)], y, tamaño)
-LEE = [(cv('v1', 'Look'), cv('v1', 'This'), [(cv('v1', 'Look'), 'Look up')], 440, 128), (cv('v1', 'This'), C.INICIO, [(cv('v1', 'This'), 'This church had'), (cv('v1', 'no'), 'no building permit')], 440, 108),
-       (C.INICIO, cv('v4'), [(C.INICIO, 'for 137 years')], 330, 122),
+LEE = [(cv('v1', 'Look'), cv('v1', 'This'), [(cv('v1', 'Look'), 'Look up')], 430, 128), (cv('v1', 'This'), C.INICIO, [(cv('v1', 'This'), 'This church had'), (cv('v1', 'no'), 'no building permit')], 430, 108),
+       (C.INICIO, cv('vn'), [(C.INICIO, 'for 137 years')], 330, 122), (cv('vn', 'the'), M0 + C.ENTRA - .25, [(cv('vn', 'the'), 'the audio guide'), (cv('vn', 'on'), 'on your phone')], 396, 92),
        (cv('v4', 'they'), A85, [(cv('v4', 'they'), 'They lay'), (cv('v4', 'the'), 'the first stone')], 462, 92), (cv('v5', 'they'), cv('v5', "There's"), [(cv('v5', 'they'), 'They ask the town hall'), (cv('v5', 'for'), 'for a permit')], 462, 88),
        (cv('v5', "There's"), A26, [(cv('v5', "There's"), "There's no record"), (cv('v5', 'of'), 'of an answer')], 462, 92), (cv('v6', 'Gaudí'), cv('v6', 'Still'), [(cv('v6', 'Gaudí'), 'Gaudí dies')], 462, 104), (cv('v6', 'Still'), A19, [(cv('v6', 'Still'), 'Still no permit')], 462, 104),
-       (cv('v3', 'the'), cv('v7'), [(cv('v3', 'the'), 'The city'), (cv('v3', 'finally'), 'finally signs')], 462, 96), (cv('v7', 'The') , HOY, [(cv('v7', 'The'), 'The bill?'), (cv('v7', '4.6'), '4.6 million euros')], 462, 100),
+       (cv('v3', 'the'), HOY, [(cv('v3', 'the'), 'The city'), (cv('v3', 'finally'), 'finally signs')], 462, 96),
        (cv('v8', "it's"), T_OUT + .1, [(cv('v8', "it's"), 'The tallest church'), (cv('v8', 'in'), 'in the world')], 462, 96),
-       (cv('v9', 'Walk'), cv('v9', 'The'), [(cv('v9', 'Walk'), 'Walk around it'), (cv('v9', 'with'), 'with Nomad in your ear')], 330, 92)]
-FIJO = [(0, C.INICIO, 540, 290, 'Nomad here', 72, True, True), (cv('v4'), A85, 540, 318, '1882', 118, True, False), (A85, A26, 540, 318, None, 118, True, False), (A26, A19, 540, 318, '1926', 118, True, False), (A19, HOY, 540, 318, '2019', 118, True, False), (HOY, T_OUT + .1, 540, 318, 'Today', 118, True, False), (cv('v9', 'The'), 99, 540, 262, 'The first stops are free', 94, True, True)]
+       (cv('v9', 'that'), cv('v10'), [(cv('v9', 'that'), 'that tells you the story'), (cv('v9', 'while'), 'while you walk')], 372, 84),
+       (cv('v10'), cv('v10', 'The'), [(cv('v10'), 'Pick a place'), (cv('v10', 'and'), 'and press play')], 262, 100)]
+FIJO = [(0, C.INICIO, 540, 282, 'Nomad audio guides', 70, True, True), (cv('vn'), M0 + C.ENTRA - .25, 540, 262, "I'm Nomad", 96, True, True), (cv('v4'), A85, 540, 318, '1882', 118, True, False), (A85, A26, 540, 318, None, 118, True, False), (A26, A19, 540, 318, '1926', 118, True, False), (A19, HOY, 540, 318, '2019', 118, True, False), (HOY, T_OUT + .1, 540, 318, 'Today', 118, True, False),
+        (cv('v9'), cv('v10'), 540, 240, 'Nomad is the app', 92, True, True), (cv('v10', 'The'), 99, 540, 240, 'The first stops are free', 94, True, True)]
 def letreros(o, t):
     for a, b, L, y, tam in LEE:
         if not a <= t < b: continue

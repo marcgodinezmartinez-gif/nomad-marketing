@@ -14,8 +14,8 @@ for k, (a, d) in enumerate([(0, 3.55), (.12, 3.45), (.05, 3.5), (.22, 3.55), (.2
         if t > C.INICIO: P(tono(1105, .85 + .13 * k)[:int(.10 * SR)], t + R.uniform(-.012, .012), (.085 if k == 4 else .05) * R.uniform(.7, 1.1))
 for k, (a, d) in enumerate([(.10, 3.5), (.24, 3.6), (0, 3.6), (.06, 3.5), (.42, 3.4)]):
     for n in range(max(0, int((FIN - M0 - C.SIGUE - a) * 7.5 / 2) + 1)): P(tono(1105, .85 + .13 * k)[:int(.10 * SR)], M0 + C.SIGUE + a + n * 2 / 7.5 + R.uniform(-.012, .012), (.085 if k == 4 else .055) * R.uniform(.7, 1.1))
-dura(2369, .72, .8, .10, .3, .4)                                           # la cámara mira hacia arriba
-P(1105, M0 + C.ENCIENDE, .10); P(1530, M0 + C.ENCIENDE + .02, .07); dura(2369, EN - .75, .85, .16, .5, .3); P(tono(756, .55), EN - .06, .30)      # se enciende, y dentro
+dura(2369, .25, .8, .10, .3, .4)                                           # la cámara mira hacia arriba
+P(1105, M0 + C.PULSA, .16); P(1530, M0 + C.PULSA + .06, .08); P(1105, M0 + C.TOCA, .16); P(1530, M0 + C.TOCA + .06, .08); dura(2369, EN - .75, .85, .16, .5, .3); P(tono(756, .55), EN - .06, .30)      # se enciende, y dentro
 for i, (a, f, *_r) in enumerate(OBRA):
     if i: dura(2368 if i % 2 else 2369, a, .34, .13, .03, .2, .1 * i); P(tono(1105, .62 + .05 * (i % 4)), a + .20, .20)
 dura(3194, PIDE, .30, .16, .02, .1); P(tono(756, .8), SELLA, .55); P(tono(1105, .5), SELLA, .42); P(tono(756, .55), HOY + .30, .30); dura(2369, HOY, .9, .13, .1, .5)

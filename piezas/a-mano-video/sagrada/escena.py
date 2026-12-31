@@ -5,7 +5,10 @@ AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ); import 
 _e = iu.spec_from_file_location('escena_vlc', AQ + '/../valencia/escena.py'); E = iu.module_from_spec(_e); _e.loader.exec_module(E); M = E.M; bpy = E.bpy; E.AQ = AQ
 from mathutils import Vector, Quaternion
 _et = M.etiqueta; M.etiqueta = lambda t, *a, **k: _et('Sagrada Família', *a, **k)
-E.tiempos = C.tiempos
+E.tiempos = C.tiempos; E.RIT2 = [(a, d * 1.65) for a, d in E.RIT2]      # andan más despacio: les da tiempo a salir en el último plano
+def monta(t):
+    E.monta(t)
+    if t > 9: c = E.FIJO['c']; o, m = C.fuera(t); f = C.base(o, m)[2]; c.data.dof.focus_distance = (Vector((0, -.6, .27)) - Vector(o)).dot(Vector(f)); c.data.dof.aperture_fstop = 1.9      # al final, enfocado el móvil: se tiene que leer
 FILA = [(-1.18, .10, .10), (-.60, -.16, .05), (.02, .06, .0), (.60, -.20, -.06), (1.17, .05, -.11)]; ORDEN = [2, 0, 4, 1, 3]
 def grupo(n, sal, alto=1000):
     """De pie en el borde de arriba del mapa: por detrás no hay nada, y ahí va la foto."""
@@ -21,8 +24,9 @@ if __name__ == '__main__':
         i, n, alto = int(a[2]), int(a[3]), int((a[4:] or [1280])[0]); d = f'{AQ}/baja/t{alto}'; os.makedirs(d, exist_ok=True); T = C.tiempos()[i::n]
         for q, t in enumerate(T):
             f = f'{d}/{round(t * 1000):05d}.png'
-            if os.path.exists(f): continue
-            t0 = time.time(); E.monta(t); M.rinde(f + '.tmp.png', alto, int(os.environ.get('SPP', 10)))
-            if t >= C.ENCIENDE: E.mascara(f[:-4] + '-m.png', alto)
+            if os.path.exists(f) and os.path.exists(f[:-4] + '-m.png'): continue
+            if os.path.exists(f): monta(t); M.rinde(f + '.tmp.png', alto, 1); E.mascara(f[:-4] + '-m.png', alto); os.remove(f + '.tmp.png'); continue      # sólo le faltaba saber dónde se ve la pantalla
+            t0 = time.time(); monta(t); M.rinde(f + '.tmp.png', alto, int(os.environ.get('SPP', 10)))
+            E.mascara(f[:-4] + '-m.png', alto)
             os.replace(f + '.tmp.png', f); print(q + 1, 'de', len(T), t, round(time.time() - t0, 1), 's', flush=True)
-    else: t0 = time.time(); t = float(a[1]); E.monta(t); M.rinde(os.path.abspath(a[2]), int((a[3:] or [640])[0]), int((a[4:] or [8])[0])); print('segundos', round(time.time() - t0, 1))
+    else: t0 = time.time(); t = float(a[1]); monta(t); M.rinde(os.path.abspath(a[2]), int((a[3:] or [640])[0]), int((a[4:] or [8])[0])); E.mascara(os.path.abspath(a[2])[:-4] + '-m.png', int((a[3:] or [640])[0])); print('segundos', round(time.time() - t0, 1))
