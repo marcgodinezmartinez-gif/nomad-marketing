@@ -6,6 +6,7 @@ _e = iu.spec_from_file_location('escena_vlc', AQ + '/../valencia/escena.py'); E 
 from mathutils import Vector, Quaternion
 _et = M.etiqueta; M.etiqueta = lambda t, *a, **k: _et('Sagrada Família', *a, **k)
 E.tiempos = C.tiempos; E.RIT2 = [(a, d * 1.65) for a, d in E.RIT2]      # andan más despacio: les da tiempo a salir en el último plano
+E.CAMINO[2] = ((-1.42, -.2), (-1.95, 2.3), (-.42, 3.45)); E.RIT2[2] = (0, 3.6 * 1.5)      # el rojo acaba por debajo del letrero: por el camino de Valencia, le tapaba la cabeza
 def monta(t):
     E.monta(t)
     if t > 9: c = E.FIJO['c']; o, m = C.fuera(t); f = C.base(o, m)[2]; c.data.dof.focus_distance = (Vector((0, -.6, .27)) - Vector(o)).dot(Vector(f)); c.data.dof.aperture_fstop = 1.9      # al final, enfocado el móvil: se tiene que leer
