@@ -30,6 +30,8 @@
 - En los seis días de antes hubo 1 instalación. No se puede probar que las tres vengan del anuncio, pero una montó un viaje a Valencia del 30-dic al 1-ene.
 - iPhone: 33 clics y ninguna. Con tan pocos, todavía no dice nada.
 - **Dos de las tres eligieron «sólo una guía», y ninguna buscó Valencia.** La sección empieza por el Coliseo de Roma, Valencia sale la segunda con la Ciudad de las Artes, y la Lonja sólo aparece al buscar la ciudad. El reel promete la Lonja, y **la guía de la Lonja no la ha abierto nadie**.
+  **Cambiado ese mismo día, a las 11:07:** desde entonces la sección empieza por la Lonja, y sigue así hasta el final del 2 de enero.
+  Quien instale por el reel y toque «sólo una guía» la tiene delante. Lo que se instaló antes de esa hora no lo vio.
 - Las tres estuvieron entre uno y tres minutos. La que hizo el viaje vio el precio y eligió «Seguir a mano».
 - Al texto del reel le sigue faltando el crédito de los mapas.
 
