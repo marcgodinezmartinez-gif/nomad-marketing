@@ -41,6 +41,7 @@ def tinta(f, r, negro, blanco, gama=1.0, borde=90, sem=1, abajo=False):
     if k not in _f:
         q = cv2.imread(f'{AQ}/fotos/{f}.jpg', 0).astype(np.float32); h, w = q.shape; q = q[int(r[1] * h):int(r[3] * h), int(r[0] * w):int(r[2] * w)]; h, w = q.shape; z = 1080 / w * 1.0
         if z < 1: q = cv2.resize(q, None, fx=z, fy=z, interpolation=cv2.INTER_AREA)
+        if f == '1917': q = q + 1.1 * (q - cv2.GaussianBlur(q, (0, 0), 3.0)) + .6 * (q - cv2.GaussianBlur(q, (0, 0), 1.2))      # ésta es la foto de una página, y está blanda
         if z > 1: q = cv2.fastNlMeansDenoising(q.astype(np.uint8), None, 5, 5, 15).astype(np.float32); q = cv2.resize(q, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC); q = q + .6 * (q - cv2.GaussianBlur(q, (0, 0), 2.2))
         h, w = q.shape; q = np.clip((q - negro) / (blanco - negro), 0, 1) ** gama; b = borde; R = np.random.RandomState(sem); n = cv2.resize(cv2.GaussianBlur(R.normal(0, 1, (h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), 3.0), (w, h), interpolation=cv2.INTER_CUBIC); n = n / np.abs(n).max() * b * .7
         Y, X = np.mgrid[0:h, 0:w].astype(np.float32); d = np.minimum(np.minimum(X, w - 1 - X), Y); d = d if abajo else np.minimum(d, h - 1 - Y); m = np.clip((d + n - b * .35) / b, 0, 1); m = m * m * (3 - 2 * m); c = 1 - (1 - q) * m; _f[k] = np.stack([c * 226 + 29, c * 235 + 20, c * 243 + 12], -1).astype(np.float32) * 1.0
