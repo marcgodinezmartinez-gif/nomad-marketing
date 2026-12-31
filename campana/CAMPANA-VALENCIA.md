@@ -15,6 +15,24 @@
 - **Sin historias**, porque ahí no se lee el texto, y el texto dice cómo llegar a la guía.
 - Meta no deja separar a quien está de viaje de quien vive allí: van los dos.
 
+## Cómo va
+
+**31-dic, 9:00, a mitad de campaña:** 7,11 € gastados de 20.
+
+| | |
+|---|---|
+| personas que lo han visto | 2.664 |
+| clics a la tienda | 109, a 7 céntimos (95 llegaron a la página) |
+| instalaciones con cuenta nueva desde que empezó | **3, todas de Android**: unos 2,40 € cada una. En noviembre salían a unos 9 € |
+| compras | 0 |
+| seguidores | 5 |
+
+- En los seis días de antes hubo 1 instalación. No se puede probar que las tres vengan del anuncio, pero una montó un viaje a Valencia del 30-dic al 1-ene.
+- iPhone: 33 clics y ninguna. Con tan pocos, todavía no dice nada.
+- **Dos de las tres eligieron «sólo una guía», y ninguna buscó Valencia.** La sección empieza por el Coliseo de Roma, Valencia sale la segunda con la Ciudad de las Artes, y la Lonja sólo aparece al buscar la ciudad. El reel promete la Lonja, y **la guía de la Lonja no la ha abierto nadie**.
+- Las tres estuvieron entre uno y tres minutos. La que hizo el viaje vio el precio y eligió «Seguir a mano».
+- Al texto del reel le sigue faltando el crédito de los mapas.
+
 ## Lo que se espera y cuándo se para
 
 - En noviembre, 118 € a la tienda dieron unos 1.030 clics y 13 instalaciones. Con 20 €, lo mismo serían **dos o tres**.
@@ -27,4 +45,4 @@
 2. Abre en Nomad «Guías», Valencia, la Lonja, y le da a escuchar. Se comprueba que cuenta algo parecido al reel, y la guía queda escrita para los siguientes: el 30-dic no la había pedido nadie.
 3. ~~Se monta el anuncio y se le enseña.~~ Hecho el 30-dic, en borrador y sin errores en Meta. Encendido esa misma tarde.
 
-**Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono. Arreglado en la app esa tarde (suena la que cada uno eligió), pendiente de publicar.
+**Lo que chirría:** en el reel suena la voz natural y en las paradas gratis, la del teléfono. Arreglado en la app y publicado esa misma tarde, a las 17:32: suena la que cada uno eligió.
